@@ -1,9 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
 /// First-person horror controller designed for heavy, deliberate movement,
 /// conditional sprinting during chases, procedural head-bobbing, dynamo flashlight integration,
-/// and right-hand object pickup/interaction.
+/// unified IInteractable system (pickups, doors, drawers, peepholes).
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 public class HorrorPlayerController : MonoBehaviour
@@ -103,30 +104,37 @@ public class HorrorPlayerController : MonoBehaviour
     [Tooltip("Key toggled to turn the flashlight on/off.")]
     public KeyCode toggleLightKey = KeyCode.F;
 
-    [Tooltip("Key held down to crank and recharge the flashlight.")]
+    [Tooltip("Key held down to crank and recharge the flashlight (only keyboard, no left click).")]
     public KeyCode rechargeKey = KeyCode.R;
 
-    [Tooltip("Also allow Left Mouse Button to crank the flashlight.")]
-    public bool allowLeftClickRecharge = true;
-
-    [Header("Object Interaction (Right Hand)")]
+    [Header("Unified Interaction (Left Click)")]
     [Tooltip("Camera used for casting the interaction ray. Defaults to Camera.main if left empty.")]
     public Camera playerCamera;
 
     [Tooltip("Empty Transform on the right side of the camera where picked-up items are held.")]
     public Transform rightHandHoldPoint;
 
-    [Tooltip("Maximum distance from which the player can pick up objects.")]
+    [Tooltip("Maximum distance from which the player can interact with objects, doors, drawers and holes.")]
     public float interactionDistance = 3.0f;
 
-    [Tooltip("Layers that the interaction raycast can hit.")]
+    [Tooltip("Layers that the interaction raycast can hit (exclude Player layer).")]
     public LayerMask interactionLayerMask = ~0;
 
-    [Tooltip("Key pressed to pick up or drop an item.")]
-    public KeyCode interactKey = KeyCode.E;
+    [Tooltip("Si és true, no es poden obrir portes ni calaixos amb un objecte a la mà. Desmarca per treure-ho.")]
+    public bool blockDoorsAndDrawersWhenHoldingItem = true;
+
+    [Tooltip("Tecla per deixar caure l'objecte que portes a la mà dreta (també serveix per sortir d'un forat).")]
+    public KeyCode dropKey = KeyCode.E;
+
+    [Tooltip("Permet deixar caure l'objecte o sortir d'un forat amb el clic dret.")]
+    public bool allowRightClickDrop = true;
 
     [Tooltip("Read-only reference to the currently held item.")]
     public PickupItem currentHeldItem;
+
+    [Header("Peephole Settings")]
+    [Tooltip("Amaga el model 3D de la llanterna i l'objecte de la mà mentre mires per un forat.")]
+    public bool hideHandsWhilePeeking = true;
 
     [Header("Crosshair (Punt central rodó)")]
     public bool showCrosshair = true;
@@ -136,6 +144,11 @@ public class HorrorPlayerController : MonoBehaviour
     public Color hoverCrosshairColor = new Color(1f, 0.85f, 0.2f, 0.95f);
 
     private Texture2D crosshairTexture;
+
+    // --- Public Properties ---
+    public bool IsCrouching => currentState == MovementState.Crouching;
+    public bool HasItemInHand => currentHeldItem != null;
+    public bool IsPeeking => activePeephole != null || isExitingPeephole;
 
     // --- Internal Private Variables ---
     private CharacterController controller;
@@ -162,6 +175,20 @@ public class HorrorPlayerController : MonoBehaviour
     private float bobTimer = 0f;
     private Vector3 headBobOffset = Vector3.zero;
 
+    // Unified Interaction tracking
+    private IInteractable currentHoveredInteractable;
+    private IInteractable activeInteractable;
+
+    // Peephole tracking
+    private PeepholeInteractable activePeephole;
+    private bool isExitingPeephole = false;
+    private float peekExitSpeed = 7f;
+    private float peekYaw = 0f;
+    private float peekPitch = 0f;
+    private Vector3 originalCamLocalPos;
+    private Quaternion originalCamLocalRot;
+    private readonly List<Renderer> hiddenPeekRenderers = new List<Renderer>();
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -171,16 +198,19 @@ public class HorrorPlayerController : MonoBehaviour
             playerCamera = Camera.main;
         }
 
-        // Lock and hide the cursor for first-person immersion
+        if (playerCamera != null)
+        {
+            originalCamLocalPos = playerCamera.transform.localPosition;
+            originalCamLocalRot = playerCamera.transform.localRotation;
+        }
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // Initialize dimensions
         controller.height = standingHeight;
         controller.center = new Vector3(0f, standingHeight * 0.5f, 0f);
         currentCameraBaseY = standingCameraY;
 
-        // Initialize rotation targets to match starting rotation
         targetYaw = currentYaw = transform.eulerAngles.y;
         if (cameraPivot != null)
         {
@@ -190,17 +220,30 @@ public class HorrorPlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (IsPeeking)
+        {
+            HandlePeepholeUpdate();
+            HandleDynamoInput();
+            return;
+        }
+
         HandleCameraLook();
         HandleCrouchState();
         HandleMovement();
         HandleHeadBob();
-        HandleItemInteraction();
+        HandleUnifiedInteraction();
         HandleDynamoInput();
     }
 
-    /// <summary>
-    /// Reads mouse input, clamps vertical look, and applies smooth damping for a heavy camera feel.
-    /// </summary>
+    public Transform GetRayOrigin()
+    {
+        return playerCamera != null ? playerCamera.transform : cameraPivot;
+    }
+
+    // =========================================================================
+    // CAMERA, CROUCH, MOVEMENT & HEADBOB
+    // =========================================================================
+
     private void HandleCameraLook()
     {
         if (cameraPivot == null) return;
@@ -220,9 +263,6 @@ public class HorrorPlayerController : MonoBehaviour
         cameraPivot.localRotation = Quaternion.Euler(currentPitch, 0f, 0f);
     }
 
-    /// <summary>
-    /// Handles crouch input, checks for low ceilings before standing, and smoothly resizes the collider.
-    /// </summary>
     private void HandleCrouchState()
     {
         if (toggleCrouch)
@@ -262,9 +302,6 @@ public class HorrorPlayerController : MonoBehaviour
         currentCameraBaseY = Mathf.Lerp(currentCameraBaseY, targetCamY, Time.deltaTime * crouchTransitionSpeed);
     }
 
-    /// <summary>
-    /// Casts a sphere upwards to check if an obstacle prevents the player from standing up.
-    /// </summary>
     private bool CanStandUp()
     {
         float radius = controller.radius * 0.9f;
@@ -274,9 +311,6 @@ public class HorrorPlayerController : MonoBehaviour
         return !Physics.SphereCast(origin, radius, Vector3.up, out _, checkDistance, ceilingObstacleMask, QueryTriggerInteraction.Ignore);
     }
 
-    /// <summary>
-    /// Evaluates movement states (Idle, Walk, Crouch, Run) and moves the CharacterController with inertia.
-    /// </summary>
     private void HandleMovement()
     {
         Vector2 rawInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
@@ -330,9 +364,6 @@ public class HorrorPlayerController : MonoBehaviour
         controller.Move(moveDirection * Time.deltaTime);
     }
 
-    /// <summary>
-    /// Applies procedural sine/cosine wave offsets to the camera to simulate footsteps and breathing.
-    /// </summary>
     private void HandleHeadBob()
     {
         if (cameraPivot == null) return;
@@ -380,77 +411,114 @@ public class HorrorPlayerController : MonoBehaviour
         cameraPivot.localPosition = new Vector3(0f, currentCameraBaseY, 0f) + headBobOffset;
     }
 
-    /// <summary>
-    /// Handles raycasting to pick up items into the right hand, or dropping the currently held item.
-    /// </summary>
+    // =========================================================================
+    // UNIFIED INTERACTION SYSTEM (LEFT CLICK)
+    // =========================================================================
 
-    private PickupItem currentHoveredItem;
-
-    /// <summary>
-    /// Comprova si apuntem a un objecte per ressaltar-lo i gestiona la tecla E per agafar/deixar.
-    /// </summary>
-    private void HandleItemInteraction()
+    private void HandleUnifiedInteraction()
     {
-        UpdateHoveredItem();
-
-        if (Input.GetKeyDown(interactKey))
+        // 1. Deixar anar l'objecte de la mà dreta (E o Clic Dret)
+        bool dropPressed = Input.GetKeyDown(dropKey) || (allowRightClickDrop && Input.GetMouseButtonDown(1));
+        if (dropPressed && currentHeldItem != null && activeInteractable == null)
         {
-            if (currentHeldItem != null)
-            {
-                DropHeldItem();
-            }
-            else if (currentHoveredItem != null)
-            {
-                PickUpHoveredItem();
-            }
-        }
-    }
-
-    private void UpdateHoveredItem()
-    {
-        // Si ja tenim la mà ocupada, no ressaltem cap altre objecte
-        if (currentHeldItem != null)
-        {
-            ClearHoveredItem();
+            DropHeldItem();
             return;
         }
 
-        Transform rayOrigin = playerCamera != null ? playerCamera.transform : cameraPivot;
-        if (rayOrigin == null) return;
+        // 2. Si estem mantenint una interacció (p. ex. arrossegant porta o calaix)
+        if (activeInteractable != null)
+        {
+            if (Input.GetMouseButton(0))
+            {
+                Vector2 mouseDelta = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
+                activeInteractable.OnInteractHold(this, mouseDelta);
+            }
+            else
+            {
+                ForceEndInteraction();
+            }
+            return;
+        }
+
+        // 3. Detectar objecte interactuable sota la retícula
+        RaycastHit hit;
+        bool hasHit = UpdateHoveredInteractable(out hit);
+
+        // 4. Iniciar interacció amb Clic Esquerre
+        if (Input.GetMouseButtonDown(0) && hasHit && currentHoveredInteractable != null)
+        {
+            IInteractable target = currentHoveredInteractable;
+            ClearHoveredInteractable();
+
+            activeInteractable = target;
+            activeInteractable.OnInteractStart(this, hit);
+
+            // Si l'acció ha estat entrar a un forat, alliberem activeInteractable perquè el forat controla la sortida
+            if (IsPeeking)
+            {
+                activeInteractable = null;
+            }
+        }
+    }
+
+    private bool UpdateHoveredInteractable(out RaycastHit validHit)
+    {
+        validHit = default;
+        Transform rayOrigin = GetRayOrigin();
+        if (rayOrigin == null)
+        {
+            ClearHoveredInteractable();
+            return false;
+        }
 
         if (Physics.Raycast(rayOrigin.position, rayOrigin.forward, out RaycastHit hit, interactionDistance, interactionLayerMask, QueryTriggerInteraction.Ignore))
         {
-            PickupItem item = hit.collider.GetComponentInParent<PickupItem>();
-            if (item != null && !item.IsHeld)
+            IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
+            if (interactable != null && interactable.CanInteract(this))
             {
-                if (currentHoveredItem != item)
+                if (currentHoveredInteractable != interactable)
                 {
-                    ClearHoveredItem();
-                    currentHoveredItem = item;
-                    currentHoveredItem.SetHighlight(true);
+                    ClearHoveredInteractable();
+                    currentHoveredInteractable = interactable;
+                    currentHoveredInteractable.OnHoverEnter();
                 }
-                return;
+
+                validHit = hit;
+                return true;
             }
         }
 
-        ClearHoveredItem();
+        ClearHoveredInteractable();
+        return false;
     }
 
-    private void ClearHoveredItem()
+    private void ClearHoveredInteractable()
     {
-        if (currentHoveredItem != null)
+        if (currentHoveredInteractable != null)
         {
-            currentHoveredItem.SetHighlight(false);
-            currentHoveredItem = null;
+            currentHoveredInteractable.OnHoverExit();
+            currentHoveredInteractable = null;
         }
     }
 
-    private void PickUpHoveredItem()
+    public void ForceEndInteraction()
     {
-        if (currentHoveredItem == null || rightHandHoldPoint == null) return;
+        if (activeInteractable != null)
+        {
+            activeInteractable.OnInteractEnd(this);
+            activeInteractable = null;
+        }
+    }
 
-        currentHeldItem = currentHoveredItem;
-        ClearHoveredItem();
+    // =========================================================================
+    // PICKUP ITEMS & RAT INTEGRATION
+    // =========================================================================
+
+    public void EquipItem(PickupItem item)
+    {
+        if (item == null || rightHandHoldPoint == null || currentHeldItem != null) return;
+
+        currentHeldItem = item;
         currentHeldItem.OnPickup(rightHandHoldPoint);
     }
 
@@ -458,14 +526,12 @@ public class HorrorPlayerController : MonoBehaviour
     {
         if (currentHeldItem == null) return;
 
-        Transform rayOrigin = playerCamera != null ? playerCamera.transform : cameraPivot;
+        Transform rayOrigin = GetRayOrigin();
         Vector3 dropDir = rayOrigin != null ? rayOrigin.forward : transform.forward;
 
         currentHeldItem.OnDrop(dropDir);
         currentHeldItem = null;
     }
-
-    public bool IsCrouching => currentState == MovementState.Crouching;
 
     /// <summary>
     /// Cridat per una rata quan ataca el jugador i li roba l'objecte de la mà dreta.
@@ -474,21 +540,152 @@ public class HorrorPlayerController : MonoBehaviour
     {
         if (currentHeldItem == null) return null;
 
+        // Si estàvem mirant per un forat i l'objecte tenia els renderers amagats, els tornem a mostrar
+        if (IsPeeking)
+        {
+            Renderer[] itemRenderers = currentHeldItem.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < itemRenderers.Length; i++)
+            {
+                itemRenderers[i].enabled = true;
+                hiddenPeekRenderers.Remove(itemRenderers[i]);
+            }
+        }
+
         PickupItem stolenItem = currentHeldItem;
         currentHeldItem = null;
         stolenItem.transform.SetParent(null);
         return stolenItem;
     }
 
-    /// <summary>
-    /// Controls the dynamo flashlight. Prevents recharging if the right hand is holding an item.
-    /// </summary>
+    // =========================================================================
+    // PEEPHOLE SYSTEM (MIRAR PER FORATS)
+    // =========================================================================
+
+    public void EnterPeephole(PeepholeInteractable peephole)
+    {
+        if (peephole == null || peephole.peekViewPoint == null || playerCamera == null) return;
+
+        ForceEndInteraction();
+        ClearHoveredInteractable();
+
+        activePeephole = peephole;
+        isExitingPeephole = false;
+        peekExitSpeed = peephole.transitionSpeed;
+        peekYaw = 0f;
+        peekPitch = 0f;
+        currentState = MovementState.Idle;
+        currentInputVector = Vector2.zero;
+
+        if (hideHandsWhilePeeking)
+        {
+            HideHandsForPeeking();
+        }
+    }
+
+    public void ExitPeephole()
+    {
+        if (activePeephole == null) return;
+
+        activePeephole = null;
+        isExitingPeephole = true;
+    }
+
+    private void HandlePeepholeUpdate()
+    {
+        if (playerCamera == null) return;
+
+        if (activePeephole != null)
+        {
+            // Sortir del forat prement Clic Esquerre, E, Clic Dret o Escape
+            bool exitPressed = Input.GetMouseButtonDown(0)
+                || Input.GetKeyDown(dropKey)
+                || Input.GetKeyDown(KeyCode.Escape)
+                || (allowRightClickDrop && Input.GetMouseButtonDown(1));
+
+            if (exitPressed)
+            {
+                ExitPeephole();
+                return;
+            }
+
+            // Petit marge per mirar cap als costats dins del forat
+            peekYaw = Mathf.Clamp(peekYaw + Input.GetAxisRaw("Mouse X") * mouseSensitivity, -activePeephole.maxLookYaw, activePeephole.maxLookYaw);
+            peekPitch = Mathf.Clamp(peekPitch - Input.GetAxisRaw("Mouse Y") * mouseSensitivity, -activePeephole.maxLookPitch, activePeephole.maxLookPitch);
+
+            Transform viewPoint = activePeephole.peekViewPoint;
+            Quaternion targetRot = viewPoint.rotation * Quaternion.Euler(peekPitch, peekYaw, 0f);
+
+            playerCamera.transform.position = Vector3.Lerp(playerCamera.transform.position, viewPoint.position, Time.deltaTime * activePeephole.transitionSpeed);
+            playerCamera.transform.rotation = Quaternion.Slerp(playerCamera.transform.rotation, targetRot, Time.deltaTime * activePeephole.transitionSpeed);
+        }
+        else if (isExitingPeephole)
+        {
+            playerCamera.transform.localPosition = Vector3.Lerp(playerCamera.transform.localPosition, originalCamLocalPos, Time.deltaTime * peekExitSpeed);
+            playerCamera.transform.localRotation = Quaternion.Slerp(playerCamera.transform.localRotation, originalCamLocalRot, Time.deltaTime * peekExitSpeed);
+
+            bool posDone = Vector3.Distance(playerCamera.transform.localPosition, originalCamLocalPos) < 0.01f;
+            bool rotDone = Quaternion.Angle(playerCamera.transform.localRotation, originalCamLocalRot) < 0.5f;
+
+            if (posDone && rotDone)
+            {
+                playerCamera.transform.localPosition = originalCamLocalPos;
+                playerCamera.transform.localRotation = originalCamLocalRot;
+                isExitingPeephole = false;
+                RestoreHandsAfterPeeking();
+            }
+        }
+    }
+
+    private void HideHandsForPeeking()
+    {
+        hiddenPeekRenderers.Clear();
+
+        if (flashlight != null)
+        {
+            HideRenderersInObject(flashlight.gameObject);
+        }
+
+        if (currentHeldItem != null)
+        {
+            HideRenderersInObject(currentHeldItem.gameObject);
+        }
+    }
+
+    private void HideRenderersInObject(GameObject targetObj)
+    {
+        Renderer[] renderers = targetObj.GetComponentsInChildren<Renderer>();
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i].enabled)
+            {
+                renderers[i].enabled = false;
+                hiddenPeekRenderers.Add(renderers[i]);
+            }
+        }
+    }
+
+    private void RestoreHandsAfterPeeking()
+    {
+        for (int i = 0; i < hiddenPeekRenderers.Count; i++)
+        {
+            if (hiddenPeekRenderers[i] != null)
+            {
+                hiddenPeekRenderers[i].enabled = true;
+            }
+        }
+        hiddenPeekRenderers.Clear();
+    }
+
+    // =========================================================================
+    // DYNAMO FLASHLIGHT INPUT (NOMÉS TECLA R PER RECARREGAR)
+    // =========================================================================
+
     private void HandleDynamoInput()
     {
         if (flashlight == null) return;
 
-        // 1. Si tenim un objecte a la mà, bloquegem la recàrrega
-        if (currentHeldItem != null)
+        // Si mirem per un forat o tenim un objecte a la mà, no es pot recarregar la dinamo
+        if (currentHeldItem != null || IsPeeking)
         {
             flashlight.inputRechargeHeld = false;
 
@@ -499,29 +696,30 @@ public class HorrorPlayerController : MonoBehaviour
             return;
         }
 
-        // 2. Comprovem si s'està mantenint R o Clic Esquerre per recarregar
+        // Recàrrega únicament amb la tecla R (clic esquerre reservat per interactuar)
         bool pressingRecharge = Input.GetKey(rechargeKey);
-        bool pressingLeftClick = allowLeftClickRecharge && Input.GetMouseButton(0);
+        flashlight.inputRechargeHeld = pressingRecharge;
 
-        flashlight.inputRechargeHeld = (pressingRecharge || pressingLeftClick);
-
-        // 3. Només permetem encendre/apagar amb F si NO s'està recarregant
         if (!flashlight.inputRechargeHeld && Input.GetKeyDown(toggleLightKey))
         {
             flashlight.ToggleLightInput();
         }
     }
 
+    // =========================================================================
+    // CROSSHAIR
+    // =========================================================================
+
     private void OnGUI()
     {
-        if (!showCrosshair || currentHeldItem != null) return;
+        if (!showCrosshair || IsPeeking) return;
 
         if (crosshairTexture == null)
         {
             crosshairTexture = CreateCircleTexture(64);
         }
 
-        bool isHovering = currentHoveredItem != null;
+        bool isHovering = currentHoveredInteractable != null || activeInteractable != null;
         float size = isHovering ? hoverCrosshairSize : crosshairSize;
         GUI.color = isHovering ? hoverCrosshairColor : normalCrosshairColor;
 
@@ -532,9 +730,6 @@ public class HorrorPlayerController : MonoBehaviour
         GUI.color = Color.white;
     }
 
-    /// <summary>
-    /// Genera una textura circular amb les vores suavitzades.
-    /// </summary>
     private Texture2D CreateCircleTexture(int resolution)
     {
         Texture2D tex = new Texture2D(resolution, resolution, TextureFormat.RGBA32, false);
@@ -548,7 +743,6 @@ public class HorrorPlayerController : MonoBehaviour
             for (int x = 0; x < resolution; x++)
             {
                 float dist = Vector2.Distance(new Vector2(x, y), new Vector2(center, center));
-                // Suavitza la vora exterior perquè es vegi perfectament rodó
                 float alpha = Mathf.Clamp01(radius - dist + 0.5f);
                 tex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
             }

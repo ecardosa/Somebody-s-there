@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Collider))]
-public class PickupItem : MonoBehaviour
+public class PickupItem : MonoBehaviour, IInteractable
 {
     public static readonly List<PickupItem> AllItems = new List<PickupItem>();
 
@@ -72,7 +72,6 @@ public class PickupItem : MonoBehaviour
 
         if (mf == null || mr == null) return;
 
-        // Creem un objecte fill que farà de contorn
         outlineObject = new GameObject("Outline");
         outlineObject.transform.SetParent(transform, false);
         outlineObject.transform.localPosition = Vector3.zero;
@@ -85,23 +84,18 @@ public class PickupItem : MonoBehaviour
         MeshRenderer outlineMr = outlineObject.AddComponent<MeshRenderer>();
         outlineMr.shadowCastingMode = ShadowCastingMode.Off;
 
-        // Creem un material Unlit per al contorn compatible amb URP
         Shader unlitShader = Shader.Find("Universal Render Pipeline/Unlit");
         if (unlitShader == null) unlitShader = Shader.Find("Unlit/Color");
 
         Material outlineMat = new Material(unlitShader);
         outlineMat.SetColor("_BaseColor", outlineColor);
         outlineMat.color = outlineColor;
-        // Renderitzem només les cares del darrere (Front Culling = 1) perquè faci d'aurèola/contorn
         outlineMat.SetInt("_Cull", (int)CullMode.Front);
 
         outlineMr.material = outlineMat;
         outlineObject.SetActive(false);
     }
 
-    /// <summary>
-    /// Activa o desactiva el contorn visual de l'objecte.
-    /// </summary>
     public void SetHighlight(bool highlight)
     {
         if (outlineObject != null)
@@ -110,13 +104,41 @@ public class PickupItem : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Disables physics/collisions and parents the object to the player's hand.
-    /// </summary>
+    // --- IInteractable ---
+
+    public bool CanInteract(HorrorPlayerController player)
+    {
+        return !IsHeld && !IsBeingCarriedByRat && player != null && !player.HasItemInHand;
+    }
+
+    public void OnHoverEnter()
+    {
+        SetHighlight(true);
+    }
+
+    public void OnHoverExit()
+    {
+        SetHighlight(false);
+    }
+
+    public void OnInteractStart(HorrorPlayerController player, RaycastHit hit)
+    {
+        if (CanInteract(player))
+        {
+            player.EquipItem(this);
+        }
+    }
+
+    public void OnInteractHold(HorrorPlayerController player, Vector2 mouseDelta) { }
+    public void OnInteractEnd(HorrorPlayerController player) { }
+
+    // --- Subjecció i Rates ---
+
     public virtual void OnPickup(Transform handSlot)
     {
         IsHeld = true;
-        SetHighlight(false); // Apaguem el contorn en agafar-lo
+        IsBeingCarriedByRat = false;
+        SetHighlight(false);
 
         rb.isKinematic = true;
         rb.useGravity = false;
@@ -127,9 +149,6 @@ public class PickupItem : MonoBehaviour
         transform.localRotation = Quaternion.Euler(holdRotationOffset);
     }
 
-    /// <summary>
-    /// Restores physics/collisions and detaches the object from the player's hand.
-    /// </summary>
     public virtual void OnDrop(Vector3 dropDirection)
     {
         IsHeld = false;
@@ -145,9 +164,6 @@ public class PickupItem : MonoBehaviour
         rb.AddForce(dropDirection * dropForwardForce, ForceMode.Impulse);
     }
 
-    /// <summary>
-    /// La rata agafa l'objecte amb la boca per tornar-lo al seu lloc.
-    /// </summary>
     public void OnRatPickup(Transform ratMouth)
     {
         IsHeld = false;
@@ -163,9 +179,6 @@ public class PickupItem : MonoBehaviour
         transform.localRotation = Quaternion.identity;
     }
 
-    /// <summary>
-    /// La rata deixa caure l'objecte si el jugador l'espanta mentre el transporta.
-    /// </summary>
     public void OnRatDrop()
     {
         IsBeingCarriedByRat = false;
@@ -179,9 +192,6 @@ public class PickupItem : MonoBehaviour
         rb.angularVelocity = Vector3.zero;
     }
 
-    /// <summary>
-    /// La rata deixa l'objecte exactament al seu lloc d'origen.
-    /// </summary>
     public void ReturnToOriginalPosition()
     {
         IsBeingCarriedByRat = false;
