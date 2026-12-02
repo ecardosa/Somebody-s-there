@@ -3,7 +3,12 @@ guid: bbf9f4f4f0d40734b8544f27b6416774
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: caged_hanging_light
+    second: {fileID: 2100000, guid: a513b950d0140a340a5e81d49bb09c66, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
