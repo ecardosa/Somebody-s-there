@@ -126,8 +126,8 @@ public class HorrorPlayerController : MonoBehaviour
     [Tooltip("Tecla per deixar caure l'objecte que portes a la mà dreta (també serveix per sortir d'un forat).")]
     public KeyCode dropKey = KeyCode.E;
 
-    [Tooltip("Permet deixar caure l'objecte o sortir d'un forat amb el clic dret.")]
-    public bool allowRightClickDrop = true;
+    [Tooltip("Permet deixar caure l'objecte o sortir d'un forat amb el clic esquerra.")]
+    public bool allowLeftClickDrop = true;
 
     [Tooltip("Read-only reference to the currently held item.")]
     public PickupItem currentHeldItem;
@@ -417,8 +417,9 @@ public class HorrorPlayerController : MonoBehaviour
 
     private void HandleUnifiedInteraction()
     {
-        // 1. Deixar anar l'objecte de la mà dreta (E o Clic Dret)
-        bool dropPressed = Input.GetKeyDown(dropKey) || (allowRightClickDrop && Input.GetMouseButtonDown(1));
+        // 1. Deixar anar l'objecte de la mà dreta (E o Clic Esqeurra)
+        bool dropPressed = Input.GetKeyDown(dropKey) || (allowLeftClickDrop && Input.GetMouseButtonDown(0));
+        //print(dropPressed);
         if (dropPressed && currentHeldItem != null && activeInteractable == null)
         {
             DropHeldItem();
@@ -600,7 +601,7 @@ public class HorrorPlayerController : MonoBehaviour
             bool exitPressed = Input.GetMouseButtonDown(0)
                 || Input.GetKeyDown(dropKey)
                 || Input.GetKeyDown(KeyCode.Escape)
-                || (allowRightClickDrop && Input.GetMouseButtonDown(1));
+                || (allowLeftClickDrop && Input.GetMouseButtonDown(1));
 
             if (exitPressed)
             {
@@ -751,4 +752,4 @@ public class HorrorPlayerController : MonoBehaviour
         tex.Apply();
         return tex;
     }
-}
+}   

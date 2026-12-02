@@ -1906,7 +1906,11 @@ PrefabInstance:
       objectReference: {fileID: 1022894924}
     - target: {fileID: 307347282999770656, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
       propertyPath: m_VersionIndex
-      value: 103
+      value: 106
+      objectReference: {fileID: 0}
+    - target: {fileID: 2227292003811625952, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
+      propertyPath: allowRightClickDrop
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4522762917503000114, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
       propertyPath: m_Mesh
