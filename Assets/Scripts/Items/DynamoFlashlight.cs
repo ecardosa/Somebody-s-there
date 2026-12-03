@@ -372,4 +372,20 @@ public class DynamoFlashlight : MonoBehaviour
     // --- PROPIETATS PER A LA IA DE LES RATES ---
     public bool IsLightActive => spotlight != null && spotlight.enabled && (isOn || isRecharging);
     public float BatteryRatio => Mathf.Clamp01(currentBatteryPercentage / 100f);
+
+    /// <summary>
+    /// Permet que un ScriptedEvent o cinemàtica forci l'estat de la llanterna.
+    /// </summary>
+    public void ForceSetLight(bool turnOn)
+    {
+        wantsToBeOn = turnOn;
+        if (turnOn && currentBatteryPercentage > 0f)
+        {
+            TurnOnLight();
+        }
+        else
+        {
+            TurnOffLight();
+        }
+    }
 }

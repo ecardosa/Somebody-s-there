@@ -189,6 +189,13 @@ public class HorrorPlayerController : MonoBehaviour
     private Quaternion originalCamLocalRot;
     private readonly List<Renderer> hiddenPeekRenderers = new List<Renderer>();
 
+    // Scripted Events / Cinematic control tracking
+    private bool isControlLocked = false;
+    private Transform cinematicLookTarget = null;
+    private float cinematicLookSpeed = 5f;
+
+    public bool IsControlLocked => isControlLocked;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -220,6 +227,12 @@ public class HorrorPlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (isControlLocked)
+        {
+            HandleCinematicControl();
+            return;
+        }
+
         if (IsPeeking)
         {
             HandlePeepholeUpdate();
@@ -233,6 +246,65 @@ public class HorrorPlayerController : MonoBehaviour
         HandleHeadBob();
         HandleUnifiedInteraction();
         HandleDynamoInput();
+    }
+
+    /// <summary>
+    /// Bloqueja o desbloqueja el control del jugador durant un ScriptedEvent o cinemàtica.
+    /// </summary>
+    public void SetControlLocked(bool locked)
+    {
+        isControlLocked = locked;
+
+        if (locked)
+        {
+            ForceEndInteraction();
+            ClearHoveredInteractable();
+            currentState = MovementState.Idle;
+            currentInputVector = Vector2.zero;
+
+            if (flashlight != null)
+            {
+                flashlight.inputRechargeHeld = false;
+            }
+        }
+        else
+        {
+            cinematicLookTarget = null;
+        }
+    }
+
+    /// <summary>
+    /// Durant una cinemàtica, orienta suaument la càmera (i la llanterna) cap a un objectiu.
+    /// Passa null per deixar de seguir-lo.
+    /// </summary>
+    public void SetCinematicLookTarget(Transform target, float lookSpeed = 5f)
+    {
+        cinematicLookTarget = target;
+        cinematicLookSpeed = lookSpeed;
+    }
+
+    private void HandleCinematicControl()
+    {
+        if (cinematicLookTarget == null || cameraPivot == null) return;
+
+        Vector3 toTarget = cinematicLookTarget.position - cameraPivot.position;
+        if (toTarget.sqrMagnitude < 0.001f) return;
+
+        Quaternion desiredRot = Quaternion.LookRotation(toTarget.normalized);
+        Vector3 euler = desiredRot.eulerAngles;
+        float desiredYaw = euler.y;
+        float desiredPitch = euler.x > 180f ? euler.x - 360f : euler.x;
+        desiredPitch = Mathf.Clamp(desiredPitch, maxLookDownAngle, maxLookUpAngle);
+
+        currentYaw = Mathf.LerpAngle(currentYaw, desiredYaw, Time.deltaTime * cinematicLookSpeed);
+        currentPitch = Mathf.LerpAngle(currentPitch, desiredPitch, Time.deltaTime * cinematicLookSpeed);
+
+        // Sincronitzem els targets perquè no hi hagi cap salt brusc quan es retorni el control
+        targetYaw = currentYaw;
+        targetPitch = currentPitch;
+
+        transform.rotation = Quaternion.Euler(0f, currentYaw, 0f);
+        cameraPivot.localRotation = Quaternion.Euler(currentPitch, 0f, 0f);
     }
 
     public Transform GetRayOrigin()
@@ -520,7 +592,9 @@ public class HorrorPlayerController : MonoBehaviour
         if (item == null || rightHandHoldPoint == null || currentHeldItem != null) return;
 
         currentHeldItem = item;
+        activeInteractable = null;
         currentHeldItem.OnPickup(rightHandHoldPoint);
+        ScriptedEventManager.Instance?.NotifyItemPickedUp(currentHeldItem);
     }
 
     private void DropHeldItem()
@@ -530,8 +604,10 @@ public class HorrorPlayerController : MonoBehaviour
         Transform rayOrigin = GetRayOrigin();
         Vector3 dropDir = rayOrigin != null ? rayOrigin.forward : transform.forward;
 
+        PickupItem dropped = currentHeldItem;
         currentHeldItem.OnDrop(dropDir);
         currentHeldItem = null;
+        ScriptedEventManager.Instance?.NotifyItemDropped(dropped);
     }
 
     /// <summary>
@@ -555,6 +631,7 @@ public class HorrorPlayerController : MonoBehaviour
         PickupItem stolenItem = currentHeldItem;
         currentHeldItem = null;
         stolenItem.transform.SetParent(null);
+        ScriptedEventManager.Instance?.NotifyItemStolen(stolenItem);
         return stolenItem;
     }
 
@@ -581,14 +658,21 @@ public class HorrorPlayerController : MonoBehaviour
         {
             HideHandsForPeeking();
         }
+
+        peephole.TriggerEnterCallbacks();
+        ScriptedEventManager.Instance?.NotifyPeepholeEntered(peephole);
     }
 
     public void ExitPeephole()
     {
         if (activePeephole == null) return;
 
+        PeepholeInteractable exitedHole = activePeephole;
         activePeephole = null;
         isExitingPeephole = true;
+
+        exitedHole.TriggerExitCallbacks();
+        ScriptedEventManager.Instance?.NotifyPeepholeExited(exitedHole);
     }
 
     private void HandlePeepholeUpdate()
