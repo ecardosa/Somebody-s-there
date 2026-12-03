@@ -189,6 +189,9 @@ public class HorrorPlayerController : MonoBehaviour
     private Quaternion originalCamLocalRot;
     private readonly List<Renderer> hiddenPeekRenderers = new List<Renderer>();
 
+    //Variable per saber si tenim llanterna o no
+    public bool hasFlashlight = true;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -683,7 +686,7 @@ public class HorrorPlayerController : MonoBehaviour
 
     private void HandleDynamoInput()
     {
-        if (flashlight == null) return;
+        if (!hasFlashlight || flashlight == null) return;
 
         // Si mirem per un forat o tenim un objecte a la mà, no es pot recarregar la dinamo
         if (currentHeldItem != null || IsPeeking)
@@ -751,5 +754,41 @@ public class HorrorPlayerController : MonoBehaviour
 
         tex.Apply();
         return tex;
+    }
+
+    // =========================================================================
+    // RESETEJAR CONTROL DEL PLAYER AL SORTIR DEL COTXE
+    // =========================================================================
+    public void ResetPlayerControl()
+    {
+        targetYaw = currentYaw = transform.eulerAngles.y;
+        targetPitch = currentPitch = 0f;
+
+        yawVelocity = 0f;
+        pitchVelocity = 0f;
+
+        currentInputVector = Vector2.zero;
+        smoothInputVelocity = Vector2.zero;
+        verticalVelocity = 0f;
+
+        wantsToCrouch = false;
+        isCrouching = false;
+
+        currentState = MovementState.Idle;
+
+        currentCameraBaseY = standingCameraY;
+        headBobOffset = Vector3.zero;
+        bobTimer = 0f;
+
+        controller.height = standingHeight;
+        controller.center = new Vector3(
+            0f, standingHeight * 0.5f, 0f
+        );
+
+        cameraPivot.localPosition = new Vector3(
+            0f, standingCameraY, 0f
+        );
+
+        cameraPivot.localRotation = Quaternion.identity;
     }
 }   
