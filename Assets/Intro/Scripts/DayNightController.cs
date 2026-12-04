@@ -39,6 +39,7 @@ public class DayNightController : MonoBehaviour
 
     private Material skyboxMaterial;
     private bool isNight = false;
+    public bool IsNight => isNight;
 
     private void Awake()
     {

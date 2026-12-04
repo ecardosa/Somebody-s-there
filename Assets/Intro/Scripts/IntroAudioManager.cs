@@ -12,6 +12,9 @@ public class IntroAudioManager : MonoBehaviour
     [Header("Radio Settings")]
     [SerializeField] private float radioStartTime = 140f;
     [SerializeField] private float radioStopDelay = 1f;
+    [Header("Door Settings")]
+    [SerializeField] private AudioClip doorOpenClip;
+    [SerializeField] private AudioClip doorCloseClip;
 
     private void Start()
     {
@@ -55,5 +58,15 @@ public class IntroAudioManager : MonoBehaviour
     {
         carEngine.time = engineStartTime;
         carEngine.Play();
+    }
+
+    public void PlayDoorOpen()
+    {
+        carDoor.PlayOneShot(doorOpenClip);
+    }
+
+    public void PlayDoorClose()
+    {
+        carDoor.PlayOneShot(doorCloseClip);
     }
 }

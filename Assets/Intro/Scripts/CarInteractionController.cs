@@ -115,11 +115,13 @@ public class CarInteractionController : MonoBehaviour
     public void OpenDoor()
     {
         isDoorOpen = true;
+        introAudioManager.PlayDoorOpen();
     }
 
     public void CloseDoor()
     {
         isDoorOpen = false;
+        introAudioManager.PlayDoorClose();
     }
 
     private IEnumerator ExitCar()

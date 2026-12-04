@@ -53,6 +53,9 @@ public class DynamoFlashlight : MonoBehaviour
     public float velocitatManivelaMaxima = 600f;
     private float velocitatActualManivela = 0f;
 
+    [Header("Recharge Audio")]
+    [SerializeField] private AudioSource rechargeAudio;
+
     public bool volemEfectesVol;   
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -152,6 +155,7 @@ public class DynamoFlashlight : MonoBehaviour
         }
 
         UpdateUIText();
+        HandleRechargeAudio();
     }
 
     void UpdateUIText()
@@ -367,6 +371,39 @@ public class DynamoFlashlight : MonoBehaviour
     public bool IsRecharging()
     {
         return isRecharging;
+    }
+
+    private void HandleRechargeAudio()
+    {
+        if (rechargeAudio == null)
+        {
+            Debug.LogWarning("Audio no assignat");
+            return;
+        }
+
+        bool shouldPlay = isRecharging || isFinishingCrank;
+
+        Debug.Log(
+            "Recarregant: " + isRecharging +
+            " | Gir final: " + isFinishingCrank +
+            " | Audio actiu: " + rechargeAudio.isActiveAndEnabled +
+            " | Reproduint: " + rechargeAudio.isPlaying
+        );
+
+        if (shouldPlay && !rechargeAudio.isPlaying)
+        {
+            rechargeAudio.Play();
+        }
+        else if (!shouldPlay && rechargeAudio.isPlaying)
+        {
+            rechargeAudio.Stop();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (rechargeAudio != null)
+            rechargeAudio.Stop();
     }
 
     // --- PROPIETATS PER A LA IA DE LES RATES ---
