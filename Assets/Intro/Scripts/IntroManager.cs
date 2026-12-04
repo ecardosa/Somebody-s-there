@@ -17,6 +17,9 @@ public class IntroManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject openingCanvas;
 
+    [Header("Audio")]
+    [SerializeField] private IntroAudioManager introAudioManager;
+
     private void OnEnable()
     {
         openingTimeline.stopped += OnOpeningFinished;
@@ -37,6 +40,8 @@ public class IntroManager : MonoBehaviour
         playerAudioListener.enabled = true;
 
         carPlayerController.enabled = true;
+
+        introAudioManager.EnterCar();
     }
 
 

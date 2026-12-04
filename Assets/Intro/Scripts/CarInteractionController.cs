@@ -44,6 +44,9 @@ public class CarInteractionController : MonoBehaviour
     private bool isDoorOpen = false;
     private bool isParked = false;
 
+    [Header("Audio")]
+    [SerializeField] private IntroAudioManager introAudioManager;
+
     private void Awake()
     {
         closedRotation = driverDoor.localRotation;
@@ -64,6 +67,8 @@ public class CarInteractionController : MonoBehaviour
         if (!isParked && splineAnimate.NormalizedTime >= 1f)
         {
             isParked = true;
+
+            introAudioManager.StopCarRadio();
 
             Debug.Log("El cotxe ha arribat al mirador.");
         }
@@ -124,6 +129,8 @@ public class CarInteractionController : MonoBehaviour
         carPlayerController.enabled = false;
 
         OpenDoor();
+
+        introAudioManager.PlayAmbient();
 
         yield return new WaitForSeconds(doorOpenTime);
 
