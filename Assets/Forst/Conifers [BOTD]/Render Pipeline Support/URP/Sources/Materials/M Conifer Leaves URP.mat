@@ -68,7 +68,7 @@ Material:
     - _TumbleStrength: 0.012
     m_Colors:
     - _AdvancedEdgeBending: {r: 0.6, g: 1.3, b: 0, a: 0}
-    - _HueVariation: {r: 0, g: 0.9019608, b: 0.827451, a: 0.101960786}
+    - _HueVariation: {r: 0.9622642, g: 0.2655471, b: 0.086240634, a: 0.101960786}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _Translucency: {r: 1.5, g: 2, b: 0.01, a: 0}
     - _WindMultipliers: {r: 0.5, g: 2, b: 1, a: 0}
