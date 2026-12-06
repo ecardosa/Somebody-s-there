@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class IntroAudioManager : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class IntroAudioManager : MonoBehaviour
     [SerializeField] private AudioSource carRadio;
     [SerializeField] private AudioSource carEngine;
     [SerializeField] private AudioSource carDoor;
+    [SerializeField] private AudioSource ambientNight;
     [Header("Engine Settings")]
     [SerializeField] private float engineStartTime = 11.77669f;
     [Header("Radio Settings")]
@@ -68,5 +70,47 @@ public class IntroAudioManager : MonoBehaviour
     public void PlayDoorClose()
     {
         carDoor.PlayOneShot(doorCloseClip);
+    }
+
+    public IEnumerator FadeOutAmbient(float duration)
+    {
+        float initialVolume = ambient.volume;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            ambient.volume = Mathf.Lerp(
+                initialVolume, 0f, elapsed / duration
+            );
+
+            yield return null;
+        }
+
+        ambient.Stop();
+        ambient.volume = initialVolume;
+    }
+
+    public IEnumerator FadeInNightAmbient(float duration)
+    {
+        float targetVolume = ambientNight.volume;
+        float elapsed = 0f;
+
+        ambientNight.volume = 0f;
+        ambientNight.Play();
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            ambientNight.volume = Mathf.Lerp(
+                0f, targetVolume, elapsed / duration
+            );
+
+            yield return null;
+        }
+
+        ambientNight.volume = targetVolume;
     }
 }

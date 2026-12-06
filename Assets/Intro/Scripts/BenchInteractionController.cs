@@ -36,6 +36,10 @@ public class BenchInteractionController : MonoBehaviour
 
     [SerializeField] private CharacterController characterController;
 
+    [Header("Audio")]
+    [SerializeField] private IntroAudioManager introAudioManager;
+
+
     private float originalFOV;
 
     private bool isAnimating = false;
@@ -78,17 +82,17 @@ public class BenchInteractionController : MonoBehaviour
 
         Vector3[] positions =
         {
-            playerCamera.transform.position,
-            sitApproach.position,
-            sitSeated.position
-        };
+        playerCamera.transform.position,
+        sitApproach.position,
+        sitSeated.position
+    };
 
         Quaternion[] rotations =
         {
-            playerCamera.transform.rotation,
-            sitApproach.rotation,
-            sitSeated.rotation
-        };
+        playerCamera.transform.rotation,
+        sitApproach.rotation,
+        sitSeated.rotation
+    };
 
         yield return AnimateCameraPath(
             positions, rotations, sitDuration
@@ -103,12 +107,25 @@ public class BenchInteractionController : MonoBehaviour
         // Mantenim la mirada.
         yield return new WaitForSeconds(zoomHoldTime);
 
+        // Desapareix progressivament l'ambient de dia.
+        StartCoroutine(
+            introAudioManager.FadeOutAmbient(fadeOutDuration)
+        );
+
         // Fos a negre.
         yield return fadeController.FadeOut(fadeOutDuration);
 
-        //Canvia dia a nit
+        // Canviem de dia a nit.
         dayNightController.SetNight();
 
+        // Comença progressivament l'ambient nocturn.
+        StartCoroutine(
+            introAudioManager.FadeInNightAmbient(
+                blackScreenDuration + fadeInDuration
+            )
+        );
+
+        // Mantenim la pantalla negra.
         yield return new WaitForSeconds(blackScreenDuration);
 
         // Recuperem la imatge.
