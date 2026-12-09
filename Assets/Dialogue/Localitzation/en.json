@@ -1,0 +1,29 @@
+{
+    "lines": [
+        {
+            "id": "TEST_001",
+            "text": "I've finally arrived.",
+            "duration": 3.0
+        },
+        {
+            "id": "TEST_002",
+            "text": "It's so peaceful...",
+            "duration": 4.0
+        },
+        {
+            "id": "INTRO_CAR_001",
+            "text": "I've finally arrived.",
+            "duration": 3.0
+        },
+        {
+            "id": "INTRO_BENCH_001",
+            "text": "Shit... How long have I been asleep?",
+            "duration": 4.0
+        },
+        {
+            "id": "INTRO_FLASHLIGHT_001",
+            "text": "This will come in handy.",
+            "duration": 2.5
+        }
+    ]
+}

@@ -47,6 +47,8 @@ public class CarInteractionController : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private IntroAudioManager introAudioManager;
 
+    [Header("Dialogue")]
+    [SerializeField] private DialogueTrigger carArrivalDialogue;
     private void Awake()
     {
         closedRotation = driverDoor.localRotation;
@@ -69,6 +71,12 @@ public class CarInteractionController : MonoBehaviour
             isParked = true;
 
             introAudioManager.StopCarRadio();
+
+            // Reproduïm el diàleg d'arribada.
+            if (carArrivalDialogue != null)
+            {
+                carArrivalDialogue.TriggerDialogue();
+            }
 
             Debug.Log("El cotxe ha arribat al mirador.");
         }

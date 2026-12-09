@@ -20,6 +20,7 @@ public class IntroManager : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private IntroAudioManager introAudioManager;
 
+
     private void OnEnable()
     {
         openingTimeline.stopped += OnOpeningFinished;
@@ -42,7 +43,6 @@ public class IntroManager : MonoBehaviour
         carPlayerController.enabled = true;
 
         introAudioManager.EnterCar();
+
     }
-
-
 }
