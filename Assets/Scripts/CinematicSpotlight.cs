@@ -29,13 +29,16 @@ public class CinematicSpotlight : MonoBehaviour
     public float movementSpeed = 0.35f;
     public float movementAmount = 0.012f;
 
+    [Header("Fade")]
+    [Range(0f, 1f)]
+    public float fadeAmount = 0f;
+
     private Texture2D texture;
 
     private const int textureWidth = 320;
     private const int textureHeight = 180;
 
     private Color[] pixels;
-
     private float updateTimer;
 
     void Start()
@@ -53,13 +56,11 @@ public class CinematicSpotlight : MonoBehaviour
 
         updateTimer += Time.deltaTime;
 
-        // Update the spotlight 20 times per second
         if (updateTimer < 0.05f)
             return;
 
         updateTimer = 0f;
 
-        // Slow and subtle movement
         float movementX =
             Mathf.Sin(Time.time * movementSpeed)
             * movementAmount;
@@ -88,9 +89,7 @@ public class CinematicSpotlight : MonoBehaviour
         texture.wrapMode = TextureWrapMode.Clamp;
         texture.filterMode = FilterMode.Bilinear;
 
-        pixels = new Color[
-            textureWidth * textureHeight
-        ];
+        pixels = new Color[textureWidth * textureHeight];
 
         if (overlay != null)
         {
@@ -99,9 +98,7 @@ public class CinematicSpotlight : MonoBehaviour
             overlay.raycastTarget = false;
         }
 
-        UpdateSpotlight(
-            new Vector2(centerX, centerY)
-        );
+        UpdateSpotlight(new Vector2(centerX, centerY));
     }
 
     void UpdateSpotlight(Vector2 center)
@@ -113,36 +110,42 @@ public class CinematicSpotlight : MonoBehaviour
                 float u = (float)x / textureWidth;
                 float v = (float)y / textureHeight;
 
-                // Elliptical spotlight
                 float dx = (u - center.x) / radiusX;
                 float dy = (v - center.y) / radiusY;
 
-                float distance = Mathf.Sqrt(
-                    dx * dx + dy * dy
-                );
+                float distance = Mathf.Sqrt(dx * dx + dy * dy);
 
-                // Soft transition between light and darkness
                 float darkness = Mathf.SmoothStep(
                     innerDarkness,
                     outerDarkness,
-                    Mathf.InverseLerp(
-                        0.70f, 1.30f, distance
-                    )
+                    Mathf.InverseLerp(0.70f, 1.30f, distance)
                 );
 
-                Color darkColor = new Color(
-                    0.015f,
-                    0.020f,
-                    0.035f,
-                    darkness
+                float finalAlpha = Mathf.Lerp(
+                    darkness,
+                    1f,
+                    fadeAmount
                 );
 
-                pixels[y * textureWidth + x] = darkColor;
+                Color finalColor = new Color(
+                    Mathf.Lerp(0.015f, 0f, fadeAmount),
+                    Mathf.Lerp(0.020f, 0f, fadeAmount),
+                    Mathf.Lerp(0.035f, 0f, fadeAmount),
+                    finalAlpha
+                );
+
+                pixels[y * textureWidth + x] =
+                    finalColor;
             }
         }
 
         texture.SetPixels(pixels);
         texture.Apply(false, false);
+    }
+
+    public void SetFadeAmount(float value)
+    {
+        fadeAmount = Mathf.Clamp01(value);
     }
 
     void OnDestroy()
