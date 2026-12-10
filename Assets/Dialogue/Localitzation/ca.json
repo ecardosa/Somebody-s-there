@@ -1,29 +1,12 @@
 {
     "lines": [
         {
-            "id": "TEST_001",
-            "text": "Per fi he arribat.",
-            "duration": 3.0
-        },
-        {
-            "id": "TEST_002",
-            "text": "Quina tranquil·litat...",
-            "duration": 4.0
-        },
-        {
             "id": "INTRO_CAR_001",
+            "speaker": "",
             "text": "Per fi he arribat.",
             "duration": 3.0
-        },
-        {
-            "id": "INTRO_BENCH_001",
-            "text": "Merda... Quant de temps he estat dormint?",
-            "duration": 4.0
-        },
-        {
-            "id": "INTRO_FLASHLIGHT_001",
-            "text": "Això em serà útil.",
-            "duration": 2.5
         }
     ]
 }
+
+

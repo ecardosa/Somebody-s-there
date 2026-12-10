@@ -1,29 +1,6 @@
 {
-    "lines": [
-        {
-            "id": "TEST_001",
-            "text": "Por fin he llegado.",
-            "duration": 3.0
-        },
-        {
-            "id": "TEST_002",
-            "text": "Qué tranquilidad...",
-            "duration": 4.0
-        },
-        {
-            "id": "INTRO_CAR_001",
-            "text": "Por fin he llegado.",
-            "duration": 3.0
-        },
-        {
-            "id": "INTRO_BENCH_001",
-            "text": "Mierda... ¿Cuánto tiempo he estado durmiendo?",
-            "duration": 4.0
-        },
-        {
-            "id": "INTRO_FLASHLIGHT_001",
-            "text": "Esto me será útil.",
-            "duration": 2.5
-        }
-    ]
+    "id": "INTRO_CAR_001",
+    "speaker": "Protagonista",
+    "text": "Por fin he llegado.",
+    "duration": 3.0
 }

@@ -55,10 +55,13 @@ public class DialogueManager : MonoBehaviour
             string localizedText =
                 localizationManager.GetText(dialogueID);
 
+            string speaker =
+                localizationManager.GetSpeaker(dialogueID);
+
             float duration =
                 localizationManager.GetDuration(dialogueID);
 
-            dialogueUI.ShowDialogue(localizedText);
+            dialogueUI.ShowDialogue(speaker, localizedText);
 
             yield return new WaitForSeconds(duration);
         }
