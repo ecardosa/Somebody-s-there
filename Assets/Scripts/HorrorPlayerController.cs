@@ -143,6 +143,10 @@ public class HorrorPlayerController : MonoBehaviour
     [Tooltip("Amaga el model 3D de la llanterna i l'objecte de la mà mentre mires per un forat.")]
     public bool hideHandsWhilePeeking = true;
 
+    [Header("Heavy Object Settings")]
+    [Tooltip("Torna a encendre la llanterna en deixar anar l'objecte pesat si estava encesa abans.")]
+    public bool restoreFlashlightAfterHeavyMove = true;
+
     [Header("Crosshair (Punt central rodó)")]
     public bool showCrosshair = true;
     public float crosshairSize = 5f;
@@ -156,6 +160,7 @@ public class HorrorPlayerController : MonoBehaviour
     public bool IsCrouching => currentState == MovementState.Crouching;
     public bool HasItemInHand => currentHeldItem != null;
     public bool IsPeeking => activePeephole != null || isExitingPeephole;
+    public bool IsMovingHeavyObject => activeHeavyObject != null;
 
     // --- Internal Private Variables ---
     private CharacterController controller;
@@ -195,6 +200,14 @@ public class HorrorPlayerController : MonoBehaviour
     private Vector3 originalCamLocalPos;
     private Quaternion originalCamLocalRot;
     private readonly List<Renderer> hiddenPeekRenderers = new List<Renderer>();
+
+    // Heavy object tracking
+    private HeavyMovableObject activeHeavyObject;
+    private Vector3 currentHeavyVelocity;
+    private Vector3 heavySmoothVelocity;
+    private float heavyBaseYaw;
+    private bool wasFlashlightOnBeforeHeavy = false;
+    private readonly List<Renderer> hiddenHeavyRenderers = new List<Renderer>();
 
     //Variable per saber si tenim llanterna o no
     public bool hasFlashlight = true;
@@ -251,6 +264,16 @@ public class HorrorPlayerController : MonoBehaviour
         {
             HandlePeepholeUpdate();
             HandleDynamoInput();
+            return;
+        }
+
+        if (IsMovingHeavyObject)
+        {
+            HandleHeavyCameraLook();
+            HandleHeavyMovement();
+            HandleHeadBob();
+            HandleFootsteps();
+            HandleUnifiedInteraction();
             return;
         }
 
@@ -812,6 +835,172 @@ public class HorrorPlayerController : MonoBehaviour
     }
 
     // =========================================================================
+    // HEAVY MOVABLE OBJECTS (DUES MANS + AMAGAR LLANTERNA)
+    // =========================================================================
+
+    public void StartMovingHeavyObject(HeavyMovableObject heavyObj)
+    {
+        if (heavyObj == null) return;
+
+        activeHeavyObject = heavyObj;
+        heavyBaseYaw = targetYaw;
+        currentHeavyVelocity = Vector3.zero;
+        heavySmoothVelocity = Vector3.zero;
+        currentInputVector = Vector2.zero;
+
+        HideFlashlightForHeavyMove();
+    }
+
+    public void StopMovingHeavyObject()
+    {
+        if (activeHeavyObject == null) return;
+
+        activeHeavyObject = null;
+        currentHeavyVelocity = Vector3.zero;
+        heavySmoothVelocity = Vector3.zero;
+
+        RestoreFlashlightAfterHeavyMove();
+    }
+
+    private void HandleHeavyCameraLook()
+    {
+        if (cameraPivot == null || activeHeavyObject == null) return;
+
+        float sens = mouseSensitivity * activeHeavyObject.cameraSensitivityMultiplier;
+        float mouseX = Input.GetAxisRaw("Mouse X") * sens;
+        float mouseY = Input.GetAxisRaw("Mouse Y") * sens;
+
+        targetYaw += mouseX;
+        targetPitch -= mouseY;
+
+        if (activeHeavyObject.maxLookYawOffset > 0f)
+        {
+            targetYaw = Mathf.Clamp(
+                targetYaw,
+                heavyBaseYaw - activeHeavyObject.maxLookYawOffset,
+                heavyBaseYaw + activeHeavyObject.maxLookYawOffset
+            );
+        }
+
+        targetPitch = Mathf.Clamp(targetPitch, activeHeavyObject.minLookPitch, activeHeavyObject.maxLookPitch);
+
+        currentYaw = Mathf.SmoothDamp(currentYaw, targetYaw, ref yawVelocity, cameraSmoothTime);
+        currentPitch = Mathf.SmoothDamp(currentPitch, targetPitch, ref pitchVelocity, cameraSmoothTime);
+
+        transform.rotation = Quaternion.Euler(0f, currentYaw, 0f);
+        cameraPivot.localRotation = Quaternion.Euler(currentPitch, 0f, 0f);
+    }
+
+    private void HandleHeavyMovement()
+    {
+        if (activeHeavyObject == null) return;
+
+        Vector2 rawInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        if (rawInput.sqrMagnitude > 1f) rawInput.Normalize();
+
+        Vector3 desiredDir;
+        if (activeHeavyObject.lockToGrabAxis)
+        {
+            desiredDir = activeHeavyObject.GrabAxisXZ * rawInput.y;
+        }
+        else
+        {
+            Vector3 flatForward = new Vector3(transform.forward.x, 0f, transform.forward.z).normalized;
+            Vector3 flatRight = new Vector3(transform.right.x, 0f, transform.right.z).normalized;
+            desiredDir = (flatRight * rawInput.x) + (flatForward * rawInput.y);
+        }
+
+        float targetSpeed = walkSpeed * activeHeavyObject.moveSpeedMultiplier;
+        Vector3 targetVelXZ = desiredDir * targetSpeed;
+
+        currentHeavyVelocity = Vector3.SmoothDamp(
+            currentHeavyVelocity,
+            targetVelXZ,
+            ref heavySmoothVelocity,
+            activeHeavyObject.movementInertia
+        );
+
+        Vector3 toBoxXZ = new Vector3(
+            activeHeavyObject.transform.position.x - transform.position.x,
+            0f,
+            activeHeavyObject.transform.position.z - transform.position.z
+        );
+
+        bool isPulling = toBoxXZ.sqrMagnitude > 0.001f && Vector3.Dot(currentHeavyVelocity, toBoxXZ.normalized) < -0.1f;
+
+        activeHeavyObject.SetMovementCommand(currentHeavyVelocity, isPulling);
+
+        if (controller.isGrounded && verticalVelocity < 0f)
+        {
+            verticalVelocity = -2.5f;
+        }
+        else
+        {
+            verticalVelocity += gravity * Time.deltaTime;
+        }
+
+        if (isPulling)
+        {
+            Vector3 move = new Vector3(currentHeavyVelocity.x, verticalVelocity, currentHeavyVelocity.z);
+            controller.Move(move * Time.deltaTime);
+        }
+        else
+        {
+            Vector3 desiredPlayerXZ = activeHeavyObject.GetDesiredPlayerPositionXZ();
+            Vector3 currentPlayerXZ = new Vector3(transform.position.x, 0f, transform.position.z);
+            Vector3 correction = desiredPlayerXZ - currentPlayerXZ;
+            Vector3 stepXZ = Vector3.ClampMagnitude(correction, (targetSpeed * 1.5f + 0.5f) * Time.deltaTime);
+
+            controller.Move(new Vector3(stepXZ.x, verticalVelocity * Time.deltaTime, stepXZ.z));
+        }
+
+        float actualHorizontalSpeed = new Vector3(controller.velocity.x, 0f, controller.velocity.z).magnitude;
+        currentState = actualHorizontalSpeed > 0.1f ? MovementState.Walking : MovementState.Idle;
+    }
+
+    private void HideFlashlightForHeavyMove()
+    {
+        hiddenHeavyRenderers.Clear();
+        if (flashlight == null) return;
+
+        wasFlashlightOnBeforeHeavy = hasFlashlight && flashlight.IsLightActive;
+        flashlight.inputRechargeHeld = false;
+
+        if (wasFlashlightOnBeforeHeavy)
+        {
+            flashlight.ForceSetLight(false);
+        }
+
+        Renderer[] renderers = flashlight.GetComponentsInChildren<Renderer>();
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i].enabled)
+            {
+                renderers[i].enabled = false;
+                hiddenHeavyRenderers.Add(renderers[i]);
+            }
+        }
+    }
+
+    private void RestoreFlashlightAfterHeavyMove()
+    {
+        for (int i = 0; i < hiddenHeavyRenderers.Count; i++)
+        {
+            if (hiddenHeavyRenderers[i] != null)
+            {
+                hiddenHeavyRenderers[i].enabled = true;
+            }
+        }
+        hiddenHeavyRenderers.Clear();
+
+        if (restoreFlashlightAfterHeavyMove && wasFlashlightOnBeforeHeavy && hasFlashlight && flashlight != null)
+        {
+            flashlight.ForceSetLight(true);
+        }
+        wasFlashlightOnBeforeHeavy = false;
+    }
+
+    // =========================================================================
     // DYNAMO FLASHLIGHT INPUT (NOMÉS TECLA R PER RECARREGAR)
     // =========================================================================
 
@@ -892,6 +1081,7 @@ public class HorrorPlayerController : MonoBehaviour
     // =========================================================================
     public void ResetPlayerControl()
     {
+        ForceEndInteraction();
         targetYaw = currentYaw = transform.eulerAngles.y;
         targetPitch = currentPitch = 0f;
 
