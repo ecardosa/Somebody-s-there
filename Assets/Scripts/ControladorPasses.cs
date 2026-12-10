@@ -1,0 +1,93 @@
+using UnityEngine;
+
+public class ControladorPasses : MonoBehaviour
+{
+    [Header("Àudio")]
+    public AudioSource audioSource;
+    public AudioClip passaCarretera; // PASSA
+    public AudioClip passaTerra;     // PASSA TERRA
+    public AudioClip passaGespa;     // PASSA GESPA
+
+    [Header("Configuració del Terrain")]
+    [Tooltip("Índex de la capa de terra a les Terrain Layers (comença per 0)")]
+    public int indexTexturaTerra = 0;
+    [Tooltip("Índex de la capa de gespa a les Terrain Layers")]
+    public int indexTexturaGespa = 1;
+
+    [Header("Configuració del Raycast")]
+    public float distanciaRaycast = 1.5f;
+    public LayerMask capesTerra; // Selecciona les capes que es poden trepitjar
+
+    // Crida aquest mètode cada vegada que el jugador faci una passa
+    // (des del teu script de moviment o des d'un Animation Event)
+    public void ReproduirPassa()
+    {
+        RaycastHit hit;
+
+        // Llancem el raig cap avall des d'una mica per sobre dels peus del jugador
+        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, Vector3.down, out hit, distanciaRaycast, capesTerra))
+        {
+            AudioClip clipAReproduir = passaGespa; // So per defecte
+
+            // 1. Comprovem si estem a la carretera (per Tag)
+            if (hit.collider.CompareTag("Carretera"))
+            {
+                clipAReproduir = passaCarretera;
+            }
+            // 2. Si no, comprovem si estem trepitjant el Terrain de Unity
+            else if (hit.collider.GetComponent<Terrain>() != null)
+            {
+                Terrain terreny = hit.collider.GetComponent<Terrain>();
+                int indexTextura = ObtenirTexturaDominant(hit.point, terreny);
+
+                if (indexTextura == indexTexturaTerra)
+                {
+                    clipAReproduir = passaTerra;
+                }
+                else if (indexTextura == indexTexturaGespa)
+                {
+                    clipAReproduir = passaGespa;
+                }
+            }
+
+            // Reproduïm el so amb una petita variació de to (pitch) perquè no soni robòtic
+            if (clipAReproduir != null)
+            {
+                audioSource.pitch = Random.Range(0.9f, 1.1f);
+                audioSource.PlayOneShot(clipAReproduir);
+            }
+        }
+    }
+
+    // Llegeix l'Alphamap del Terrain per saber quina textura té més pes en un punt concret
+    private int ObtenirTexturaDominant(Vector3 posicioMon, Terrain terreny)
+    {
+        TerrainData terrainData = terreny.terrainData;
+        Vector3 posicioTerreny = terreny.transform.position;
+
+        // Convertim la posició del món a coordenades del mapa de textures (splatmap)
+        int mapX = (int)(((posicioMon.x - posicioTerreny.x) / terrainData.size.x) * terrainData.alphamapWidth);
+        int mapZ = (int)(((posicioMon.z - posicioTerreny.z) / terrainData.size.z) * terrainData.alphamapHeight);
+
+        // Evitem errors si el jugador és just al límit del terreny
+        mapX = Mathf.Clamp(mapX, 0, terrainData.alphamapWidth - 1);
+        mapZ = Mathf.Clamp(mapZ, 0, terrainData.alphamapHeight - 1);
+
+        // Obtenim els pesos de totes les textures en aquell píxel concret (1x1)
+        float[,,] splatmapData = terrainData.GetAlphamaps(mapX, mapZ, 1, 1);
+
+        int indexDominant = 0;
+        float pesMaxim = 0f;
+
+        for (int i = 0; i < splatmapData.GetLength(2); i++)
+        {
+            if (splatmapData[0, 0, i] > pesMaxim)
+            {
+                pesMaxim = splatmapData[0, 0, i];
+                indexDominant = i;
+            }
+        }
+
+        return indexDominant;
+    }
+}
