@@ -1,22 +1,19 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PeepholeInteractable : MonoBehaviour, IInteractable
 {
     [Header("Configuració del Forat")]
-    [Tooltip("Transform buit col·locat just al forat, amb la fletxa blava (Z) apuntant cap a on vols mirar.")]
+    public string peepholeId = "Peephole_01";
     public Transform peekViewPoint;
-
-    [Tooltip("Velocitat de transició de la càmera en entrar i sortir del forat.")]
     public float transitionSpeed = 7f;
-
-    [Tooltip("Marge de rotació horitzontal permès dins del forat (graus).")]
     public float maxLookYaw = 25f;
-
-    [Tooltip("Marge de rotació vertical permès dins del forat (graus).")]
     public float maxLookPitch = 15f;
-
-    [Tooltip("Si és true, no es pot mirar pel forat mentre portes un objecte a la mà.")]
     public bool requireEmptyHand = false;
+
+    [Header("Events del Forat")]
+    public UnityEvent onEnterPeephole;
+    public UnityEvent onExitPeephole;
 
     public bool CanInteract(HorrorPlayerController player)
     {
@@ -38,4 +35,7 @@ public class PeepholeInteractable : MonoBehaviour, IInteractable
 
     public void OnInteractHold(HorrorPlayerController player, Vector2 mouseDelta) { }
     public void OnInteractEnd(HorrorPlayerController player) { }
+
+    internal void TriggerEnterCallbacks() => onEnterPeephole?.Invoke();
+    internal void TriggerExitCallbacks() => onExitPeephole?.Invoke();
 }
