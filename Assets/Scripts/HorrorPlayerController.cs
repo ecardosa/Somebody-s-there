@@ -97,6 +97,13 @@ public class HorrorPlayerController : MonoBehaviour
     public float crouchBobFrequency = 4.5f;
     public float crouchBobAmplitude = 0.022f;
 
+    [Header("Footsteps (Passes)")]
+    public ControladorPasses controladorPasses;
+    public float tempsPassaCaminant = 0.55f;
+    public float tempsPassaCorrent = 0.35f;
+    public float tempsPassaAjupit = 0.75f;
+    private float temporitzadorPasses = 0f;
+
     [Header("Dynamo Flashlight Integration")]
     [Tooltip("Reference to the external DynamoFlashlight script.")]
     public DynamoFlashlight flashlight;
@@ -196,6 +203,11 @@ public class HorrorPlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
 
+        if (controladorPasses == null)
+        {
+            controladorPasses = GetComponent<ControladorPasses>();
+        }
+
         if (playerCamera == null)
         {
             playerCamera = Camera.main;
@@ -234,6 +246,7 @@ public class HorrorPlayerController : MonoBehaviour
         HandleCrouchState();
         HandleMovement();
         HandleHeadBob();
+        HandleFootsteps();
         HandleUnifiedInteraction();
         HandleDynamoInput();
     }
@@ -244,7 +257,7 @@ public class HorrorPlayerController : MonoBehaviour
     }
 
     // =========================================================================
-    // CAMERA, CROUCH, MOVEMENT & HEADBOB
+    // CAMERA, CROUCH, MOVEMENT, HEADBOB & FOOTSEPS
     // =========================================================================
 
     private void HandleCameraLook()
@@ -412,6 +425,41 @@ public class HorrorPlayerController : MonoBehaviour
         headBobOffset = Vector3.Lerp(headBobOffset, targetOffset, Time.deltaTime * 12f);
 
         cameraPivot.localPosition = new Vector3(0f, currentCameraBaseY, 0f) + headBobOffset;
+    }
+
+    private void HandleFootsteps()
+    {
+        if (controladorPasses == null || !controller.isGrounded) return;
+
+        float horizontalSpeed = new Vector3(controller.velocity.x, 0f, controller.velocity.z).magnitude;
+
+        // Si estem quiets, preparem el temporitzador perquè la primera passa soni de seguida en moure'ns
+        if (horizontalSpeed < 0.2f || currentState == MovementState.Idle)
+        {
+            temporitzadorPasses = 0.1f;
+            return;
+        }
+
+        temporitzadorPasses -= Time.deltaTime;
+
+        if (temporitzadorPasses <= 0f)
+        {
+            controladorPasses.ReproduirPassa();
+
+            switch (currentState)
+            {
+                case MovementState.Running:
+                    temporitzadorPasses = tempsPassaCorrent;
+                    break;
+                case MovementState.Crouching:
+                    temporitzadorPasses = tempsPassaAjupit;
+                    break;
+                case MovementState.Walking:
+                default:
+                    temporitzadorPasses = tempsPassaCaminant;
+                    break;
+            }
+        }
     }
 
     // =========================================================================
