@@ -238,6 +238,10 @@ MonoBehaviour:
     m_LigatureSubstitutionRecords:
     - m_ComponentGlyphIDs: 7100000052010000c1020000
       m_LigatureGlyphID: 762
+    - m_ComponentGlyphIDs: ab020000ce020000ae020000
+      m_LigatureGlyphID: 694
+    - m_ComponentGlyphIDs: ab020000ce020000ac020000
+      m_LigatureGlyphID: 693
     m_GlyphPairAdjustmentRecords:
     - m_FirstAdjustmentRecord:
         m_GlyphIndex: 152
@@ -15584,6 +15588,21 @@ MonoBehaviour:
           m_XAdvance: 0
           m_YAdvance: 0
       m_FeatureLookupFlags: -7302113
+    - m_FirstAdjustmentRecord:
+        m_GlyphIndex: 683
+        m_GlyphValueRecord:
+          m_XPlacement: 0
+          m_YPlacement: 0
+          m_XAdvance: -0.72
+          m_YAdvance: 0
+      m_SecondAdjustmentRecord:
+        m_GlyphIndex: 689
+        m_GlyphValueRecord:
+          m_XPlacement: 0
+          m_YPlacement: 0
+          m_XAdvance: 0
+          m_YAdvance: 0
+      m_FeatureLookupFlags: -777087969
     m_MarkToBaseAdjustmentRecords:
     - m_BaseGlyphID: 152
       m_BaseGlyphAnchorPoint:

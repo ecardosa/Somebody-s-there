@@ -2,7 +2,7 @@
     "lines": [
         {
             "id": "INTRO_CAR_001",
-            "speaker": "",
+            "speaker": "Personatge 1",
             "text": "Per fi he arribat.",
             "duration": 3.0
         }
