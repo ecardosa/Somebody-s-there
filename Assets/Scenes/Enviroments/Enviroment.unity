@@ -15160,6 +15160,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 979862359958856035, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914804033061456877, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 2089323972222360767, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: m_Alpha
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2669119533079827626, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -15203,6 +15215,18 @@ PrefabInstance:
     - target: {fileID: 2974902325181215886, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
       propertyPath: m_Name
       value: DialogueSystem
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584944513889141476, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3884493033120448648, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4412258913256747221, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: m_Color.a
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
