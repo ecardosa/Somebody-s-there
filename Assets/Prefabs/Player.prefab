@@ -5410,7 +5410,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.35355, y: 0.18, z: 0.35355}
-  m_LocalScale: {x: 0.7806828, y: 0.7806829, z: 0.7806828}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6251018997128726555}
@@ -5565,6 +5565,7 @@ MonoBehaviour:
   crouchBobFrequency: 4.5
   crouchBobAmplitude: 0.022
   controladorPasses: {fileID: 0}
+  tempsPrimeraPassa: 0.3
   tempsPassaCaminant: 0.55
   tempsPassaCorrent: 0.35
   tempsPassaAjupit: 0.75
@@ -7496,7 +7497,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 109
+  m_VersionIndex: 124
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
