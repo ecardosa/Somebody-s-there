@@ -80,6 +80,31 @@ public class DraggableDoor : MonoBehaviour, IInteractable
         }
     }
 
+    /// <summary>
+    /// Desbloqueja la porta externament (des d'un interruptor o un ScriptedEvent).
+    /// </summary>
+    public void UnlockDoor(bool playSound = true)
+    {
+        if (!isLocked) return;
+
+        isLocked = false;
+
+        if (playSound)
+        {
+            PlayLockSound(unlockSoundClip, unlockSoundVolume);
+        }
+
+        onDoorUnlocked?.Invoke();
+    }
+
+    /// <summary>
+    /// Torna a bloquejar la porta externament (útil per a interruptors tipus toggle o esdeveniments).
+    /// </summary>
+    public void LockDoor()
+    {
+        isLocked = true;
+    }
+
     public bool CanInteract(HorrorPlayerController player)
     {
         if (player == null) return false;

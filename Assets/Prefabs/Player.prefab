@@ -5720,6 +5720,13 @@ MonoBehaviour:
   passaCarretera: {fileID: 8300000, guid: 6411ec062c91ec745a374897ee3769fe, type: 3}
   passaTerra: {fileID: 8300000, guid: 28c762e23c7fa834bb1109f962a288f0, type: 3}
   passaGespa: {fileID: 8300000, guid: b2b08bd9935516b46af383299e9d13ed, type: 3}
+  volumCarretera: 2
+  volumTerra: 0.3
+  volumGespa: 0.3
+  pitchMinCarretera: 0.95
+  pitchMaxCarretera: 1.05
+  pitchMinTerraGespa: 0.9
+  pitchMaxTerraGespa: 1.1
   indexTexturaTerra: 2
   indexTexturaGespa: 0
   distanciaRaycast: 1.5
@@ -7489,7 +7496,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 106
+  m_VersionIndex: 109
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
