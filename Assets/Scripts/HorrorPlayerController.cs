@@ -99,6 +99,7 @@ public class HorrorPlayerController : MonoBehaviour
 
     [Header("Footsteps (Passes)")]
     public ControladorPasses controladorPasses;
+    public float tempsPrimeraPassa = 0.3f;
     public float tempsPassaCaminant = 0.55f;
     public float tempsPassaCorrent = 0.35f;
     public float tempsPassaAjupit = 0.75f;
@@ -527,10 +528,18 @@ public class HorrorPlayerController : MonoBehaviour
 
         float horizontalSpeed = new Vector3(controller.velocity.x, 0f, controller.velocity.z).magnitude;
 
-        // Si estem quiets, preparem el temporitzador perquè la primera passa soni de seguida en moure'ns
         if (horizontalSpeed < 0.2f || currentState == MovementState.Idle)
         {
-            temporitzadorPasses = 0.1f;
+            // Si encara queda temps d'espera d'una passa recent, el deixem baixar a poc a poc
+            // però mai per sota de tempsPrimeraPassa (evita el doble so en parar i arrencar).
+            if (temporitzadorPasses > tempsPrimeraPassa)
+            {
+                temporitzadorPasses = Mathf.Max(tempsPrimeraPassa, temporitzadorPasses - Time.deltaTime);
+            }
+            else
+            {
+                temporitzadorPasses = tempsPrimeraPassa;
+            }
             return;
         }
 
