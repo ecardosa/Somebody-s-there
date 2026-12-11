@@ -562,16 +562,7 @@ public class HorrorPlayerController : MonoBehaviour
 
     private void HandleUnifiedInteraction()
     {
-        // 1. Deixar anar l'objecte de la mà dreta (E o Clic Esqeurra)
-        bool dropPressed = Input.GetKeyDown(dropKey) || (allowLeftClickDrop && Input.GetMouseButtonDown(0));
-        //print(dropPressed);
-        if (dropPressed && currentHeldItem != null && activeInteractable == null)
-        {
-            DropHeldItem();
-            return;
-        }
-
-        // 2. Si estem mantenint una interacció (p. ex. arrossegant porta o calaix)
+        // 1. Si estem mantenint una interacció (porta, calaix o objecte pesat)
         if (activeInteractable != null)
         {
             if (Input.GetMouseButton(0))
@@ -586,24 +577,39 @@ public class HorrorPlayerController : MonoBehaviour
             return;
         }
 
-        // 3. Detectar objecte interactuable sota la retícula
+        // 2. Detectar objecte interactuable sota la retícula
         RaycastHit hit;
         bool hasHit = UpdateHoveredInteractable(out hit);
 
-        // 4. Iniciar interacció amb Clic Esquerre
-        if (Input.GetMouseButtonDown(0) && hasHit && currentHoveredInteractable != null)
+        // 3. Clic Esquerre: prioritza interactuar (p. ex. obrir porta amb clau); si no apunta a res, deixa anar l'objecte
+        if (Input.GetMouseButtonDown(0))
         {
-            IInteractable target = currentHoveredInteractable;
-            ClearHoveredInteractable();
-
-            activeInteractable = target;
-            activeInteractable.OnInteractStart(this, hit);
-
-            // Si l'acció ha estat entrar a un forat, alliberem activeInteractable perquè el forat controla la sortida
-            if (IsPeeking)
+            if (hasHit && currentHoveredInteractable != null)
             {
-                activeInteractable = null;
+                IInteractable target = currentHoveredInteractable;
+                ClearHoveredInteractable();
+
+                activeInteractable = target;
+                activeInteractable.OnInteractStart(this, hit);
+
+                if (IsPeeking)
+                {
+                    activeInteractable = null;
+                }
+                return;
             }
+
+            if (allowLeftClickDrop && currentHeldItem != null)
+            {
+                DropHeldItem();
+                return;
+            }
+        }
+
+        // 4. Tecla E: sempre deixa anar l'objecte que portes a la mà
+        if (Input.GetKeyDown(dropKey) && currentHeldItem != null)
+        {
+            DropHeldItem();
         }
     }
 
@@ -681,6 +687,21 @@ public class HorrorPlayerController : MonoBehaviour
         currentHeldItem.OnDrop(dropDir);
         currentHeldItem = null;
         ScriptedEventManager.Instance?.NotifyItemDropped(dropped);
+    }
+
+    /// <summary>
+    /// Elimina definitivament l'objecte que el jugador porta a la mà (p. ex. una clau d'un sol ús).
+    /// </summary>
+    public void ConsumeHeldItem()
+    {
+        if (currentHeldItem == null) return;
+
+        PickupItem consumed = currentHeldItem;
+        currentHeldItem = null;
+        activeInteractable = null;
+
+        consumed.transform.SetParent(null);
+        Destroy(consumed.gameObject);
     }
 
     /// <summary>
