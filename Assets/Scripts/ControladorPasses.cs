@@ -7,6 +7,25 @@ public class ControladorPasses : MonoBehaviour
     public AudioClip passaCarretera; // PASSA
     public AudioClip passaTerra;     // PASSA TERRA
     public AudioClip passaGespa;     // PASSA GESPA
+    public AudioClip passaBassal;    // PASSA AIGUA
+
+    [Header("Volum de cada passa")]
+    [Range(0f, 2f)] public float volumCarretera = 2.0f;
+    [Range(0f, 2f)] public float volumTerra = 1.0f;
+    [Range(0f, 2f)] public float volumGespa = 1.0f;
+    [Range(0f, 2f)] public float volumBassal = 1.0f;
+
+    [Header("Variació de Pitch")]
+    public float pitchMinCarretera = 0.95f;
+    public float pitchMaxCarretera = 1.05f;
+
+    [Space]
+    public float pitchMinBassal = 0.9f;
+    public float pitchMaxBassal = 1.1f;
+
+    [Space]
+    public float pitchMinTerraGespa = 0.9f;
+    public float pitchMaxTerraGespa = 1.1f;
 
     [Header("Configuració del Terrain")]
     [Tooltip("Índex de la capa de terra a les Terrain Layers (comença per 0)")]
@@ -24,37 +43,76 @@ public class ControladorPasses : MonoBehaviour
     {
         RaycastHit hit;
 
-        // Llancem el raig cap avall des d'una mica per sobre dels peus del jugador
-        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, Vector3.down, out hit, distanciaRaycast, capesTerra))
+        if (Physics.Raycast(
+            transform.position + Vector3.up * 0.5f,
+            Vector3.down,
+            out hit,
+            distanciaRaycast,
+            capesTerra))
         {
-            AudioClip clipAReproduir = passaGespa; // So per defecte
+            AudioClip clipAReproduir = passaGespa;
+            float volumAReproduir = volumGespa;
+            float pitchMin = pitchMinTerraGespa;
+            float pitchMax = pitchMaxTerraGespa;
 
-            // 1. Comprovem si estem a la carretera (per Tag)
-            if (hit.collider.CompareTag("Carretera"))
+            SuperficieBassals superficie =
+                hit.collider.GetComponent<SuperficieBassals>();
+
+            // 1. Terra interior amb bassals.
+            if (superficie != null)
+            {
+                if (superficie.EsBassal(hit))
+                {
+                    clipAReproduir = passaBassal;
+                    volumAReproduir = volumBassal;
+                    pitchMin = pitchMinBassal;
+                    pitchMax = pitchMaxBassal;
+                }
+                else
+                {
+                    clipAReproduir = passaCarretera;
+                    volumAReproduir = volumCarretera;
+                    pitchMin = pitchMinCarretera;
+                    pitchMax = pitchMaxCarretera;
+                }
+            }
+
+            // 2. Carretera.
+            else if (hit.collider.CompareTag("Carretera"))
             {
                 clipAReproduir = passaCarretera;
+                volumAReproduir = volumCarretera;
+                pitchMin = pitchMinCarretera;
+                pitchMax = pitchMaxCarretera;
             }
-            // 2. Si no, comprovem si estem trepitjant el Terrain de Unity
+
+            // 3. Terrain de Unity.
             else if (hit.collider.GetComponent<Terrain>() != null)
             {
-                Terrain terreny = hit.collider.GetComponent<Terrain>();
-                int indexTextura = ObtenirTexturaDominant(hit.point, terreny);
+                Terrain terreny =
+                    hit.collider.GetComponent<Terrain>();
+
+                int indexTextura =
+                    ObtenirTexturaDominant(hit.point, terreny);
 
                 if (indexTextura == indexTexturaTerra)
                 {
                     clipAReproduir = passaTerra;
+                    volumAReproduir = volumTerra;
                 }
                 else if (indexTextura == indexTexturaGespa)
                 {
                     clipAReproduir = passaGespa;
+                    volumAReproduir = volumGespa;
                 }
             }
 
-            // Reproduïm el so amb una petita variació de to (pitch) perquè no soni robòtic
-            if (clipAReproduir != null)
+            // Reproducció del so.
+            if (clipAReproduir != null && audioSource != null)
             {
-                audioSource.pitch = Random.Range(0.9f, 1.1f);
-                audioSource.PlayOneShot(clipAReproduir);
+                audioSource.pitch = Random.Range(pitchMin, pitchMax);
+                audioSource.PlayOneShot(
+                    clipAReproduir, volumAReproduir);
             }
         }
     }
