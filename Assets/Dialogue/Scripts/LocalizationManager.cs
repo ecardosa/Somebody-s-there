@@ -19,6 +19,7 @@ public class LocalizationManager : MonoBehaviour
     private class DialogueLine
     {
         public string id;
+        public string speaker;
         public string text;
         public float duration;
     }
@@ -93,6 +94,16 @@ public class LocalizationManager : MonoBehaviour
         Debug.LogWarning("Dialogue not found: " + id);
 
         return id;
+    }
+
+    public string GetSpeaker(string id)
+    {
+        if (localizedLines.TryGetValue(id, out DialogueLine line))
+        {
+            return line.speaker ?? "";
+        }
+
+        return "";
     }
 
     public float GetDuration(string id)
