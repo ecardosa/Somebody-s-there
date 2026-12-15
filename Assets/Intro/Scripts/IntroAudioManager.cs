@@ -113,4 +113,28 @@ public class IntroAudioManager : MonoBehaviour
 
         ambientNight.volume = targetVolume;
     }
+
+    public IEnumerator FadeOutNightAmbient(float duration)
+    {
+        if (ambientNight == null)
+            yield break;
+
+        float initialVolume = ambientNight.volume;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            ambientNight.volume = Mathf.Lerp(
+                initialVolume, 0f, elapsed / duration
+            );
+
+            yield return null;
+        }
+
+        ambientNight.volume = 0f;
+        ambientNight.Stop();
+        ambientNight.volume = initialVolume;
+    }
 }

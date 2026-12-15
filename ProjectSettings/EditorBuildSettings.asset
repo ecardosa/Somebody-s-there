@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ProvesPato.unity
     guid: ef8f094da38646f40a2d6cbd4f840878
+  - enabled: 1
+    path: Assets/Scenes/TestPlanta1_V2/TestPlanta1_V2.unity
+    guid: 46f01fedba70fc943bbb4ababaf74597
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
