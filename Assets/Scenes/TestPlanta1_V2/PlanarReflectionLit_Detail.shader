@@ -1,5 +1,5 @@
 
-Shader "Custom/PlanarReflectionLit"
+Shader "Custom/PlanarReflectionLit_Detail"
 {
     Properties
     {
@@ -11,6 +11,10 @@ Shader "Custom/PlanarReflectionLit"
 
         [Normal] _BumpMap("Normal Map", 2D) = "bump" {}
         _BumpScale("Normal Strength", Range(0,2)) = 0.5
+
+        [Normal] [NoScaleOffset] _DetailNormalMap("Detail Normal Map", 2D) = "bump" {}
+        _DetailNormalStrength("Detail Normal Strength", Range(0,2)) = 0.7
+        _DetailTiling("Detail Tiling", Float) = 30
 
         _ReflectionIntensity("Reflection Intensity", Range(0,2)) = 1
         _PuddleThreshold("Puddle Threshold", Range(0,1)) = 0.7
@@ -59,6 +63,9 @@ Shader "Custom/PlanarReflectionLit"
             TEXTURE2D(_BumpMap);
             SAMPLER(sampler_BumpMap);
 
+            TEXTURE2D(_DetailNormalMap);
+            SAMPLER(sampler_DetailNormalMap);
+
             TEXTURE2D(_PlanarReflectionTexture);
             SAMPLER(sampler_PlanarReflectionTexture);
 
@@ -67,6 +74,8 @@ Shader "Custom/PlanarReflectionLit"
                 float4 _BaseMap_ST;
                 half _Smoothness;
                 half _BumpScale;
+                half _DetailNormalStrength;
+                float _DetailTiling;
                 half _ReflectionIntensity;
                 half _PuddleThreshold;
                 half _PuddleSoftness;
@@ -132,10 +141,29 @@ Shader "Custom/PlanarReflectionLit"
                 half smoothness =
                     metallicMap.a * _Smoothness;
 
+                // Identificar els bassals mitjançant
+                // el canal Alpha del Metallic Map.
+
+                half puddleMask = smoothstep(
+                    _PuddleThreshold,
+                    _PuddleThreshold + _PuddleSoftness,
+                    smoothness);
+
                 half3 normalTS = UnpackNormalScale(
                     SAMPLE_TEXTURE2D(
                         _BumpMap, sampler_BumpMap, IN.uv),
                     _BumpScale);
+
+                // Detall del formigo, atenuat als bassals.
+                half3 detailNormalTS = UnpackNormalScale(
+                    SAMPLE_TEXTURE2D(_DetailNormalMap,
+                        sampler_DetailNormalMap, IN.uv * _DetailTiling),
+                    _DetailNormalStrength * (1.0h - puddleMask));
+
+                // Combinar normals en espai tangent (whiteout blending).
+                normalTS = normalize(half3(
+                    normalTS.xy + detailNormalTS.xy,
+                    normalTS.z * detailNormalTS.z));
 
                 float3 normalWS = normalize(IN.normalWS);
                 float3 tangentWS = normalize(IN.tangentWS.xyz);
@@ -183,14 +211,6 @@ Shader "Custom/PlanarReflectionLit"
                 half4 litColor =
                     UniversalFragmentPBR(
                         inputData, surfaceData);
-
-                // Identificar els bassals mitjançant
-                // el canal Alpha del Metallic Map.
-
-                half puddleMask = smoothstep(
-                    _PuddleThreshold,
-                    _PuddleThreshold + _PuddleSoftness,
-                    smoothness);
 
                 // Llegir la textura de la càmera reflectida.
 
