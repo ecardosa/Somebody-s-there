@@ -1510,11 +1510,11 @@ Transform:
   m_GameObject: {fileID: 162262500}
   serializedVersion: 2
   m_LocalRotation: {x: -0.013292673, y: -0.019356279, z: 0.005168852, w: 0.9997109}
-  m_LocalPosition: {x: -0.42435837, y: 1.1877645, z: -0.2880292}
+  m_LocalPosition: {x: -0.4243584, y: 1.1877645, z: -0.2880292}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1179611634}
+  - {fileID: 5367510028193156272}
   m_Father: {fileID: 1194685838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &204075701
@@ -3365,11 +3365,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7aedd887f7acb642988894b159b1362, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightPickup
-  playerCamera: {fileID: 1647030091}
-  playerController: {fileID: 1179611636}
+  playerCamera: {fileID: 493559966187764212}
+  playerController: {fileID: 2227292003027795091}
   dayNightController: {fileID: 1486580532}
   playerFlashlight: {fileID: 1629069607}
-  flashlightSpotlight: {fileID: 1245186639}
+  flashlightSpotlight: {fileID: 2305587260894448451}
   interactionDistance: 2.5
 --- !u!1 &661844512
 GameObject:
@@ -3561,7 +3561,7 @@ MonoBehaviour:
   splinePointsInput: []
   customPoints: []
   handleObject: {fileID: 0}
---- !u!28 &757257606
+--- !u!28 &828826724
 Texture2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3573,12 +3573,12 @@ Texture2D:
     Hash: 00000000000000000000000000000000
   m_IsAlphaChannelOptional: 0
   serializedVersion: 4
-  m_Width: 2
+  m_Width: 10
   m_Height: 2
-  m_CompleteImageSize: 20
+  m_CompleteImageSize: 112
   m_MipsStripped: 0
   m_TextureFormat: 4
-  m_MipCount: 2
+  m_MipCount: 4
   m_IsReadable: 1
   m_IsPreProcessed: 0
   m_IgnoreMipmapLimit: 1
@@ -3600,8 +3600,54 @@ Texture2D:
   m_LightmapFormat: 0
   m_ColorSpace: 1
   m_PlatformBlob: 
-  image data: 20
-  _typelessdata: 4d4d4dff4d4d4dff4d4d4dff4d4d4dff4d4d4dff
+  image data: 112
+  _typelessdata: ffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffcc
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+--- !u!28 &856972025
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 12
+  m_Height: 12
+  m_CompleteImageSize: 760
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 4
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 760
+  _typelessdata: 0000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc0000000000000000000000000000000000000000ffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffcc0000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc000000000000000000000000000000000000000000000000000000007f7f7f667f7f7f66000000000000000000000000000000007f7f7f667f7f7f6600000000000000007f7f7f667f7f7f66bfbfbf99bfbfbf997f7f7f667f7f7f667f7f7f667f7f7f66bfbfbf99bfbfbf997f7f7f667f7f7f6600000000000000007f7f7f667f7f7f66000000000000000000000000000000007f7f7f667f7f7f660000000000000000000000007f7f7f66000000007f7f7f66bfbfbf997f7f7f66000000007f7f7f6600000000bfbfbf99
   m_StreamData:
     serializedVersion: 2
     offset: 0
@@ -4123,52 +4169,6 @@ MonoBehaviour:
   backupObject: {fileID: 0}
   terrain: {fileID: 0}
   terrainSO: {fileID: 0}
---- !u!28 &950484933
-Texture2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 4
-  m_Width: 2
-  m_Height: 2
-  m_CompleteImageSize: 20
-  m_MipsStripped: 0
-  m_TextureFormat: 4
-  m_MipCount: 2
-  m_IsReadable: 1
-  m_IsPreProcessed: 0
-  m_IgnoreMipmapLimit: 1
-  m_MipmapLimitGroupName: 
-  m_StreamingMipmaps: 0
-  m_StreamingMipmapsPriority: 0
-  m_VTOnly: 0
-  m_AlphaIsTransparency: 0
-  m_ImageCount: 1
-  m_TextureDimension: 2
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 0
-    m_WrapV: 0
-    m_WrapW: 0
-  m_LightmapFormat: 0
-  m_ColorSpace: 1
-  m_PlatformBlob: 
-  image data: 20
-  _typelessdata: 383838ff383838ff383838ff383838ff383838ff
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
 --- !u!1 &964759294
 GameObject:
   m_ObjectHideFlags: 0
@@ -4712,6 +4712,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!28 &980881641
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 2
+  m_Height: 2
+  m_CompleteImageSize: 20
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 2
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 20
+  _typelessdata: 4d4d4dff4d4d4dff4d4d4dff4d4d4dff4d4d4dff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
 --- !u!114 &989655699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4859,11 +4905,6 @@ MonoBehaviour:
   dialogueManager: {fileID: 258669592}
   dialogueName: bench_night
   playOnlyOnce: 1
---- !u!4 &1016613802 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6251018997128726555, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1125613828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4995,9 +5036,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IntroManager
   openingTimeline: {fileID: 1364062494}
   cinematicCamera: {fileID: 1522802993}
-  playerCamera: {fileID: 1647030091}
-  playerAudioListener: {fileID: 1647030090}
-  carPlayerController: {fileID: 1179611635}
+  playerCamera: {fileID: 493559966187764212}
+  playerAudioListener: {fileID: 5315928581089604891}
+  carPlayerController: {fileID: 3485684054067491607}
   openingCanvas: {fileID: 461243724}
   introAudioManager: {fileID: 705739788}
 --- !u!4 &1141447466
@@ -5091,38 +5132,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.15, y: 0.96395546, z: 1.11}
   m_Center: {x: -0.02, y: 0.012145251, z: -0.4902371}
---- !u!4 &1179611634 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1179611635 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3485684052695385188, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65e8488530f1fcb4e8d405370b05ebb5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CarPlayerController
---- !u!114 &1179611636 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2227292003811625952, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9221d0d57dcb2114591a79b5e109018c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HorrorPlayerController
---- !u!143 &1179611637 stripped
-CharacterController:
-  m_CorrespondingSourceObject: {fileID: 613358800798522092, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1181305239
 GameObject:
   m_ObjectHideFlags: 0
@@ -5602,13 +5611,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarInteractionController
   driverDoor: {fileID: 1178535914}
   splineAnimate: {fileID: 1194685835}
-  playerCamera: {fileID: 1647030091}
+  playerCamera: {fileID: 493559966187764212}
   openAngle: 70
   doorSpeed: 3
-  player: {fileID: 1179611634}
-  cameraPivot: {fileID: 1016613802}
-  carPlayerController: {fileID: 1179611635}
-  horrorPlayerController: {fileID: 1179611636}
+  player: {fileID: 5367510028193156272}
+  cameraPivot: {fileID: 6251018998500769640}
+  carPlayerController: {fileID: 3485684054067491607}
+  horrorPlayerController: {fileID: 2227292003027795091}
   exitLean: {fileID: 661844513}
   exitOutside: {fileID: 1849799274}
   exitFeet: {fileID: 2136998926}
@@ -5616,7 +5625,7 @@ MonoBehaviour:
   leanTime: 0.6
   outsideTime: 0.8
   standTime: 0.7
-  characterController: {fileID: 1179611637}
+  characterController: {fileID: 613358799444258207}
   interactionDistance: 2
   introAudioManager: {fileID: 705739788}
   carArrivalDialogue: {fileID: 1324102085}
@@ -9644,8 +9653,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d02f7576089b0274b8d10b1748863637, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RearDoorInteractionController
-  playerCamera: {fileID: 1647030091}
-  playerController: {fileID: 1179611636}
+  playerCamera: {fileID: 493559966187764212}
+  playerController: {fileID: 2227292003027795091}
   dayNightController: {fileID: 1486580532}
   introAudioManager: {fileID: 705739788}
   openAngle: 70
@@ -9673,57 +9682,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.11, y: 0.9645784, z: 0.84}
   m_Center: {x: -0.04, y: 0.06573933, z: -0.48531863}
---- !u!1 &1245186639 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2305587259036875824, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
---- !u!28 &1246158266
-Texture2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 4
-  m_Width: 2
-  m_Height: 2
-  m_CompleteImageSize: 20
-  m_MipsStripped: 0
-  m_TextureFormat: 4
-  m_MipCount: 2
-  m_IsReadable: 1
-  m_IsPreProcessed: 0
-  m_IgnoreMipmapLimit: 1
-  m_MipmapLimitGroupName: 
-  m_StreamingMipmaps: 0
-  m_StreamingMipmapsPriority: 0
-  m_VTOnly: 0
-  m_AlphaIsTransparency: 0
-  m_ImageCount: 1
-  m_TextureDimension: 2
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 0
-    m_WrapV: 0
-    m_WrapW: 0
-  m_LightmapFormat: 0
-  m_ColorSpace: 1
-  m_PlatformBlob: 
-  image data: 20
-  _typelessdata: 414141ff414141ff414141ff414141ff414141ff
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
 --- !u!114 &1259022644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9990,7 +9948,7 @@ AudioLowPassFilter:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!28 &1271676467
+--- !u!28 &1316699885
 Texture2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10002,12 +9960,12 @@ Texture2D:
     Hash: 00000000000000000000000000000000
   m_IsAlphaChannelOptional: 0
   serializedVersion: 4
-  m_Width: 10
+  m_Width: 2
   m_Height: 2
-  m_CompleteImageSize: 112
+  m_CompleteImageSize: 20
   m_MipsStripped: 0
   m_TextureFormat: 4
-  m_MipCount: 4
+  m_MipCount: 2
   m_IsReadable: 1
   m_IsPreProcessed: 0
   m_IgnoreMipmapLimit: 1
@@ -10029,8 +9987,8 @@ Texture2D:
   m_LightmapFormat: 0
   m_ColorSpace: 1
   m_PlatformBlob: 
-  image data: 112
-  _typelessdata: ffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffcc
+  image data: 20
+  _typelessdata: 414141ff414141ff414141ff414141ff414141ff
   m_StreamData:
     serializedVersion: 2
     offset: 0
@@ -10100,8 +10058,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 123526ba303c591429411150cfd0a9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BunkerDoorInteraction
-  playerCamera: {fileID: 1647030091}
-  playerController: {fileID: 1179611636}
+  playerCamera: {fileID: 493559966187764212}
+  playerController: {fileID: 2227292003027795091}
   dayNightController: {fileID: 1486580532}
   interactionDistance: 2.5
   destinationScene: TestPlanta1_V2
@@ -10149,8 +10107,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a14c84c6f9f07e42a7a7b990d859a63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BenchInteractionController
-  playerCamera: {fileID: 1647030091}
-  playerController: {fileID: 1179611636}
+  playerCamera: {fileID: 493559966187764212}
+  playerController: {fileID: 2227292003027795091}
   sitApproach: {fileID: 2128486608}
   sitSeated: {fileID: 2141502014}
   sitStanding: {fileID: 558057343}
@@ -10167,7 +10125,7 @@ MonoBehaviour:
   dayNightController: {fileID: 1486580532}
   nightHoldTime: 2
   standDuration: 1.5
-  characterController: {fileID: 1179611637}
+  characterController: {fileID: 613358799444258207}
   introAudioManager: {fileID: 705739788}
 --- !u!1 &1364062492
 GameObject:
@@ -11585,20 +11543,56 @@ MonoBehaviour:
   backupObject: {fileID: 0}
   terrain: {fileID: 0}
   terrainSO: {fileID: 0}
+--- !u!28 &1624529911
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 2
+  m_Height: 2
+  m_CompleteImageSize: 20
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 2
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 20
+  _typelessdata: 383838ff383838ff383838ff383838ff383838ff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
 --- !u!1 &1629069607 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 2493900564372145876, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
---- !u!81 &1647030090 stripped
-AudioListener:
-  m_CorrespondingSourceObject: {fileID: 5315928581891261032, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
-  m_PrefabAsset: {fileID: 0}
---- !u!20 &1647030091 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 493559967500013191, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-  m_PrefabInstance: {fileID: 1908979571}
+  m_CorrespondingSourceObject: {fileID: 5176994142688365508, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1650082120
 MonoBehaviour:
@@ -12878,129 +12872,6 @@ MonoBehaviour:
   splinePointsInput: []
   customPoints: []
   handleObject: {fileID: 0}
---- !u!28 &1895390249
-Texture2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 4
-  m_Width: 12
-  m_Height: 12
-  m_CompleteImageSize: 760
-  m_MipsStripped: 0
-  m_TextureFormat: 4
-  m_MipCount: 4
-  m_IsReadable: 1
-  m_IsPreProcessed: 0
-  m_IgnoreMipmapLimit: 1
-  m_MipmapLimitGroupName: 
-  m_StreamingMipmaps: 0
-  m_StreamingMipmapsPriority: 0
-  m_VTOnly: 0
-  m_AlphaIsTransparency: 0
-  m_ImageCount: 1
-  m_TextureDimension: 2
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 0
-    m_WrapV: 0
-    m_WrapW: 0
-  m_LightmapFormat: 0
-  m_ColorSpace: 1
-  m_PlatformBlob: 
-  image data: 760
-  _typelessdata: 0000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc0000000000000000000000000000000000000000ffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffccffffffcc0000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffccffffffcc000000000000000000000000000000000000000000000000000000007f7f7f667f7f7f66000000000000000000000000000000007f7f7f667f7f7f6600000000000000007f7f7f667f7f7f66bfbfbf99bfbfbf997f7f7f667f7f7f667f7f7f667f7f7f66bfbfbf99bfbfbf997f7f7f667f7f7f6600000000000000007f7f7f667f7f7f66000000000000000000000000000000007f7f7f667f7f7f660000000000000000000000007f7f7f66000000007f7f7f66bfbfbf997f7f7f66000000007f7f7f6600000000bfbfbf99
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
---- !u!1001 &1908979571
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 162262501}
-    m_Modifications:
-    - target: {fileID: 307347282999770656, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 27084345}
-    - target: {fileID: 613358800798522092, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2227292003811625952, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2664832592149057651, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4522762917503000114, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 27084345}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5367510029002111939, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7077895058105558783, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b0fe95c2d03cdc342b949878bdd23064, type: 3}
 --- !u!1 &1926739210
 GameObject:
   m_ObjectHideFlags: 0
@@ -13718,11 +13589,11 @@ MonoBehaviour:
   infoTexture: {fileID: 0}
   infoTexture2: {fileID: 0}
   infoTextures: []
-  plusSignTexture: {fileID: 1895390249}
-  minSignTexture: {fileID: 1271676467}
-  signPostHeaderBG: {fileID: 950484933}
-  signPostListBG: {fileID: 1246158266}
-  signPostListSelBG: {fileID: 757257606}
+  plusSignTexture: {fileID: 856972025}
+  minSignTexture: {fileID: 828826724}
+  signPostHeaderBG: {fileID: 1624529911}
+  signPostListBG: {fileID: 1316699885}
+  signPostListSelBG: {fileID: 980881641}
   editorSkin: 0
   showAllPrefabs: 1
   standardPrefabsFlag: 0
@@ -13771,15 +13642,15 @@ MonoBehaviour:
   mirrorCrossings: 1
   terrainNames:
   - All Terrains
+  - Terrain_(-100.00, -50.00, -100.00)
   - Terrain_(-100.00, -50.00, 0.00)
   - Terrain_(0.00, 0.00, -100.00)
-  - Terrain_(-100.00, -50.00, -100.00)
   - Terrain
   terrainObjects:
   - {fileID: 0}
+  - {fileID: 947253428}
   - {fileID: 1599977337}
   - {fileID: 941178185}
-  - {fileID: 947253428}
   - {fileID: 1488402692}
   terrainSplatTextures:
   - Splat 1 - Hierba
@@ -15118,19 +14989,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c3a2e9c7a879b7d41b29957e6f9ed6c0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.5233629
+      value: 0.5160046
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c3a2e9c7a879b7d41b29957e6f9ed6c0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.5233629
+      value: -0.5160046
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c3a2e9c7a879b7d41b29957e6f9ed6c0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.4754906
+      value: -0.4834659
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c3a2e9c7a879b7d41b29957e6f9ed6c0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.4754906
+      value: -0.4834659
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c3a2e9c7a879b7d41b29957e6f9ed6c0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -15142,7 +15013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c3a2e9c7a879b7d41b29957e6f9ed6c0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -84.512
+      value: -86.271
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15297,6 +15168,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1846409689}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!20 &493559966187764212 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 639972136928291609, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
+--- !u!143 &613358799444258207 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 4132134861158720233, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2227292003027795091 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8145784656170814035, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9221d0d57dcb2114591a79b5e109018c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorPlayerController
+--- !u!1 &2305587260894448451 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4098591634566350576, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3485684054067491607 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8365092430927653823, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e8488530f1fcb4e8d405370b05ebb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarPlayerController
 --- !u!1001 &3875248128814513823
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15378,6 +15286,86 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+--- !u!81 &5315928581089604891 stripped
+AudioListener:
+  m_CorrespondingSourceObject: {fileID: 7771868829935604021, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5367510028193156272 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5906992098214399859
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 162262501}
+    m_Modifications:
+    - target: {fileID: 220330661205478546, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 27084345}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721146154610432151, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3001296663516658976, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 27084345}
+    - target: {fileID: 8276918460094906283, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+      propertyPath: m_Name
+      value: Player_Enviroment
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+--- !u!4 &6251018998500769640 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6009036442706180728, guid: ecc0357ebc59ca342b0df1fcffb51c07, type: 3}
+  m_PrefabInstance: {fileID: 5906992098214399859}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

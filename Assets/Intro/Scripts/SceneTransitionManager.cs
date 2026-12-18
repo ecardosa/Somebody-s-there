@@ -19,7 +19,6 @@ public class SceneTransitionManager : MonoBehaviour
     [Header("Transition Times")]
     [SerializeField] private float fadeOutDuration = 1f;
     [SerializeField] private float titleDelay = 0.5f;
-    [SerializeField] private float titleFadeIn = 1f;
     [SerializeField] private float titleHold = 3f;
     [SerializeField] private float titleFadeOut = 1f;
     [SerializeField] private float fadeInDuration = 1.5f;
@@ -91,7 +90,7 @@ public class SceneTransitionManager : MonoBehaviour
         {
             yield return new WaitForSecondsRealtime(titleDelay);
 
-            yield return FadeGroup(gameTitle, 1f, titleFadeIn);
+            gameTitle.alpha = 1f;
 
             yield return new WaitForSecondsRealtime(titleHold);
 
