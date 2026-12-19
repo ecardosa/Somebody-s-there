@@ -27,6 +27,12 @@ public class SceneTransitionManager : MonoBehaviour
 
     public bool IsTransitioning { get; private set; }
 
+    // Estat persistent de la llanterna.
+    private bool hasSavedFlashlightState = false;
+    private bool savedHasFlashlight;
+    private bool savedLightOn;
+    private float savedBatteryPercentage;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -40,6 +46,43 @@ public class SceneTransitionManager : MonoBehaviour
 
         blackBackground.alpha = 0f;
         gameTitle.alpha = 0f;
+    }
+
+    // MÈTODE PER GUARDAR ESTAT DE LA LLANTERNA //
+    public void SaveFlashlightState(HorrorPlayerController player)
+    {
+        if (player == null || player.flashlight == null)
+        {
+            hasSavedFlashlightState = false;
+            return;
+        }
+
+        savedHasFlashlight = player.hasFlashlight;
+        savedLightOn = player.flashlight.IsLightOn;
+        savedBatteryPercentage = player.flashlight.BatteryPercentage;
+
+        hasSavedFlashlightState = true;
+    }
+
+    // MÈTODE PER RESTAURAR ESTAT DE LA LLANTERNA //
+    private void RestoreFlashlightState(HorrorPlayerController player)
+    {
+        if (!hasSavedFlashlightState)
+            return;
+
+        if (player == null || player.flashlight == null)
+        {
+            return;
+        }
+
+        player.hasFlashlight = savedHasFlashlight;
+
+        player.flashlight.RestoreState(
+            savedLightOn,
+            savedBatteryPercentage
+        );
+
+        hasSavedFlashlightState = false;
     }
 
     public void LoadScene(string sceneName, bool showTitle)
@@ -107,6 +150,13 @@ public class SceneTransitionManager : MonoBehaviour
             yield return null;
 
         yield return null;
+
+        // Busquem el Player de la nova escena.
+        HorrorPlayerController newPlayer =
+            FindFirstObjectByType<HorrorPlayerController>();
+
+        // Restaurem l'estat de la llanterna.
+        RestoreFlashlightState(newPlayer);
 
         // Recuperem la imatge.
         yield return FadeGroup(

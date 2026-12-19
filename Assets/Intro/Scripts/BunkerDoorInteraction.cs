@@ -59,6 +59,10 @@ public class BunkerDoorInteraction : MonoBehaviour
             return;
         }
 
+        // Guardem l'estat de la llanterna.
+        SceneTransitionManager.Instance.SaveFlashlightState(
+            playerController);
+
         // Bloquegem els controls del jugador.
         playerController.SetControlLocked(true);
 

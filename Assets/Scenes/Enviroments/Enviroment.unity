@@ -5144,6 +5144,7 @@ GameObject:
   - component: {fileID: 1181305242}
   - component: {fileID: 1181305241}
   - component: {fileID: 1181305243}
+  - component: {fileID: 1181305244}
   m_Layer: 5
   m_Name: GameTitle
   m_TagString: Untagged
@@ -5190,10 +5191,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "SOMEBODY'S \nTHERE"
+  m_text: '<size=110>SOMEBODY''S</size>
+
+    <size=150>THERE</size>'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 822f37d4b455fa34699bba63de285b45, type: 2}
+  m_sharedMaterial: {fileID: -4213604162847025502, guid: 822f37d4b455fa34699bba63de285b45, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5227,7 +5230,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 8
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -5282,6 +5285,30 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &1181305244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1181305239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81cba0b7fc9270b41a87a521f20003f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameTitleAnimation
+  titleText: {fileID: 1181305241}
+  canvasGroup: {fileID: 1181305243}
+  startScale: 1
+  endScale: 1.1
+  animationDuration: 6
+  startSpacing: 8
+  endSpacing: 14
+  enableFlicker: 1
+  flickerIntervalMin: 0.8
+  flickerIntervalMax: 2
+  flickerDuration: 0.08
+  flickerOpacity: 0.65
 --- !u!1 &1183527984
 GameObject:
   m_ObjectHideFlags: 0
@@ -12671,7 +12698,6 @@ MonoBehaviour:
   ambientFadeOutDuration: 2
   fadeOutDuration: 1
   titleDelay: 0.5
-  titleFadeIn: 1
   titleHold: 3
   titleFadeOut: 1
   fadeInDuration: 1.5
