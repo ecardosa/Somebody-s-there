@@ -30,6 +30,15 @@ public class DoorController : MonoBehaviour, IInteractable
 
     [Header("Key Settings")]
     [SerializeField] private string requiredKeyId = "";
+    [SerializeField] private Transform keyApproach;
+    [SerializeField] private Transform keyInserted;
+    [SerializeField] private Transform keyTurned;
+    [SerializeField] private float keyApproachDuration = 0.4f;
+    [SerializeField] private float keyInsertDuration = 0.35f;
+    [SerializeField] private float keyTurnDuration = 0.5f;
+    [SerializeField] private float keyReturnTurnDuration = 0.4f;
+    [SerializeField] private float keyWithdrawDuration = 0.5f;
+    [SerializeField] private float keyReturnToHandDuration = 0.4f;
 
     [Header("Handle Animation")]
     [SerializeField] private float handleAngle = 30f;
@@ -114,9 +123,14 @@ public class DoorController : MonoBehaviour, IInteractable
                 string.Equals(key.keyId.Trim(), requiredKeyId.Trim(),
                     StringComparison.OrdinalIgnoreCase))
             {
-                UnlockDoor();
-                if (key.consumeOnUnlock)
-                    player.ConsumeHeldItem();
+                if (keyApproach != null && keyInserted != null && keyTurned != null)
+                    StartCoroutine(AnimateKeyUnlock(player, key));
+                else
+                {
+                    UnlockDoor();
+                    if (key.consumeOnUnlock)
+                        player.ConsumeHeldItem();
+                }
             }
             else
             {
@@ -129,6 +143,89 @@ public class DoorController : MonoBehaviour, IInteractable
         {
             StartCoroutine(AnimateDoor(!isOpen));
         }
+    }
+
+    private Quaternion KeyTargetRotation(Transform target)
+    {
+        Vector3 right = target.TransformVector(Vector3.right).normalized;
+        Vector3 up = target.TransformVector(Vector3.up).normalized;
+        return Quaternion.LookRotation(Vector3.Cross(right, up), up);
+    }
+
+    private IEnumerator AnimateKeyUnlock(HorrorPlayerController player, KeyItem key)
+    {
+        isAnimating = true;
+        player.SetKeyAnimationPlaying(true);
+
+        Transform keyTransform = key.transform;
+        Transform hand = keyTransform.parent;
+        Vector3 handPosition = keyTransform.localPosition;
+        Quaternion handRotation = keyTransform.localRotation;
+        Vector3 handScale = keyTransform.localScale;
+        keyTransform.SetParent(null, true);
+
+        yield return MoveKey(keyTransform, keyApproach.position,
+            KeyTargetRotation(keyApproach), keyApproachDuration);
+
+        PlayDoorSound(unlockSound);
+
+        yield return MoveKey(keyTransform, keyInserted.position,
+            KeyTargetRotation(keyInserted), keyInsertDuration);
+        yield return MoveKey(keyTransform, keyTurned.position,
+            KeyTargetRotation(keyTurned), keyTurnDuration);
+        yield return MoveKey(keyTransform, keyInserted.position,
+            KeyTargetRotation(keyInserted), keyReturnTurnDuration);
+        yield return MoveKey(keyTransform, keyApproach.position,
+            KeyTargetRotation(keyApproach), keyWithdrawDuration);
+
+        if (key != null && player.currentHeldItem == key)
+        {
+            if (hand != null)
+            {
+                yield return MoveKey(keyTransform, hand.TransformPoint(handPosition),
+                    hand.rotation * handRotation, keyReturnToHandDuration);
+            }
+
+            if (key != null && player.currentHeldItem == key)
+            {
+                locked = false;
+                if (key.consumeOnUnlock)
+                    player.ConsumeHeldItem();
+                else if (hand != null)
+                {
+                    keyTransform.SetParent(hand, false);
+                    keyTransform.localPosition = handPosition;
+                    keyTransform.localRotation = handRotation;
+                    keyTransform.localScale = handScale;
+                }
+            }
+        }
+
+        player.SetKeyAnimationPlaying(false);
+        isAnimating = false;
+    }
+
+    private IEnumerator MoveKey(Transform key, Vector3 position,
+        Quaternion rotation, float duration)
+    {
+        if (key == null) yield break;
+
+        Vector3 startPosition = key.position;
+        Quaternion startRotation = key.rotation;
+        float elapsed = 0f;
+
+        while (elapsed < duration && key != null)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
+            key.SetPositionAndRotation(
+                Vector3.Lerp(startPosition, position, t),
+                Quaternion.Slerp(startRotation, rotation, t));
+            yield return null;
+        }
+
+        if (key != null)
+            key.SetPositionAndRotation(position, rotation);
     }
 
     public void UnlockDoor()

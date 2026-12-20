@@ -1,5 +1,67 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1865131957949309150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4471260564461220119}
+  m_Layer: 0
+  m_Name: Key_Approach
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4471260564461220119
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865131957949309150}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
+  m_LocalPosition: {x: 0.8563, y: -0.082, z: 0.098}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4933994913258110018}
+  m_LocalEulerAnglesHint: {x: 90, y: 90, z: 0}
+--- !u!1 &3808417093971353767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3635451913209730449}
+  m_Layer: 0
+  m_Name: Key_Turned
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3635451913209730449
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3808417093971353767}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0.8563, y: -0.082, z: 0.015}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4933994913258110018}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &4139274206406322707
 GameObject:
   m_ObjectHideFlags: 0
@@ -90,6 +152,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4370084818104770238
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1140547199825323468}
+  m_Layer: 0
+  m_Name: Key_Inserted
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1140547199825323468
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4370084818104770238}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
+  m_LocalPosition: {x: 0.8563, y: -0.082, z: 0.015}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4933994913258110018}
+  m_LocalEulerAnglesHint: {x: 90, y: 90, z: 0}
 --- !u!1 &6268708635041584338
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,6 +330,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 205515926261102980}
+  - {fileID: 4471260564461220119}
+  - {fileID: 1140547199825323468}
+  - {fileID: 3635451913209730449}
   m_Father: {fileID: 7443485706651498149}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3071745746309241469
@@ -337,6 +433,16 @@ MonoBehaviour:
   openDuration: 1.2
   startsOpen: 0
   locked: 0
+  requiredKeyId: 
+  keyApproach: {fileID: 4471260564461220119}
+  keyInserted: {fileID: 1140547199825323468}
+  keyTurned: {fileID: 3635451913209730449}
+  keyApproachDuration: 0.4
+  keyInsertDuration: 0.35
+  keyTurnDuration: 0.5
+  keyReturnTurnDuration: 0.4
+  keyWithdrawDuration: 0.5
+  keyReturnToHandDuration: 0.4
   handleAngle: 30
   handlePressDuration: 0.15
   handleReleaseDuration: 0.2
@@ -348,6 +454,7 @@ MonoBehaviour:
   openSound: {fileID: 8300000, guid: a489d5ed239b0de499d5383dbcd986ac, type: 3}
   closeSound: {fileID: 8300000, guid: b2ce84e9d14e52b42924d8e775dbda91, type: 3}
   lockedSound: {fileID: 8300000, guid: f70612a1a7ce63345a28bb69864b9736, type: 3}
+  unlockSound: {fileID: 0}
 --- !u!1 &7784263583442447391
 GameObject:
   m_ObjectHideFlags: 0

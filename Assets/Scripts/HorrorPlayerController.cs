@@ -218,6 +218,8 @@ public class HorrorPlayerController : MonoBehaviour
     private float cinematicLookSpeed = 5f;
 
     public bool IsControlLocked => isControlLocked;
+    private bool isKeyAnimationPlaying = false;
+
 
     private void Awake()
     {
@@ -571,6 +573,7 @@ public class HorrorPlayerController : MonoBehaviour
 
     private void HandleUnifiedInteraction()
     {
+        if (isKeyAnimationPlaying) return;
         // 1. Si estem mantenint una interacció (porta, calaix o objecte pesat)
         if (activeInteractable != null)
         {
@@ -1142,4 +1145,9 @@ public class HorrorPlayerController : MonoBehaviour
 
         cameraPivot.localRotation = Quaternion.identity;
     }
+    public void SetKeyAnimationPlaying(bool playing)
+    {
+        isKeyAnimationPlaying = playing;
+    }
+
 }   
