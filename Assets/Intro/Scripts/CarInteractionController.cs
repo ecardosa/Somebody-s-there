@@ -49,6 +49,11 @@ public class CarInteractionController : MonoBehaviour
 
     [Header("Dialogue")]
     [SerializeField] private DialogueTrigger carArrivalDialogue;
+
+    [Header("Playable Limits")]
+    [SerializeField] private GameObject LimitsJugables;
+
+
     private void Awake()
     {
         closedRotation = driverDoor.localRotation;
@@ -281,5 +286,10 @@ public class CarInteractionController : MonoBehaviour
         // Recuperem el moviment a peu.
         characterController.enabled = true;
         horrorPlayerController.enabled = true;
+
+        if (LimitsJugables != null)
+        {
+            LimitsJugables.SetActive(true);
+        }
     }
 }
