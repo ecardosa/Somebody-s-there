@@ -383,13 +383,6 @@ public class DynamoFlashlight : MonoBehaviour
 
         bool shouldPlay = isRecharging || isFinishingCrank;
 
-        Debug.Log(
-            "Recarregant: " + isRecharging +
-            " | Gir final: " + isFinishingCrank +
-            " | Audio actiu: " + rechargeAudio.isActiveAndEnabled +
-            " | Reproduint: " + rechargeAudio.isPlaying
-        );
-
         if (shouldPlay && !rechargeAudio.isPlaying)
         {
             rechargeAudio.Play();
@@ -410,6 +403,10 @@ public class DynamoFlashlight : MonoBehaviour
     public bool IsLightActive => spotlight != null && spotlight.enabled && (isOn || isRecharging);
     public float BatteryRatio => Mathf.Clamp01(currentBatteryPercentage / 100f);
 
+    // --- PROPIETATS PER CONSULTAR ESTAT DE LA LLANTERNA ---
+    public bool IsLightOn => wantsToBeOn && currentBatteryPercentage > 0f;
+    public float BatteryPercentage => currentBatteryPercentage;
+
     /// <summary>
     /// Permet que un ScriptedEvent o cinemàtica forci l'estat de la llanterna.
     /// </summary>
@@ -424,5 +421,35 @@ public class DynamoFlashlight : MonoBehaviour
         {
             TurnOffLight();
         }
+    }
+
+    // --- MÈTODE PER RESTAURAR L'ESTAT DE LA LLANTERNA ---
+    public void RestoreState(bool lightOn, float batteryPercentage)
+    {
+        currentBatteryPercentage = Mathf.Clamp(
+            batteryPercentage, 0f, 100f);
+
+        inputRechargeHeld = false;
+        isRecharging = false;
+        isFinishingCrank = false;
+        isFlickering = false;
+
+        tempsPrementBoto = 0f;
+
+        hasFlickered15 = currentBatteryPercentage <= 15f;
+        hasFlickered10 = currentBatteryPercentage <= 10f;
+
+        ultimAvisBateria = Mathf.CeilToInt(
+            currentBatteryPercentage / 10f) * 10;
+
+        ForceSetLight(lightOn);
+
+        if (spotlight != null)
+        {
+            spotlight.intensity = maxIntensity *
+                (currentBatteryPercentage / 100f);
+        }
+
+        UpdateUIText();
     }
 }
