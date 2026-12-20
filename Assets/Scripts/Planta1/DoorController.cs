@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -27,6 +28,9 @@ public class DoorController : MonoBehaviour, IInteractable
     [SerializeField] private bool startsOpen = false;
     [SerializeField] private bool locked = false;
 
+    [Header("Key Settings")]
+    [SerializeField] private string requiredKeyId = "";
+
     [Header("Handle Animation")]
     [SerializeField] private float handleAngle = 30f;
     [SerializeField] private float handlePressDuration = 0.15f;
@@ -43,6 +47,8 @@ public class DoorController : MonoBehaviour, IInteractable
     [SerializeField] private AudioClip openSound;
     [SerializeField] private AudioClip closeSound;
     [SerializeField] private AudioClip lockedSound;
+
+    [SerializeField] private AudioClip unlockSound;
 
     private Quaternion closedRotation;
     private Quaternion openRotation;
@@ -81,7 +87,9 @@ public class DoorController : MonoBehaviour, IInteractable
 
     public bool CanInteract(HorrorPlayerController player)
     {
-        if (isAnimating) return false;
+        if (player == null || isAnimating) return false;
+
+        if (locked && player.currentHeldItem is KeyItem) return true;
 
         if (player.blockDoorsAndDrawersWhenHoldingItem &&
             player.HasItemInHand)
@@ -99,12 +107,40 @@ public class DoorController : MonoBehaviour, IInteractable
 
         if (locked)
         {
-            StartCoroutine(AnimateLockedDoor());
+            KeyItem key = player.currentHeldItem as KeyItem;
+
+            if (key != null && !string.IsNullOrWhiteSpace(requiredKeyId) &&
+                !string.IsNullOrWhiteSpace(key.keyId) &&
+                string.Equals(key.keyId.Trim(), requiredKeyId.Trim(),
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                UnlockDoor();
+                if (key.consumeOnUnlock)
+                    player.ConsumeHeldItem();
+            }
+            else
+            {
+                StartCoroutine(AnimateLockedDoor());
+            }
+
+            player.ForceEndInteraction();
         }
         else
         {
             StartCoroutine(AnimateDoor(!isOpen));
         }
+    }
+
+    public void UnlockDoor()
+    {
+        if (!locked) return;
+        locked = false;
+        PlayDoorSound(unlockSound);
+    }
+
+    public void LockDoor()
+    {
+        locked = true;
     }
 
     private void ApplyHingeSide()
