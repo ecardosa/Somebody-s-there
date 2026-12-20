@@ -54,9 +54,7 @@ public class CarInteractionController : MonoBehaviour
     [SerializeField] private GameObject LimitsJugables;
 
     [Header("Novio Settings")]
-    [SerializeField] private Transform novio;
-    [SerializeField] private Animator novioAnimator;
-    [SerializeField] private Transform novioOutsidePoint;
+    [SerializeField] private NovioController novioController;
 
 
     private void Awake()
@@ -183,7 +181,10 @@ public class CarInteractionController : MonoBehaviour
             positions, rotations, duration
         );
         
-        MoveNovioOutside();
+        if (novioController != null)
+        {
+            novioController.TeleportOutsideCar();
+        }
 
         CloseDoor();
 
@@ -298,24 +299,10 @@ public class CarInteractionController : MonoBehaviour
         {
             LimitsJugables.SetActive(true);
         }
-    }
 
-    private void MoveNovioOutside()
-    {
-        if (novio == null || novioOutsidePoint == null)
-            return;
-        
-        // El desvinculem del cotxe perquè ja pugui moure's lliurement per fora
-        novio.SetParent(null, true);
-
-        // El situem al punt exterior mirant cap a on apunta la fletxa blava de les direccions
-        novio.position = novioOutsidePoint.position;
-        novio.rotation = novioOutsidePoint.rotation;
-
-        // Canviem l'animacio del novio a Idle
-        if (novioAnimator != null)
+        if (novioController != null)
         {
-            novioAnimator.SetTrigger("GoIdle");
+            novioController.StartAfterCarDialogue();
         }
     }
 }

@@ -16,3 +16,8 @@ INTRO_BENCH_001
 === flashlight_pickup ===
 INTRO_FLASHLIGHT_001
 -> END
+
+=== novio_arribada_fora ===
+novio_fora_1
+novio_fora_2
+-> END

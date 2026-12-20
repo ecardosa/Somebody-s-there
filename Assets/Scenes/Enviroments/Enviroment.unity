@@ -3224,6 +3224,37 @@ MonoBehaviour:
   splinePointsInput: []
   customPoints: []
   handleObject: {fileID: 0}
+--- !u!1 &518818440
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 518818441}
+  m_Layer: 0
+  m_Name: Novio_FencePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &518818441
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518818440}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.63647527, z: -0, w: 0.77129716}
+  m_LocalPosition: {x: 6.37, y: 0, z: 35.43}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -79.059, z: 0}
 --- !u!1 &534213224
 GameObject:
   m_ObjectHideFlags: 0
@@ -6510,6 +6541,11 @@ MonoBehaviour:
   dialogueManager: {fileID: 258669592}
   dialogueName: bench_night
   playOnlyOnce: 1
+--- !u!1 &1055659675 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 53bc7ec23f6e56d45990f99e5a30d656, type: 3}
+  m_PrefabInstance: {fileID: 1356487906}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1069438167
 GameObject:
   m_ObjectHideFlags: 0
@@ -7374,9 +7410,7 @@ MonoBehaviour:
   introAudioManager: {fileID: 705739788}
   carArrivalDialogue: {fileID: 1324102085}
   LimitsJugables: {fileID: 535635111}
-  novio: {fileID: 1356487907}
-  novioAnimator: {fileID: 1356487908}
-  novioOutsidePoint: {fileID: 890003323}
+  novioController: {fileID: 1356487909}
 --- !u!23 &1194685844 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1250118103662816669, guid: bd74764b9e7e05b4fb02c2afbdf080af, type: 3}
@@ -12176,7 +12210,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 53bc7ec23f6e56d45990f99e5a30d656, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1356487909}
   m_SourcePrefab: {fileID: 100100000, guid: 53bc7ec23f6e56d45990f99e5a30d656, type: 3}
 --- !u!4 &1356487907 stripped
 Transform:
@@ -12188,6 +12225,27 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 53bc7ec23f6e56d45990f99e5a30d656, type: 3}
   m_PrefabInstance: {fileID: 1356487906}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1356487909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055659675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d913f6b9e290c22458e115bc5950d04c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NovioController
+  animator: {fileID: 1356487908}
+  player: {fileID: 5367510028193156272}
+  dialogueManager: {fileID: 258669592}
+  outsideCarPoint: {fileID: 890003323}
+  fenceTargetPoint: {fileID: 518818441}
+  afterCarDialogueName: novio_arribada_fora
+  walkSpeed: 1.6
+  rotationSpeed: 4
+  stoppingDistance: 0.1
 --- !u!1 &1364062492
 GameObject:
   m_ObjectHideFlags: 0
@@ -17522,6 +17580,18 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4692233309491395760, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: hideDistance
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4692233309491395760, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: showDistance
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4692233309491395760, guid: 92bbee8e8a959bc40b91f8e20aabe67a, type: 3}
+      propertyPath: playerTransform
+      value: 
+      objectReference: {fileID: 5367510028193156272}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17651,3 +17721,4 @@ SceneRoots:
   - {fileID: 1330916282}
   - {fileID: 1350727516}
   - {fileID: 985460119}
+  - {fileID: 518818441}

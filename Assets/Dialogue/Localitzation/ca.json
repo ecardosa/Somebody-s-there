@@ -2,9 +2,23 @@
     "lines": [
         {
             "id": "INTRO_CAR_001",
-            "speaker": "Personatge 1",
+            "speaker": "Prota",
             "text": "Per fi he arribat.",
             "duration": 3.0
+        },
+
+        {
+        "id": "novio_fora_1",
+        "speaker": "Novio",
+        "text": "Quina sort que no hi hagi ningú avui.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_fora_2",
+        "speaker": "Novio",
+        "text": "Anem cap al banc.",
+        "duration": 0
         }
     ]
 }
