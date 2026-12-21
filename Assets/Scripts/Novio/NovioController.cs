@@ -11,6 +11,7 @@ public class NovioController : MonoBehaviour
     [Header("Scene Points")]
     [SerializeField] private Transform outsideCarPoint;
     [SerializeField] private Transform fenceTargetPoint;
+    [SerializeField] private Transform dodgeCarPoint;
 
     [Header("Dialogues")]
     [SerializeField] private string afterCarDialogueName = "novio_arribada_fora";
@@ -65,12 +66,57 @@ public class NovioController : MonoBehaviour
 
     private void OnAfterCarDialogueFinished()
     {
-        // Deixa de girar cap al jugador i comença a caminar cap a la tanca.
+        // Deixa de girar cap al jugador i fa la ruta esquivant el cotxe fins a la tanca.
         lookAtPlayer = false;
-        StartCoroutine(WalkToPoint(fenceTargetPoint));
+        StartCoroutine(WalkPath(dodgeCarPoint, fenceTargetPoint));
     }
 
-    private IEnumerator WalkToPoint(Transform target)
+    // Mètode general per recórrer qualsevol seqüència de punts (1, 2, 3...) sense aturar-se als intermedis.
+    public IEnumerator WalkPath(params Transform[] waypoints)
+    {
+        yield return WalkPath(true, waypoints);
+    }
+
+    public IEnumerator WalkPath(bool matchFinalRotation, params Transform[] waypoints)
+    {
+        if (waypoints == null || waypoints.Length == 0)
+            yield break;
+
+        // Busquem quin és l'últim punt vàlid (per si algun camp estigués buit).
+        int lastValidIndex = -1;
+        for (int i = waypoints.Length - 1; i >= 0; i--)
+        {
+            if (waypoints[i] != null)
+            {
+                lastValidIndex = i;
+                break;
+            }
+        }
+
+        if (lastValidIndex == -1)
+            yield break;
+
+        for (int i = 0; i <= lastValidIndex; i++)
+        {
+            if (waypoints[i] == null)
+                continue;
+
+            bool isLastPoint = (i == lastValidIndex);
+
+            // Només s'atura i adopta la rotació final a l'últim punt del recorregut.
+            yield return WalkToPoint(
+                waypoints[i],
+                stopAtEnd: isLastPoint,
+                matchTargetRotation: isLastPoint && matchFinalRotation
+            );
+        }
+    }
+
+    // Mètode general per caminar des d'on sigui el personatge fins a qualsevol punt destí.
+    public IEnumerator WalkToPoint(
+        Transform target,
+        bool stopAtEnd = true,
+        bool matchTargetRotation = true)
     {
         if (target == null)
             yield break;
@@ -94,7 +140,7 @@ public class NovioController : MonoBehaviour
             // Gira suaument cap a la direcció on camina.
             RotateTowards(targetPos);
 
-            // Avança lentament ajustant l'alçada al terreny/carretera.
+            // Avança ajustant l'alçada al terreny/carretera.
             Vector3 nextFlat = Vector3.MoveTowards(
                 flatCurrent,
                 flatTarget,
@@ -107,25 +153,32 @@ public class NovioController : MonoBehaviour
             yield return null;
         }
 
-        // Arriba al destí: torna a Idle.
+        // Si és un punt intermedi, acaba aquí i passa directe al següent sense tallar l'animació.
+        if (!stopAtEnd)
+            yield break;
+
+        // Arriba al destí final: torna a Idle.
         if (animator != null)
         {
             animator.SetBool("IsWalking", false);
         }
 
-        // Gira suaument fins a mirar el paisatge (fletxa blava del punt destí).
-        while (Quaternion.Angle(transform.rotation, target.rotation) > 1f)
+        // Opcionalment, gira suaument fins a mirar cap on apunta la fletxa blava del punt destí.
+        if (matchTargetRotation)
         {
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation,
-                target.rotation,
-                1f - Mathf.Exp(-rotationSpeed * Time.deltaTime)
-            );
+            while (Quaternion.Angle(transform.rotation, target.rotation) > 1f)
+            {
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation,
+                    target.rotation,
+                    1f - Mathf.Exp(-rotationSpeed * Time.deltaTime)
+                );
 
-            yield return null;
+                yield return null;
+            }
+
+            transform.rotation = target.rotation;
         }
-
-        transform.rotation = target.rotation;
     }
 
     private void RotateTowards(Vector3 targetPosition)
