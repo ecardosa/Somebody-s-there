@@ -5,11 +5,27 @@ using UnityEngine.Events;
 public class StalkerEnemy : MonoBehaviour
 {
     [Header("Referències")]
-    [Tooltip("Objecte fill que conté la malla/model del 'bean' (es mantindrà amagat fins que aparegui).")]
+    [Tooltip("Objecte fill que conté el model 3D de l'enemic (ENEMICTPOSE). Es mantindrà amagat fins que aparegui.")]
     public GameObject visualRoot;
 
     [Tooltip("Si es deixa buit, buscarà automàticament el HorrorPlayerController de l'escena.")]
     public HorrorPlayerController player;
+
+    [Header("Animacions")]
+    [Tooltip("Animator del model 3D (ENEMICTPOSE). Si es deixa buit, es busca automàticament als fills.")]
+    public Animator enemyAnimator;
+
+    [Tooltip("Nom del paràmetre Bool a l'Animator per a l'estat de treure el cap (Peek).")]
+    public string animPeekBool = "IsPeeking";
+
+    [Tooltip("Nom del paràmetre Trigger opcional en ser descobert (deixa-ho buit si no el fas servir).")]
+    public string animSpottedTrigger = "";
+
+    [Tooltip("Nom del paràmetre Bool a l'Animator per a l'estat de fugida (Running).")]
+    public string animFleeBool = "IsRunning";
+
+    [Tooltip("Temps d'espera opcional després d'activar IsRunning abans de moure's cap al FleePoint.")]
+    public float fleeMoveDelay = 0f;
 
     [Header("Detecció de Mirada del Jugador")]
     [Tooltip("Angle del con al voltant del punt central de la pantalla per considerar que el mires.")]
@@ -22,13 +38,13 @@ public class StalkerEnemy : MonoBehaviour
     [Tooltip("Segons que el jugador l'ha de mirar seguits abans que reaccioni.")]
     public float lookDurationToTrigger = 0.12f;
 
-    [Tooltip("Posició local del cap respecte al pivot de l'enemic. Si el pivot és als peus: Y = 1.7; si és al centre d'una càpsula: Y = 0.7.")]
+    [Tooltip("Posició local del cap respecte al pivot de l'enemic (amb el pivot als peus, ajusta la Y a l'alçada del cap del model).")]
     public Vector3 headLocalOffset = new Vector3(0f, 1.7f, 0f);
 
     [Tooltip("Si el jugador s'acosta per sota d'aquesta distància sense mirar-lo, l'enemic fuig igualment (0 = desactivat).")]
     public float proximityForceFleeDistance = 3.5f;
 
-    [Header("Fugida i Moviment Procedural (Bean)")]
+    [Header("Fugida i Moviment")]
     [Tooltip("Pausa breu de contacte visual quan el descobreixes abans de sortir corrent.")]
     public float reactionFreezeTime = 0.15f;
 
@@ -38,8 +54,8 @@ public class StalkerEnemy : MonoBehaviour
     [Tooltip("Velocitat de gir cap al FleePoint.")]
     public float fleeTurnSpeed = 12f;
 
-    [Tooltip("Petit bot vertical mentre corre perquè un 'bean' sense animació tingui sensació de passes.")]
-    public float fleeBobAmplitude = 0.08f;
+    [Tooltip("Deixa-ho a 0 quan facis servir un model 3D amb animació de córrer (només era pel bot del 'bean').")]
+    public float fleeBobAmplitude = 0f;
     public float fleeBobFrequency = 16f;
 
     [Header("Àudio Tètric")]
@@ -55,24 +71,23 @@ public class StalkerEnemy : MonoBehaviour
     public AudioClip fleeSoundClip;
     [Range(0f, 1f)] public float fleeSoundVolume = 0.75f;
 
-    [Header("Hooks per a futures animacions i Events globals")]
-    public string animPeekBool = "";
-    public string animSpottedTrigger = "";
-    public string animFleeBool = "";
-
+    [Header("Events Globals")]
     public UnityEvent onEnemyAppeared;
     public UnityEvent onEnemySpotted;
     public UnityEvent onEnemyVanished;
 
     public bool IsActiveInWorld { get; private set; }
 
-    private Animator enemyAnimator;
     private AudioSource fleeAudioSource;
     private Coroutine activeRoutine;
 
     private void Awake()
     {
-        enemyAnimator = GetComponentInChildren<Animator>(true);
+        if (enemyAnimator == null)
+        {
+            enemyAnimator = GetComponentInChildren<Animator>(true);
+        }
+
         SetEnemyVisible(false);
     }
 
@@ -88,10 +103,6 @@ public class StalkerEnemy : MonoBehaviour
     // MÈTODES PÚBLICS PER CRIDAR DES DE SCRIPTED EVENT (INSPECTOR)
     // =========================================================================
 
-    /// <summary>
-    /// Fa aparèixer l'enemic al StalkerSpot indicat i inicia el comportament d'observació/fugida.
-    /// Crida aquesta funció des de onEventStart del teu ScriptedEvent.
-    /// </summary>
     public void TriggerAppearance(StalkerSpot spot)
     {
         if (spot == null)
@@ -110,7 +121,6 @@ public class StalkerEnemy : MonoBehaviour
             }
         }
 
-        // Si ja estava fent una altra aparició, la cancel·lem netament
         if (activeRoutine != null)
         {
             StopCoroutine(activeRoutine);
@@ -120,9 +130,6 @@ public class StalkerEnemy : MonoBehaviour
         activeRoutine = StartCoroutine(AppearanceRoutine(spot));
     }
 
-    /// <summary>
-    /// Fa desaparèixer l'enemic immediatament si cal interrompre una seqüència.
-    /// </summary>
     public void ForceVanish()
     {
         if (activeRoutine != null)
@@ -153,6 +160,7 @@ public class StalkerEnemy : MonoBehaviour
 
         transform.SetPositionAndRotation(hiddenPos, hiddenRot);
         SetEnemyVisible(true);
+        ResetAnimatorOnAppear(spot.useCornerPeek);
 
         if (appearSoundClip != null)
         {
@@ -249,6 +257,12 @@ public class StalkerEnemy : MonoBehaviour
         if (spot.fleePoint != null)
         {
             SetAnimatorBool(animFleeBool, true);
+
+            if (fleeMoveDelay > 0f)
+            {
+                yield return new WaitForSeconds(fleeMoveDelay);
+            }
+
             StartFleeAudio();
 
             Vector3 basePos = transform.position;
@@ -259,8 +273,12 @@ public class StalkerEnemy : MonoBehaviour
                 Vector3 moveDir = spot.fleePoint.position - basePos;
                 basePos = Vector3.MoveTowards(basePos, spot.fleePoint.position, fleeSpeed * Time.deltaTime);
 
-                bobTimer += Time.deltaTime * fleeBobFrequency;
-                float bobY = Mathf.Abs(Mathf.Sin(bobTimer)) * fleeBobAmplitude;
+                float bobY = 0f;
+                if (fleeBobAmplitude > 0f)
+                {
+                    bobTimer += Time.deltaTime * fleeBobFrequency;
+                    bobY = Mathf.Abs(Mathf.Sin(bobTimer)) * fleeBobAmplitude;
+                }
 
                 transform.position = basePos + Vector3.up * bobY;
 
@@ -279,6 +297,8 @@ public class StalkerEnemy : MonoBehaviour
         }
 
         // 6. Desaparèixer
+        SetAnimatorBool(animPeekBool, false);
+        SetAnimatorBool(animFleeBool, false);
         SetEnemyVisible(false);
         activeRoutine = null;
         onEnemyVanished?.Invoke();
@@ -412,9 +432,19 @@ public class StalkerEnemy : MonoBehaviour
         }
     }
 
+    private void ResetAnimatorOnAppear(bool startsPeeking)
+    {
+        if (enemyAnimator == null || !enemyAnimator.isActiveAndEnabled) return;
+
+        enemyAnimator.Rebind();
+        enemyAnimator.Update(0f);
+        SetAnimatorBool(animPeekBool, startsPeeking);
+        SetAnimatorBool(animFleeBool, false);
+    }
+
     private void SetAnimatorBool(string paramName, bool value)
     {
-        if (enemyAnimator != null && !string.IsNullOrWhiteSpace(paramName))
+        if (enemyAnimator != null && enemyAnimator.isActiveAndEnabled && !string.IsNullOrWhiteSpace(paramName))
         {
             enemyAnimator.SetBool(paramName, value);
         }
@@ -422,7 +452,7 @@ public class StalkerEnemy : MonoBehaviour
 
     private void SetAnimatorTrigger(string paramName)
     {
-        if (enemyAnimator != null && !string.IsNullOrWhiteSpace(paramName))
+        if (enemyAnimator != null && enemyAnimator.isActiveAndEnabled && !string.IsNullOrWhiteSpace(paramName))
         {
             enemyAnimator.SetTrigger(paramName);
         }
