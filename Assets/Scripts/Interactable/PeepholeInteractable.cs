@@ -7,6 +7,7 @@ public class PeepholeInteractable : MonoBehaviour, IInteractable
     public string peepholeId = "Peephole_01";
     public Transform peekViewPoint;
     public float transitionSpeed = 7f;
+    public bool allowLookAround = false;
     public float maxLookYaw = 25f;
     public float maxLookPitch = 15f;
     public bool requireEmptyHand = false;
