@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class NovioController : MonoBehaviour
 {
@@ -10,18 +11,23 @@ public class NovioController : MonoBehaviour
 
     [Header("Scene Points")]
     [SerializeField] private Transform outsideCarPoint;
-    [SerializeField] private Transform fenceTargetPoint;
     [SerializeField] private Transform dodgeCarPoint;
+    [SerializeField] private Transform fenceTargetPoint;
 
     [Header("Dialogues")]
     [SerializeField] private string afterCarDialogueName = "novio_arribada_fora";
+    [SerializeField] private string fenceDialogueName = "novio_valla";
 
     [Header("Movement & Rotation Settings")]
     [SerializeField] private float walkSpeed = 1.3f;
     [SerializeField] private float rotationSpeed = 4f;
     [SerializeField] private float stoppingDistance = 0.1f;
 
+    [Header("Events")]
+    [SerializeField] private UnityEvent onReadyForFood;
+
     private bool lookAtPlayer = false;
+    private Quaternion? desiredIdleRotation = null;
 
     private void Update()
     {
@@ -29,9 +35,23 @@ public class NovioController : MonoBehaviour
         {
             RotateTowards(player.position);
         }
+        else if (desiredIdleRotation.HasValue)
+        {
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                desiredIdleRotation.Value,
+                1f - Mathf.Exp(-rotationSpeed * Time.deltaTime)
+            );
+
+            if (Quaternion.Angle(transform.rotation, desiredIdleRotation.Value) <= 0.5f)
+            {
+                transform.rotation = desiredIdleRotation.Value;
+                desiredIdleRotation = null;
+            }
+        }
     }
 
-    // Es crida durant l'animació de sortida del cotxe (quan la càmera no el veu).
+    // Es crida durant l'animació de sortida del cotxe.
     public void TeleportOutsideCar()
     {
         if (outsideCarPoint == null)
@@ -47,11 +67,11 @@ public class NovioController : MonoBehaviour
             animator.SetTrigger("GoIdle");
         }
 
-        // Comença a seguir el jugador amb la mirada.
+        desiredIdleRotation = null;
         lookAtPlayer = true;
     }
 
-    // Es crida just quan el jugador recupera el control a peu.
+    // 1r diàleg fora del cotxe.
     public void StartAfterCarDialogue()
     {
         if (dialogueManager == null)
@@ -66,12 +86,106 @@ public class NovioController : MonoBehaviour
 
     private void OnAfterCarDialogueFinished()
     {
-        // Deixa de girar cap al jugador i fa la ruta esquivant el cotxe fins a la tanca.
         lookAtPlayer = false;
-        StartCoroutine(WalkPath(dodgeCarPoint, fenceTargetPoint));
+        desiredIdleRotation = null;
+        StartCoroutine(WalkToFenceAndStartDialogue());
     }
 
-    // Mètode general per recórrer qualsevol seqüència de punts (1, 2, 3...) sense aturar-se als intermedis.
+    private IEnumerator WalkToFenceAndStartDialogue()
+    {
+        yield return WalkPath(dodgeCarPoint, fenceTargetPoint);
+
+        // Un cop arriba a la valla mirant el paisatge, s'activa el diàleg de la valla.
+        StartFenceDialogue();
+    }
+
+    // 2n diàleg a la valla.
+    private void StartFenceDialogue()
+    {
+        if (dialogueManager == null)
+            return;
+
+        dialogueManager.StartProximityDialogue(
+            fenceDialogueName,
+            transform,
+            OnFenceDialogueFinished,
+            OnFenceDialogueLineShown
+        );
+    }
+
+    private void OnFenceDialogueLineShown(string dialogueID)
+    {
+        switch (dialogueID)
+        {
+            case "novio_valla_4":
+                // "És broma, haha." -> Tira emote mirant al player.
+                if (animator != null)
+                {
+                    animator.SetTrigger("PlayEmote");
+                }
+                desiredIdleRotation = null;
+                lookAtPlayer = true;
+                break;
+            
+            case "novio_valla_5":
+                // "Els meus pares venien aquí de joves." -> Torna a idle.
+                if (animator != null)
+                {
+                    animator.SetTrigger("GoIdle");
+                }
+                lookAtPlayer = false;
+                if (fenceTargetPoint != null)
+                {
+                    desiredIdleRotation = fenceTargetPoint.rotation;
+                }
+                break;
+            
+            case "novio_valla_7":
+                // "Sabies que diuen que sempre hi havia algú espiant-los des del túnel?" -> Mira al player.
+                desiredIdleRotation = null;
+                lookAtPlayer = true;
+                break;
+            
+            case "novio_valla_8":
+                // "Jo no m'ho crec, segur que ho diuen per espantar-me." -> Torna a mirar al paisatge.
+                lookAtPlayer = false;
+                if (fenceTargetPoint != null)
+                {
+                    desiredIdleRotation = fenceTargetPoint.rotation;
+                }
+                break;
+
+            case "novio_valla_12":
+                // "Tens raó." -> Es gira en Idle mirant la protagonista.
+                desiredIdleRotation = null;
+                lookAtPlayer = true;
+                break;
+
+            case "novio_valla_14":
+                // "Sí, vaig a buscar-lo al cotxe." -> Torna a mirar el paisatge.
+                lookAtPlayer = false;
+                if (fenceTargetPoint != null)
+                {
+                    desiredIdleRotation = fenceTargetPoint.rotation;
+                }
+                break;
+        }
+    }
+
+    private void OnFenceDialogueFinished()
+    {
+        // Ens assegurem que quedi mirant el paisatge.
+        lookAtPlayer = false;
+        if (fenceTargetPoint != null)
+        {
+            desiredIdleRotation = fenceTargetPoint.rotation;
+        }
+
+        Debug.Log("Diàleg de la valla acabat. El jugador ja pot anar a buscar el menjar.");
+        onReadyForFood?.Invoke();
+    }
+
+    // Mètodes generals de moviment.
     public IEnumerator WalkPath(params Transform[] waypoints)
     {
         yield return WalkPath(true, waypoints);
@@ -82,7 +196,6 @@ public class NovioController : MonoBehaviour
         if (waypoints == null || waypoints.Length == 0)
             yield break;
 
-        // Busquem quin és l'últim punt vàlid (per si algun camp estigués buit).
         int lastValidIndex = -1;
         for (int i = waypoints.Length - 1; i >= 0; i--)
         {
@@ -103,7 +216,6 @@ public class NovioController : MonoBehaviour
 
             bool isLastPoint = (i == lastValidIndex);
 
-            // Només s'atura i adopta la rotació final a l'últim punt del recorregut.
             yield return WalkToPoint(
                 waypoints[i],
                 stopAtEnd: isLastPoint,
@@ -112,7 +224,6 @@ public class NovioController : MonoBehaviour
         }
     }
 
-    // Mètode general per caminar des d'on sigui el personatge fins a qualsevol punt destí.
     public IEnumerator WalkToPoint(
         Transform target,
         bool stopAtEnd = true,
@@ -120,6 +231,9 @@ public class NovioController : MonoBehaviour
     {
         if (target == null)
             yield break;
+
+        lookAtPlayer = false;
+        desiredIdleRotation = null;
 
         if (animator != null)
         {
@@ -137,10 +251,8 @@ public class NovioController : MonoBehaviour
             if (Vector3.Distance(flatCurrent, flatTarget) <= stoppingDistance)
                 break;
 
-            // Gira suaument cap a la direcció on camina.
             RotateTowards(targetPos);
 
-            // Avança ajustant l'alçada al terreny/carretera.
             Vector3 nextFlat = Vector3.MoveTowards(
                 flatCurrent,
                 flatTarget,
@@ -153,17 +265,14 @@ public class NovioController : MonoBehaviour
             yield return null;
         }
 
-        // Si és un punt intermedi, acaba aquí i passa directe al següent sense tallar l'animació.
         if (!stopAtEnd)
             yield break;
 
-        // Arriba al destí final: torna a Idle.
         if (animator != null)
         {
             animator.SetBool("IsWalking", false);
         }
 
-        // Opcionalment, gira suaument fins a mirar cap on apunta la fletxa blava del punt destí.
         if (matchTargetRotation)
         {
             while (Quaternion.Angle(transform.rotation, target.rotation) > 1f)

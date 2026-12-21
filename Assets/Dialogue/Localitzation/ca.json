@@ -19,6 +19,104 @@
         "speaker": "Novio",
         "text": "Anem cap al banc.",
         "duration": 0
+        },
+
+        {
+        "id": "novio_valla_1",
+        "speaker": "Prota",
+        "text": "Com coneixes aquest lloc?",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_2",
+        "speaker": "Novio",
+        "text": "Venia sovint amb la meva ex...",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_3",
+        "speaker": "Prota",
+        "text": "Ah, mira que bé.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_4",
+        "speaker": "Novio",
+        "text": "És broma, haha.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_5",
+        "speaker": "Novio",
+        "text": "Els meus pares venien aquí de joves.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_6",
+        "speaker": "Prota",
+        "text": "Tonto...",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_7",
+        "speaker": "Novio",
+        "text": "Sabies que diuen que sempre hi havia algú espiant-los des del túnel?",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_8",
+        "speaker": "Novio",
+        "text": "Jo no m'ho crec, segur que ho diuen per espantar-me.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_9",
+        "speaker": "Prota",
+        "text": "Calla que a mi aquestes coses no m'agraden...",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_10",
+        "speaker": "Prota",
+        "text": "Igualment estem sols, no hi ha cap cotxe més.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_11",
+        "speaker": "Prota",
+        "text": "Ningú vindria fins aquí a dalt a peu.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_12",
+        "speaker": "Novio",
+        "text": "Tens raó.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_valla_13",
+        "speaker": "Novio",
+        "text": "Tinc gana, has portat menjar?",
+        "duration": 0
+        },
+        
+        {
+        "id": "novio_valla_14",
+        "speaker": "Prota",
+        "text": "Sí, vaig a buscar-lo al cotxe.",
+        "duration": 0
         }
     ]
 }

@@ -49,8 +49,12 @@ public class DialogueManager : MonoBehaviour
         dialogueCoroutine = StartCoroutine(PlayDialogue());
     }
 
-    // Diàleg interactiu per proximitat amb un NPC (el novio) (apareix < 3m, desapareix > 4m, avança amb Enter).
-    public void StartProximityDialogue(string dialogueName, Transform npcTransform, Action onFinished = null)
+    // Diàleg interactiu per proximitat amb un NPC (el novio) (avança amb enter).
+    public void StartProximityDialogue(
+        string dialogueName,
+        Transform npcTransform,
+        Action onFinished = null,
+        Action<string> onLineShown = null)
     {
         if (inkFile == null ||
             localizationManager == null ||
@@ -62,7 +66,6 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        // Si encara hi havia un diàleg anterior, per si de cas el tanquem.
         if (IsDialoguePlaying)
         {
             EndDialogue();
@@ -74,7 +77,7 @@ public class DialogueManager : MonoBehaviour
         IsDialoguePlaying = true;
 
         dialogueCoroutine = StartCoroutine(
-            PlayProximityDialogue(npcTransform, onFinished)
+            PlayProximityDialogue(npcTransform, onFinished, onLineShown)
         );
     }
 
@@ -103,7 +106,10 @@ public class DialogueManager : MonoBehaviour
         EndDialogue();
     }
 
-    private IEnumerator PlayProximityDialogue(Transform npcTransform, Action onFinished)
+    private IEnumerator PlayProximityDialogue(
+        Transform npcTransform,
+        Action onFinished,
+        Action<string> onLineShown)
     {
         bool isVisible = false;
 
@@ -119,10 +125,14 @@ public class DialogueManager : MonoBehaviour
             string localizedText = localizationManager.GetText(dialogueID);
             string speaker = localizationManager.GetSpeaker(dialogueID);
 
-            // Si ja estàvem a prop i acabem de prémer Enter, actualitzem el text a l'instant.
+            bool hasTriggeredLineEvent = false;
+
+            // Si ja estàvem a prop i acabem de prémer Enter, mostrem la línia nova i disparem el seu event.
             if (isVisible)
             {
                 dialogueUI.ShowDialogue(speaker, localizedText);
+                onLineShown?.Invoke(dialogueID);
+                hasTriggeredLineEvent = true;
             }
 
             while (true)
@@ -136,6 +146,12 @@ public class DialogueManager : MonoBehaviour
                 {
                     dialogueUI.ShowDialogue(speaker, localizedText);
                     isVisible = true;
+
+                    if (!hasTriggeredLineEvent)
+                    {
+                        onLineShown?.Invoke(dialogueID);
+                        hasTriggeredLineEvent = true;
+                    }
                 }
                 else if (isVisible && distance > hideDistance)
                 {
@@ -152,7 +168,6 @@ public class DialogueManager : MonoBehaviour
                 yield return null;
             }
 
-            // Esperem un frame per evitar que un sol click d'Enter salti dues línies.
             yield return null;
         }
 
