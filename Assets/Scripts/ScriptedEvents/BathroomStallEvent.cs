@@ -35,6 +35,9 @@ public class BathroomStallEvent : ScriptedEvent
     public GameObject belongingItemInsideStall;
     public bool hideBelongingUntilOpened = false;
 
+    [Tooltip("Model de l'enemic per veure els peus.")]
+    public GameObject enemyInsideStall;
+
     [Header("So d'Obertura de la Porta")]
     [Tooltip("So brusc o de grinyol quan l'stalker obre la porta de l'stall.")]
     public AudioClip stallDoorOpenClip;
@@ -169,6 +172,12 @@ public class BathroomStallEvent : ScriptedEvent
         if (belongingItemInsideStall != null && hideBelongingUntilOpened)
         {
             belongingItemInsideStall.SetActive(true);
+        }
+
+        // Amagem el model de l'enemic del stall
+        if (enemyInsideStall != null)
+        {
+            enemyInsideStall.SetActive(false);
         }
 
         // 4. Desbloquejar i obrir la porta de l'stall tancat + so d'obertura
