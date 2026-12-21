@@ -236,4 +236,17 @@ public class DraggableDoor : MonoBehaviour, IInteractable
 
         lockAudioSource.PlayOneShot(clip, volume);
     }
+
+    /// <summary>
+    /// Desbloqueja i mou la porta fins a un angle concret des d'un ScriptedEvent.
+    /// </summary>
+    public void SetDoorAngleByScript(float angle, bool unlockDoor = true, bool playUnlockSound = false)
+    {
+        if (unlockDoor)
+        {
+            UnlockDoor(playUnlockSound);
+        }
+
+        targetAngle = Mathf.Clamp(angle, minAngle, maxAngle);
+    }
 }
