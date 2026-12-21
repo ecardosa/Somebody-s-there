@@ -11,6 +11,14 @@ public class PickupItem : MonoBehaviour, IInteractable
     [Header("Hold Settings")]
     [Tooltip("Offset position relative to the player's right hand hold point.")]
     public Vector3 holdPositionOffset = Vector3.zero;
+
+    [Tooltip("Distància màxima específica per agafar aquest objecte (0 = fa servir la Interaction Distance general del Player).")]
+    public float customPickupDistance = 0f;
+
+    [Tooltip("Si és true, la distància reduïda només s'aplica la primera vegada que l'agafes.")]
+    public bool customDistanceFirstPickupOnly = true;
+
+    private bool hasBeenPickedUpOnce = false;
     
     [Tooltip("Offset rotation relative to the player's right hand hold point.")]
     public Vector3 holdRotationOffset = Vector3.zero;
@@ -108,7 +116,19 @@ public class PickupItem : MonoBehaviour, IInteractable
 
     public bool CanInteract(HorrorPlayerController player)
     {
-        return !IsHeld && !IsBeingCarriedByRat && player != null && !player.HasItemInHand;
+        if (IsHeld || IsBeingCarriedByRat || player == null || player.HasItemInHand) return false;
+
+        bool applyCustomDistance = customPickupDistance > 0f && (!customDistanceFirstPickupOnly || !hasBeenPickedUpOnce);
+        if (applyCustomDistance)
+        {
+            Transform rayOrigin = player.GetRayOrigin();
+            if (rayOrigin != null && Vector3.Distance(rayOrigin.position, transform.position) > customPickupDistance)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void OnHoverEnter()
@@ -136,6 +156,7 @@ public class PickupItem : MonoBehaviour, IInteractable
 
     public virtual void OnPickup(Transform handSlot)
     {
+        hasBeenPickedUpOnce = true;
         IsHeld = true;
         IsBeingCarriedByRat = false;
         SetHighlight(false);
