@@ -117,7 +117,78 @@
         "speaker": "Prota",
         "text": "Sí, vaig a buscar-lo al cotxe.",
         "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_1",
+        "speaker": "Prota",
+        "text": "Carinyo, algú ens estava mirant!",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_2",
+        "speaker": "Prota",
+        "text": "Estava allà a darrere als arbres...",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_3",
+        "speaker": "Novio",
+        "text": "Hahaha, no diguis tonteries.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_4",
+        "speaker": "Novio",
+        "text": "Ja t'he dit que no em crec aquests cuentos.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_5",
+        "speaker": "Prota",
+        "text": "Va en serio...",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_6",
+        "speaker": "Prota",
+        "text": "Millor marxem, no em fa gaire gràcia.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_7",
+        "speaker": "Novio",
+        "text": "Ho dius en serio?",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_stalker_8",
+        "speaker": "Novio",
+        "text": "Bueno, com a mínim esperem a que marxi el sol.",
+        "duration": 0
+        },
+        
+        {
+        "id": "novio_stalker_9",
+        "speaker": "Prota",
+        "text": "Vale...",
+        "duration": 0
+        },
+        
+        {
+        "id": "novio_banc_1",
+        "speaker": "Novio",
+        "text": "Vine va.",
+        "duration": 0
         }
+
     ]
 }
 

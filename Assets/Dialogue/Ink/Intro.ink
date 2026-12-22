@@ -38,3 +38,19 @@ novio_valla_12
 novio_valla_13
 novio_valla_14
 -> END
+
+=== novio_post_stalker ===
+novio_stalker_1
+novio_stalker_2
+novio_stalker_3
+novio_stalker_4
+novio_stalker_5
+novio_stalker_6
+novio_stalker_7
+novio_stalker_8
+novio_stalker_9
+-> END
+
+=== novio_banc ===
+novio_banc_1
+-> END
