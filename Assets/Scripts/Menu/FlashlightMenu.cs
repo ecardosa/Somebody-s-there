@@ -69,6 +69,9 @@ public class FlashlightMenu : MonoBehaviour
     CanvasGroup grupOpcions;
     float modeOpcions;
 
+    Coroutine rutinaFallades;
+    bool morta;
+
     float migLlarg;
     const int capaModel = 31;
 
@@ -159,8 +162,13 @@ public class FlashlightMenu : MonoBehaviour
     void OnEnable()
     {
         MostraCapes(true);
+        if (morta)
+        {
+            apagada = 1f;
+            return;
+        }
         apagada = encesaInicial ? 1f : 0f;
-        StartCoroutine(Fallades());
+        rutinaFallades = StartCoroutine(Fallades());
     }
 
     void OnDisable()
@@ -356,6 +364,21 @@ public class FlashlightMenu : MonoBehaviour
             yield return new WaitForSecondsRealtime(trams[i] * Random.Range(0.8f, 1.3f));
         }
         apagada = 0f;
+    }
+
+    public System.Collections.IEnumerator Apaga()
+    {
+        morta = true;
+        if (rutinaFallades != null) StopCoroutine(rutinaFallades);
+        rutinaFallades = null;
+
+        float[] trams = { 0.07f, 0.05f, 0.16f, 0.06f, 0.09f, 0.04f, 0.28f, 0.03f };
+        for (int i = 0; i < trams.Length; i++)
+        {
+            apagada = i % 2 == 0 ? 1f : Random.Range(0f, 0.3f);
+            yield return new WaitForSecondsRealtime(trams[i] * Random.Range(0.8f, 1.3f));
+        }
+        apagada = 1f;
     }
 
     System.Collections.IEnumerator Fallades()

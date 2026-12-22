@@ -13,11 +13,13 @@ public class MainMenuManager : MonoBehaviour
     public CanvasGroup titleGroup;
     public CanvasGroup optionsGroup;
     public Graphic fosNegre;
+    public FlashlightMenu linterna;
 
     [Header("Animació")]
     public float introDelay = 0.5f;
     public float fadeDuration = 0.6f;
     public float transitionDuration = 1.5f;
+    public float esperaApagada = 0.5f;
 
     bool isLoading;
     bool showingOptions;
@@ -37,6 +39,8 @@ public class MainMenuManager : MonoBehaviour
         }
         if (fosNegre != null) fosNegre.raycastTarget = false;
         PosaFos(0f);
+
+        if (linterna == null) linterna = GetComponentInChildren<FlashlightMenu>();
 
         if (optionsGroup == null)
         {
@@ -85,6 +89,12 @@ public class MainMenuManager : MonoBehaviour
         Activa(mainMenuGroup, false);
         Activa(titleGroup, false);
         Activa(optionsGroup, false);
+
+        if (linterna != null && linterna.isActiveAndEnabled)
+        {
+            yield return linterna.Apaga();
+            yield return new WaitForSecondsRealtime(esperaApagada);
+        }
 
         float menuInicial = mainMenuGroup != null ? mainMenuGroup.alpha : 0f;
         float titolInicial = titleGroup != null ? titleGroup.alpha : 0f;
