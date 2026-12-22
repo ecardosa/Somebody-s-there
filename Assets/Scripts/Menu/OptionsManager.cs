@@ -60,7 +60,6 @@ public class OptionsManager : MonoBehaviour
         if (displayDropdown != null)
             displayDropdown.SetValueWithoutNotify(savedDisplay);
 
-        ApplyDisplayMode(savedDisplay);
         ApplyResolution(savedResolution);
 
         float savedMusic = PlayerPrefs.GetFloat("MusicVolume", 1f);
@@ -111,11 +110,12 @@ public class OptionsManager : MonoBehaviour
 
     void ApplyResolution(int index)
     {
-        Screen.SetResolution(
-            widths[index],
-            heights[index],
-            Screen.fullScreenMode
-        );
+        FullScreenMode mode = PlayerPrefs.GetInt("DisplayMode", 0) == 0
+            ? FullScreenMode.FullScreenWindow
+            : FullScreenMode.Windowed;
+
+        Screen.SetResolution(widths[index], heights[index], mode);
+        Debug.Log("[OptionsManager] pantalla: " + widths[index] + "x" + heights[index] + " " + mode);
     }
 
     public void ChangeDisplayMode(int index)
@@ -128,10 +128,8 @@ public class OptionsManager : MonoBehaviour
 
     void ApplyDisplayMode(int index)
     {
-        if (index == 0)
-            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-        else
-            Screen.fullScreenMode = FullScreenMode.Windowed;
+        int res = Mathf.Clamp(PlayerPrefs.GetInt("Resolution", 0), 0, widths.Length - 1);
+        ApplyResolution(res);
     }
 
     public void ChangeMusicVolume(float value)
@@ -156,8 +154,6 @@ public class OptionsManager : MonoBehaviour
 
         if (audioMixer != null)
             AplicaAlMixer("MusicVolume", value);
-        else
-            AudioListener.volume = value;
     }
 
     void ApplyEffectsVolume(float value)
@@ -175,7 +171,7 @@ public class OptionsManager : MonoBehaviour
         if (!audioMixer.SetFloat(parametre, db) && !mixerAvisat)
         {
             mixerAvisat = true;
-            Debug.LogWarning("[OptionsManager] el mixer no té exposat el paràmetre " + parametre);
+            Debug.LogWarning("[OptionsManager] el mixer no té el paràmetre " + parametre);
         }
     }
 }
