@@ -11,6 +11,12 @@ public class SplineMountGenerator : MonoBehaviour
     [SerializeField] private SplineContainer splineContainer;
     [SerializeField] private GameObject mountPrefab;
     [SerializeField] private Transform[] exclusionRoots;
+    [SerializeField] private MeshCollider surfaceCollider;
+
+    [Header("Surface Detection")]
+    [SerializeField] private float surfaceDetectionDistance = 0.15f;
+    [SerializeField] private int surfaceRayCount = 16;
+
 
     [Header("Distribution")]
     [SerializeField] private float spacing = 0.5f;
@@ -68,6 +74,16 @@ public class SplineMountGenerator : MonoBehaviour
             if (forward.sqrMagnitude < 0.001f)
                 continue;
 
+            if (TryGetSurfaceNormal((Vector3)position, forward, out Vector3 surfaceNormal))
+            {
+                Vector3 surfaceUp = Vector3.ProjectOnPlane(
+                    surfaceNormal, forward
+                ).normalized;
+
+                if (surfaceUp.sqrMagnitude > 0.001f)
+                    splineUp = surfaceUp;
+            }
+
             Quaternion splineRotation =
                 Quaternion.LookRotation(forward, splineUp);
 
@@ -91,6 +107,55 @@ public class SplineMountGenerator : MonoBehaviour
                 mountPosition, mountRotation
             );
         }
+    }
+
+    private bool TryGetSurfaceNormal(
+    Vector3 position,
+    Vector3 forward,
+    out Vector3 surfaceNormal)
+    {
+        surfaceNormal = Vector3.zero;
+
+        if (surfaceCollider == null)
+            return false;
+
+        Vector3 reference = Mathf.Abs(
+            Vector3.Dot(forward, Vector3.up)
+        ) > 0.99f ? Vector3.right : Vector3.up;
+
+        Vector3 radialDirection = Vector3.ProjectOnPlane(
+            reference, forward
+        ).normalized;
+
+        float closestDistance = surfaceDetectionDistance;
+        bool found = false;
+
+        int rayCount = Mathf.Max(4, surfaceRayCount);
+
+        for (int i = 0; i < rayCount; i++)
+        {
+            float angle = 360f * i / rayCount;
+
+            Vector3 direction =
+                Quaternion.AngleAxis(angle, forward) *
+                radialDirection;
+
+            Ray ray = new Ray(position, direction);
+
+            if (surfaceCollider.Raycast(
+                ray, out RaycastHit hit,
+                surfaceDetectionDistance))
+            {
+                if (hit.distance < closestDistance)
+                {
+                    closestDistance = hit.distance;
+                    surfaceNormal = hit.normal;
+                    found = true;
+                }
+            }
+        }
+
+        return found;
     }
 
     private bool IsExcluded(Vector3 position)
