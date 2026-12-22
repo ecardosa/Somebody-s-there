@@ -8,6 +8,10 @@ public class RearDoorInteractionController : MonoBehaviour
     [SerializeField] private DayNightController dayNightController;
     [SerializeField] private IntroAudioManager introAudioManager;
 
+    [Header("Unlock Settings")]
+    [SerializeField] private bool requireNight = true;
+    [SerializeField] private bool isUnlocked = true;
+
     [Header("Door Settings")]
     [SerializeField] private float openAngle = 70f;
     [SerializeField] private float doorSpeed = 3f;
@@ -20,6 +24,7 @@ public class RearDoorInteractionController : MonoBehaviour
     private Quaternion openRotation;
 
     private bool isOpen = false;
+    public bool IsOpen => isOpen;
 
     private void Awake()
     {
@@ -35,9 +40,17 @@ public class RearDoorInteractionController : MonoBehaviour
         AnimateDoor();
     }
 
+    public void UnlockDoor()
+    {
+        isUnlocked = true;
+    }
+
     private void HandleInteraction()
     {
-        if (!dayNightController.IsNight)
+        if (!isUnlocked)
+            return;
+
+        if (requireNight && (dayNightController == null || !dayNightController.IsNight))
             return;
 
         if (!playerController.enabled)
@@ -52,21 +65,14 @@ public class RearDoorInteractionController : MonoBehaviour
         );
 
         if (Physics.Raycast(ray, out RaycastHit hit,
-    interactionDistance, Physics.DefaultRaycastLayers,
-    QueryTriggerInteraction.Ignore))
+            interactionDistance, Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore))
         {
-            Debug.Log("Objecte detectat: " + hit.transform.name);
-
             if (hit.transform == transform ||
                 hit.transform.IsChildOf(transform))
             {
-                Debug.Log("Porta posterior detectada!");
                 ToggleDoor();
             }
-        }
-        else
-        {
-            Debug.Log("Cap objecte detectat");
         }
     }
 
@@ -74,15 +80,21 @@ public class RearDoorInteractionController : MonoBehaviour
     {
         isOpen = !isOpen;
 
-        interiorLight.enabled = isOpen;
-
-        if (isOpen)
+        if (interiorLight != null)
         {
-            introAudioManager.PlayDoorOpen();
+            interiorLight.enabled = isOpen;
         }
-        else
+
+        if (introAudioManager != null)
         {
-            introAudioManager.PlayDoorClose();
+            if (isOpen)
+            {
+                introAudioManager.PlayDoorOpen();
+            }
+            else
+            {
+                introAudioManager.PlayDoorClose();
+            }
         }
     }
 
