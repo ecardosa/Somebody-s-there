@@ -205,6 +205,8 @@ public class HorrorPlayerController : MonoBehaviour
     private Quaternion exitStartLocalRot;
     private float exitProgress = 0f;
     private int ignoreMouseLookFrames = 0;
+    private Vector3 activePeekTargetPos;
+    private Quaternion activePeekTargetRot;
 
     // Heavy object tracking
     private HeavyMovableObject activeHeavyObject;
@@ -771,6 +773,8 @@ public class HorrorPlayerController : MonoBehaviour
         currentInputVector = Vector2.zero;
         smoothInputVelocity = Vector2.zero;
 
+        peephole.GetPeekPose(playerCamera.transform.position, out activePeekTargetPos, out activePeekTargetRot);
+
         activePeephole = peephole;
         isExitingPeephole = false;
         peekExitSpeed = peephole.transitionSpeed;
@@ -823,9 +827,9 @@ public class HorrorPlayerController : MonoBehaviour
 
             Transform viewPoint = activePeephole.peekViewPoint;
 
-            // Càmera completament fixa al punt de vista del forat
-            playerCamera.transform.position = Vector3.Lerp(playerCamera.transform.position, viewPoint.position, Time.deltaTime * activePeephole.transitionSpeed);
-            playerCamera.transform.rotation = Quaternion.Slerp(playerCamera.transform.rotation, viewPoint.rotation, Time.deltaTime * activePeephole.transitionSpeed);
+            // Càmera completament fixa al punt de vista calculat (costat normal o contrari)
+            playerCamera.transform.position = Vector3.Lerp(playerCamera.transform.position, activePeekTargetPos, Time.deltaTime * activePeephole.transitionSpeed);
+            playerCamera.transform.rotation = Quaternion.Slerp(playerCamera.transform.rotation, activePeekTargetRot, Time.deltaTime * activePeephole.transitionSpeed);
         }
         else if (isExitingPeephole)
         {
