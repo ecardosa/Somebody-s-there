@@ -109,6 +109,21 @@ public class SplineMountGenerator : MonoBehaviour
         }
     }
 
+    private Vector3 SnapNormal(Vector3 normal)
+    {
+        float x = Mathf.Abs(normal.x);
+        float y = Mathf.Abs(normal.y);
+        float z = Mathf.Abs(normal.z);
+
+        if (x >= y && x >= z)
+            return new Vector3(Mathf.Sign(normal.x), 0f, 0f);
+
+        if (y >= x && y >= z)
+            return new Vector3(0f, Mathf.Sign(normal.y), 0f);
+
+        return new Vector3(0f, 0f, Mathf.Sign(normal.z));
+    }
+
     private bool TryGetSurfaceNormal(
     Vector3 position,
     Vector3 forward,
@@ -149,11 +164,30 @@ public class SplineMountGenerator : MonoBehaviour
                 if (hit.distance < closestDistance)
                 {
                     closestDistance = hit.distance;
-                    surfaceNormal = hit.normal;
+                    surfaceNormal = SnapNormal(hit.normal);
                     found = true;
                 }
             }
         }
+        if (found)
+        {
+            Debug.DrawRay(
+                position,
+                surfaceNormal * 0.15f,
+                Color.green,
+                60f
+            );
+        }
+        else
+        {
+            Debug.DrawRay(
+                position,
+                Vector3.up * 0.15f,
+                Color.red,
+                60f
+            );
+        }
+
 
         return found;
     }
