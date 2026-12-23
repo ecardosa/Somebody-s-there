@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections;
 using Ink.Runtime;
 using Ink.UnityIntegration;
@@ -12,11 +13,18 @@ public class DialogueManager : MonoBehaviour
     [Header("Ink Story")]
     [SerializeField] private InkFile inkFile;
 
+    [Header("Proximity Dialogue Settings")]
+    [SerializeField] private Transform playerTransform;
+    [SerializeField] private float showDistance = 6f;
+    [SerializeField] private float hideDistance = 7f;
+
     private Story currentStory;
     private Coroutine dialogueCoroutine;
 
     public bool IsDialoguePlaying { get; private set; }
 
+    // Diàleg automàtic per temps (per exemple, el de dins del cotxe).
+    // Aquests diàlegs poden ser útils pels de la protagonista.
     public void StartDialogue(string dialogueName)
     {
         if (inkFile == null ||
@@ -41,6 +49,38 @@ public class DialogueManager : MonoBehaviour
         dialogueCoroutine = StartCoroutine(PlayDialogue());
     }
 
+    // Diàleg interactiu per proximitat amb un NPC (el novio) (avança amb enter).
+    public void StartProximityDialogue(
+        string dialogueName,
+        Transform npcTransform,
+        Action onFinished = null,
+        Action<string> onLineShown = null)
+    {
+        if (inkFile == null ||
+            localizationManager == null ||
+            dialogueUI == null ||
+            playerTransform == null ||
+            npcTransform == null)
+        {
+            Debug.LogError("Proximity dialogue references not assigned.");
+            return;
+        }
+
+        if (IsDialoguePlaying)
+        {
+            EndDialogue();
+        }
+
+        currentStory = new Story(inkFile.storyJson);
+        currentStory.ChoosePathString(dialogueName);
+
+        IsDialoguePlaying = true;
+
+        dialogueCoroutine = StartCoroutine(
+            PlayProximityDialogue(npcTransform, onFinished, onLineShown)
+        );
+    }
+
     private IEnumerator PlayDialogue()
     {
         while (currentStory.canContinue)
@@ -52,14 +92,9 @@ public class DialogueManager : MonoBehaviour
                 continue;
             }
 
-            string localizedText =
-                localizationManager.GetText(dialogueID);
-
-            string speaker =
-                localizationManager.GetSpeaker(dialogueID);
-
-            float duration =
-                localizationManager.GetDuration(dialogueID);
+            string localizedText = localizationManager.GetText(dialogueID);
+            string speaker = localizationManager.GetSpeaker(dialogueID);
+            float duration = localizationManager.GetDuration(dialogueID);
 
             dialogueUI.ShowDialogue(speaker, localizedText);
 
@@ -69,6 +104,77 @@ public class DialogueManager : MonoBehaviour
         dialogueCoroutine = null;
 
         EndDialogue();
+    }
+
+    private IEnumerator PlayProximityDialogue(
+        Transform npcTransform,
+        Action onFinished,
+        Action<string> onLineShown)
+    {
+        bool isVisible = false;
+
+        while (currentStory.canContinue)
+        {
+            string dialogueID = currentStory.Continue().Trim();
+
+            if (string.IsNullOrEmpty(dialogueID))
+            {
+                continue;
+            }
+
+            string localizedText = localizationManager.GetText(dialogueID);
+            string speaker = localizationManager.GetSpeaker(dialogueID);
+
+            bool hasTriggeredLineEvent = false;
+
+            // Si ja estàvem a prop i acabem de prémer Enter, mostrem la línia nova i disparem el seu event.
+            if (isVisible)
+            {
+                dialogueUI.ShowDialogue(speaker, localizedText);
+                onLineShown?.Invoke(dialogueID);
+                hasTriggeredLineEvent = true;
+            }
+
+            while (true)
+            {
+                float distance = Vector3.Distance(
+                    playerTransform.position,
+                    npcTransform.position
+                );
+
+                if (!isVisible && distance <= showDistance)
+                {
+                    dialogueUI.ShowDialogue(speaker, localizedText);
+                    isVisible = true;
+
+                    if (!hasTriggeredLineEvent)
+                    {
+                        onLineShown?.Invoke(dialogueID);
+                        hasTriggeredLineEvent = true;
+                    }
+                }
+                else if (isVisible && distance > hideDistance)
+                {
+                    dialogueUI.HideDialogue();
+                    isVisible = false;
+                }
+
+                if (isVisible &&
+                    (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
+                {
+                    break;
+                }
+
+                yield return null;
+            }
+
+            yield return null;
+        }
+
+        dialogueCoroutine = null;
+        EndDialogue();
+
+        onFinished?.Invoke();
     }
 
     public void EndDialogue()
@@ -86,8 +192,6 @@ public class DialogueManager : MonoBehaviour
 
         Debug.Log("Dialogue finished.");
     }
-
-    // Temporary testing methods.
 
     [ContextMenu("Test Start Dialogue")]
     private void TestStartDialogue()

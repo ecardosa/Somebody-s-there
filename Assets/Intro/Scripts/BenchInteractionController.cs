@@ -39,6 +39,15 @@ public class BenchInteractionController : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private IntroAudioManager introAudioManager;
 
+    [Header("Unlock & Dialogue")]
+    [SerializeField] private bool isUnlocked = false;
+    [SerializeField] private DialogueManager dialogueManager;
+
+    public void UnlockBench()
+    {
+        isUnlocked = true;
+    }
+
 
     private float originalFOV;
 
@@ -52,6 +61,9 @@ public class BenchInteractionController : MonoBehaviour
 
     private void HandleInteraction()
     {
+        if (!isUnlocked || isAnimating || hasSat || !playerController.enabled)
+            return;
+
         if (isAnimating || hasSat || !playerController.enabled)
             return;
 
@@ -79,6 +91,11 @@ public class BenchInteractionController : MonoBehaviour
         isAnimating = true;
 
         playerController.enabled = false;
+
+        if (dialogueManager != null && dialogueManager.IsDialoguePlaying)
+        {
+            dialogueManager.EndDialogue();
+        }
 
         Vector3[] positions =
         {

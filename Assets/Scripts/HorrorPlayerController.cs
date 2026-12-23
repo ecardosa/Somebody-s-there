@@ -201,6 +201,10 @@ public class HorrorPlayerController : MonoBehaviour
     private Vector3 originalCamLocalPos;
     private Quaternion originalCamLocalRot;
     private readonly List<Renderer> hiddenPeekRenderers = new List<Renderer>();
+    private Vector3 exitStartLocalPos;
+    private Quaternion exitStartLocalRot;
+    private float exitProgress = 0f;
+    private int ignoreMouseLookFrames = 0;
 
     // Heavy object tracking
     private HeavyMovableObject activeHeavyObject;
@@ -361,8 +365,15 @@ public class HorrorPlayerController : MonoBehaviour
     {
         if (cameraPivot == null) return;
 
+        if (ignoreMouseLookFrames > 0)
+        {
+            ignoreMouseLookFrames--;
+            return;
+        }
+
         float mouseX = Input.GetAxisRaw("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxisRaw("Mouse Y") * mouseSensitivity;
+        // ... (la resta del mètode queda igual)
 
         targetYaw += mouseX;
         targetPitch -= mouseY;
@@ -752,13 +763,20 @@ public class HorrorPlayerController : MonoBehaviour
         ForceEndInteraction();
         ClearHoveredInteractable();
 
+        // Guardem la posició i rotació locals exactes d'aquest instant (evita el salt en sortir)
+        originalCamLocalPos = playerCamera.transform.localPosition;
+        originalCamLocalRot = playerCamera.transform.localRotation;
+
+        SyncCameraAnglesFromTransform();
+        currentInputVector = Vector2.zero;
+        smoothInputVelocity = Vector2.zero;
+
         activePeephole = peephole;
         isExitingPeephole = false;
         peekExitSpeed = peephole.transitionSpeed;
         peekYaw = 0f;
         peekPitch = 0f;
         currentState = MovementState.Idle;
-        currentInputVector = Vector2.zero;
 
         if (hideHandsWhilePeeking)
         {
@@ -776,6 +794,10 @@ public class HorrorPlayerController : MonoBehaviour
         PeepholeInteractable exitedHole = activePeephole;
         activePeephole = null;
         isExitingPeephole = true;
+
+        exitStartLocalPos = playerCamera.transform.localPosition;
+        exitStartLocalRot = playerCamera.transform.localRotation;
+        exitProgress = 0f;
 
         exitedHole.TriggerExitCallbacks();
         ScriptedEventManager.Instance?.NotifyPeepholeExited(exitedHole);
@@ -799,32 +821,48 @@ public class HorrorPlayerController : MonoBehaviour
                 return;
             }
 
-            // Petit marge per mirar cap als costats dins del forat
-            peekYaw = Mathf.Clamp(peekYaw + Input.GetAxisRaw("Mouse X") * mouseSensitivity, -activePeephole.maxLookYaw, activePeephole.maxLookYaw);
-            peekPitch = Mathf.Clamp(peekPitch - Input.GetAxisRaw("Mouse Y") * mouseSensitivity, -activePeephole.maxLookPitch, activePeephole.maxLookPitch);
-
             Transform viewPoint = activePeephole.peekViewPoint;
-            Quaternion targetRot = viewPoint.rotation * Quaternion.Euler(peekPitch, peekYaw, 0f);
 
+            // Càmera completament fixa al punt de vista del forat
             playerCamera.transform.position = Vector3.Lerp(playerCamera.transform.position, viewPoint.position, Time.deltaTime * activePeephole.transitionSpeed);
-            playerCamera.transform.rotation = Quaternion.Slerp(playerCamera.transform.rotation, targetRot, Time.deltaTime * activePeephole.transitionSpeed);
+            playerCamera.transform.rotation = Quaternion.Slerp(playerCamera.transform.rotation, viewPoint.rotation, Time.deltaTime * activePeephole.transitionSpeed);
         }
         else if (isExitingPeephole)
         {
-            playerCamera.transform.localPosition = Vector3.Lerp(playerCamera.transform.localPosition, originalCamLocalPos, Time.deltaTime * peekExitSpeed);
-            playerCamera.transform.localRotation = Quaternion.Slerp(playerCamera.transform.localRotation, originalCamLocalRot, Time.deltaTime * peekExitSpeed);
+            float duration = Mathf.Max(0.15f, 2.5f / Mathf.Max(0.1f, peekExitSpeed));
+            exitProgress = Mathf.Clamp01(exitProgress + (Time.deltaTime / duration));
+            float t = Mathf.SmoothStep(0f, 1f, exitProgress);
 
-            bool posDone = Vector3.Distance(playerCamera.transform.localPosition, originalCamLocalPos) < 0.01f;
-            bool rotDone = Quaternion.Angle(playerCamera.transform.localRotation, originalCamLocalRot) < 0.5f;
+            playerCamera.transform.localPosition = Vector3.Lerp(exitStartLocalPos, originalCamLocalPos, t);
+            playerCamera.transform.localRotation = Quaternion.Slerp(exitStartLocalRot, originalCamLocalRot, t);
 
-            if (posDone && rotDone)
+            if (exitProgress >= 1f)
             {
                 playerCamera.transform.localPosition = originalCamLocalPos;
                 playerCamera.transform.localRotation = originalCamLocalRot;
+
+                SyncCameraAnglesFromTransform();
+                ignoreMouseLookFrames = 2;
+
                 isExitingPeephole = false;
                 RestoreHandsAfterPeeking();
             }
         }
+    }
+
+    private void SyncCameraAnglesFromTransform()
+    {
+        currentYaw = targetYaw = transform.eulerAngles.y;
+
+        if (cameraPivot != null)
+        {
+            float rawPitch = cameraPivot.localEulerAngles.x;
+            float normalizedPitch = rawPitch > 180f ? rawPitch - 360f : rawPitch;
+            currentPitch = targetPitch = Mathf.Clamp(normalizedPitch, maxLookDownAngle, maxLookUpAngle);
+        }
+
+        yawVelocity = 0f;
+        pitchVelocity = 0f;
     }
 
     private void HideHandsForPeeking()

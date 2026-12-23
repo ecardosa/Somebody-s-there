@@ -53,6 +53,9 @@ public class CarInteractionController : MonoBehaviour
     [Header("Playable Limits")]
     [SerializeField] private GameObject LimitsJugables;
 
+    [Header("Novio Settings")]
+    [SerializeField] private NovioController novioController;
+
 
     private void Awake()
     {
@@ -177,6 +180,11 @@ public class CarInteractionController : MonoBehaviour
         yield return AnimateExitPath(
             positions, rotations, duration
         );
+        
+        if (novioController != null)
+        {
+            novioController.TeleportOutsideCar();
+        }
 
         CloseDoor();
 
@@ -290,6 +298,11 @@ public class CarInteractionController : MonoBehaviour
         if (LimitsJugables != null)
         {
             LimitsJugables.SetActive(true);
+        }
+
+        if (novioController != null)
+        {
+            novioController.StartAfterCarDialogue();
         }
     }
 }

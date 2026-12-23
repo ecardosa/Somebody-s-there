@@ -11,13 +11,8 @@ public class CarPlayerController : MonoBehaviour
 
     [Header("Rotation Limits")]
     [SerializeField] private float maxYaw = 100f;
-    [SerializeField] private float maxPitchUp = 45f;
-    [SerializeField] private float maxPitchDown = 60f;
-
 
     private float yaw;
-    private float pitch;
-
     private Quaternion originalRotation;
 
     private void Awake()
@@ -28,7 +23,6 @@ public class CarPlayerController : MonoBehaviour
     private void OnEnable()
     {
         yaw = 0f;
-        pitch = 0f;
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -41,25 +35,13 @@ public class CarPlayerController : MonoBehaviour
 
     private void HandleCameraLook()
     {
-        float mouseX = Input.GetAxisRaw("Mouse X")
-            * mouseSensitivity;
-
-        float mouseY = Input.GetAxisRaw("Mouse Y")
-            * mouseSensitivity;
+        float mouseX = Input.GetAxisRaw("Mouse X") * mouseSensitivity;
 
         yaw += mouseX;
-        pitch -= mouseY;
-
         yaw = Mathf.Clamp(yaw, -maxYaw, maxYaw);
 
-        pitch = Mathf.Clamp(
-            pitch,
-            -maxPitchUp,
-            maxPitchDown
-        );
-
         Quaternion targetRotation =
-            originalRotation * Quaternion.Euler(pitch, yaw, 0f);
+            originalRotation * Quaternion.Euler(0f, yaw, 0f);
 
         cameraPivot.localRotation = Quaternion.Slerp(
             cameraPivot.localRotation,
