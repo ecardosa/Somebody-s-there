@@ -45,7 +45,8 @@ public class NovioController : MonoBehaviour
     [Header("Events")]
     [SerializeField] private UnityEvent onReadyForFood;
     [SerializeField] private UnityEvent onNovioSeatedOnBench;
-    [SerializeField] private UnityEvent onNovioLeftAtNight;  
+    [SerializeField] private UnityEvent onNovioLeftAtNight;
+    [SerializeField] private UnityEvent onNightDialogueFinished; 
 
     [Tooltip("Objectes que el Novio ignorarà en calcular l'alçada del terra (ex: Banco).")]
     [SerializeField] private Transform[] ignoredGroundObjects;
@@ -366,6 +367,7 @@ public class NovioController : MonoBehaviour
 
     private void OnNightCarDialogueFinished()
     {
+        onNightDialogueFinished?.Invoke();
         StartCoroutine(StandUpAndLeaveAtNight());
     }
 

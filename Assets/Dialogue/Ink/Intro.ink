@@ -59,3 +59,20 @@ novio_banc_1
 novio_nit_1
 novio_nit_2
 -> END
+
+=== prota_nit_crit ===
+prota_nit_1
+-> END
+
+=== prota_nit_sortir ===
+prota_nit_2
+prota_nit_3
+-> END
+
+=== prota_nit_llanterna ===
+prota_nit_4
+-> END
+
+=== prota_nit_tunel ===
+prota_nit_5
+-> END

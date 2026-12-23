@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Splines;
 using System.Collections;
+using UnityEngine.Events;
 
 public class CarInteractionController : MonoBehaviour
 {
@@ -70,6 +71,9 @@ public class CarInteractionController : MonoBehaviour
 
     [Header("Novio Settings")]
     [SerializeField] private NovioController novioController;
+    
+    [Header("Night Events")]
+    [SerializeField] private UnityEvent onNightCarExited;
 
 
     private void Awake()
@@ -178,7 +182,10 @@ public class CarInteractionController : MonoBehaviour
 
         OpenDoor();
 
-        introAudioManager.PlayAmbient();
+        if (!hasDoneFirstExit)
+        {
+            introAudioManager.PlayAmbient();
+        }
 
         yield return new WaitForSeconds(doorOpenTime);
 
@@ -330,11 +337,19 @@ public class CarInteractionController : MonoBehaviour
             LimitsJugables.SetActive(true);
         }
 
-        if (!hasDoneFirstExit && novioController != null)
+        if (!hasDoneFirstExit)
         {
-            novioController.StartAfterCarDialogue();
+            if (novioController != null)
+            {
+                novioController.StartAfterCarDialogue();
+            }
+
+            hasDoneFirstExit = true;
         }
-        hasDoneFirstExit = true;
+        else
+        {
+            onNightCarExited?.Invoke();
+        }
     }
 
     // Torna el jugador al seient del conductor durant el fos a negre de la nit.

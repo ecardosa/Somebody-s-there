@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class FlashlightPickup : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class FlashlightPickup : MonoBehaviour
 
     [Header("Interaction Settings")]
     [SerializeField] private float interactionDistance = 2.5f;
+
+    [Header("Events")]
+    [SerializeField] private UnityEvent onFlashlightPickedUp;
 
     private void Update()
     {
@@ -51,7 +55,7 @@ public class FlashlightPickup : MonoBehaviour
 
         playerFlashlight.SetActive(true);
         flashlightSpotlight.SetActive(true);
-
+        onFlashlightPickedUp?.Invoke();
         gameObject.SetActive(false);
     }
 }

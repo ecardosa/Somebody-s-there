@@ -201,6 +201,37 @@
         "speaker": "Prota",
         "text": "Vale, no tardis.",
         "duration": 0
+        },
+
+        {
+        "id": "prota_nit_1",
+        "speaker": "Prota",
+        "text": "Carinyo?",
+        "duration": 2.5
+        },
+        {
+        "id": "prota_nit_2",
+        "speaker": "Prota",
+        "text": "Carinyo? On ets? Què ha passat?",
+        "duration": 2.5
+        },
+        {
+        "id": "prota_nit_3",
+        "speaker": "",
+        "text": "Millor agafo la llanterna.",
+        "duration": 2.5
+        },
+        {
+        "id": "prota_nit_4",
+        "speaker": "Prota",
+        "text": "Carinyo?",
+        "duration": 2.5
+        },
+        {
+        "id": "prota_nit_5",
+        "speaker": "",
+        "text": "No haurà entrat aquí, no?",
+        "duration": 2.5
         }
     ]
 }
