@@ -43,6 +43,10 @@ public class BenchInteractionController : MonoBehaviour
     [SerializeField] private bool isUnlocked = false;
     [SerializeField] private DialogueManager dialogueManager;
 
+    [Header("Night Transition")]
+    [SerializeField] private CarInteractionController carInteractionController;
+    [SerializeField] private NovioController novioController;
+
     public void UnlockBench()
     {
         isUnlocked = true;
@@ -135,6 +139,23 @@ public class BenchInteractionController : MonoBehaviour
         // Canviem de dia a nit.
         dayNightController.SetNight();
 
+        // Canviem de dia a nit.
+        dayNightController.SetNight();
+
+        // Restaurem el FOV original del zoom del banc.
+        playerCamera.fieldOfView = originalFOV;
+
+        // Col·loquem el jugador dins del cotxe i el Novio ajupit a la finestra.
+        if (carInteractionController != null)
+        {
+            carInteractionController.PlacePlayerInCarForNight();
+        }
+
+        if (novioController != null)
+        {
+            novioController.TeleportToNightWindow();
+        }
+
         // Comença progressivament l'ambient nocturn.
         StartCoroutine(
             introAudioManager.FadeInNightAmbient(
@@ -145,14 +166,14 @@ public class BenchInteractionController : MonoBehaviour
         // Mantenim la pantalla negra.
         yield return new WaitForSeconds(blackScreenDuration);
 
-        // Recuperem la imatge.
+        // Recuperem la imatge ja dins del cotxe.
         yield return fadeController.FadeIn(fadeInDuration);
 
-        // Contemplem el paisatge de nit.
-        yield return new WaitForSeconds(nightHoldTime);
-
-        // Ens aixequem i recuperem el control.
-        yield return StandUp();
+        // Comença el diàleg nocturn amb el Novio a la finestra.
+        if (novioController != null)
+        {
+            novioController.StartNightCarDialogue();
+        }
 
         hasSat = true;
         isAnimating = false;

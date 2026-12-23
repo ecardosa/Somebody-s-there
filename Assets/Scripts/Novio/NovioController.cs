@@ -15,12 +15,15 @@ public class NovioController : MonoBehaviour
     [SerializeField] private Transform fenceTargetPoint;
     [SerializeField] private Transform benchStandPoint;
     [SerializeField] private Transform benchSitPoint;
+    [SerializeField] private Transform nightWindowPoint;
+    [SerializeField] private Transform nightLeavePoint;
 
     [Header("Dialogues")]
     [SerializeField] private string afterCarDialogueName = "novio_arribada_fora";
     [SerializeField] private string fenceDialogueName = "novio_valla";
     [SerializeField] private string postStalkerDialogueName = "novio_post_stalker";
     [SerializeField] private string benchDialogueName = "novio_banc";
+    [SerializeField] private string nightCarDialogueName = "novio_nit_cotxe";
 
     [Header("Movement & Rotation Settings")]
     [SerializeField] private float walkSpeed = 1.3f;
@@ -35,9 +38,14 @@ public class NovioController : MonoBehaviour
     [Tooltip("Durada del desplaçament cap enrere fins a quedar assegut a benchSitPoint.")]
     [SerializeField] private float sitMoveDuration = 0.9f;
 
+    [Header("Night Window Settings")]
+    [Tooltip("Temps que triga a pujar des de la posició ajupida fins a tenir els peus a terra.")]
+    [SerializeField] private float standUpFromWindowDuration = 0.5f;
+
     [Header("Events")]
     [SerializeField] private UnityEvent onReadyForFood;
     [SerializeField] private UnityEvent onNovioSeatedOnBench;
+    [SerializeField] private UnityEvent onNovioLeftAtNight;  
 
     [Tooltip("Objectes que el Novio ignorarà en calcular l'alçada del terra (ex: Banco).")]
     [SerializeField] private Transform[] ignoredGroundObjects;
@@ -319,6 +327,75 @@ public class NovioController : MonoBehaviour
         {
             dialogueManager.StartProximityDialogue(benchDialogueName, transform);
         }
+    }
+
+    // Es crida durant el fos a negre del banc.
+    public void TeleportToNightWindow()
+    {
+        if (nightWindowPoint == null)
+            return;
+
+        StopAllCoroutines();
+        lookAtPlayer = false;
+        desiredIdleRotation = null;
+
+        transform.position = nightWindowPoint.position;
+        transform.rotation = nightWindowPoint.rotation;
+
+        if (animator != null)
+        {
+            animator.SetBool("IsWalking", false);
+            animator.SetBool("IsListening", false);
+            animator.ResetTrigger("SitBench");
+            animator.SetTrigger("GoIdle");
+        }
+    }
+
+    // Es crida just quan acaba el FadeIn dins del cotxe.
+    public void StartNightCarDialogue()
+    {
+        if (dialogueManager == null)
+            return;
+
+        dialogueManager.StartProximityDialogue(
+            nightCarDialogueName,
+            transform,
+            OnNightCarDialogueFinished
+        );
+    }
+
+    private void OnNightCarDialogueFinished()
+    {
+        StartCoroutine(StandUpAndLeaveAtNight());
+    }
+
+    private IEnumerator StandUpAndLeaveAtNight()
+    {
+        // 1. S'aixeca suaument fins que els peus tornin a tocar a terra.
+        Vector3 startPos = transform.position;
+        float groundY = GetGroundHeight(startPos, startPos.y + 0.8f);
+        Vector3 stoodUpPos = new Vector3(startPos.x, groundY, startPos.z);
+
+        float elapsed = 0f;
+        while (elapsed < standUpFromWindowDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / standUpFromWindowDuration));
+            transform.position = Vector3.Lerp(startPos, stoodUpPos, t);
+            yield return null;
+        }
+
+        transform.position = stoodUpPos;
+
+        // 2. Marxa caminant cap a darrere el cotxe.
+        if (nightLeavePoint != null)
+        {
+            yield return WalkToPoint(nightLeavePoint, stopAtEnd: true, matchTargetRotation: false);
+        }
+
+        // 3. Disparem l'event (per al crit del següent pas) i fem desaparèixer el Novio.
+        onNovioLeftAtNight?.Invoke();
+        gameObject.SetActive(false);
     }
 
     // Mètodes generals de moviment.

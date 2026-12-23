@@ -54,3 +54,8 @@ novio_stalker_9
 === novio_banc ===
 novio_banc_1
 -> END
+
+=== novio_nit_cotxe ===
+novio_nit_1
+novio_nit_2
+-> END

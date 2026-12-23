@@ -34,6 +34,21 @@ public class CarInteractionController : MonoBehaviour
 
     private bool isExiting = false;
     private bool hasExited = false;
+    private Transform initialPlayerParent;
+    private Vector3 initialPlayerLocalPos;
+    private Quaternion initialPlayerLocalRot;
+    private Vector3 initialPlayerLocalScale;
+
+    private Vector3 initialPivotLocalPos;
+    private Quaternion initialPivotLocalRot;
+    private Vector3 initialPivotLocalScale;
+
+    private Vector3 initialCameraLocalPos;
+    private Quaternion initialCameraLocalRot;
+    private Vector3 initialCameraLocalScale;
+
+    private bool canExitCar = true;
+    private bool hasDoneFirstExit = false;
 
     [Header("Interaction Settings")]
     [SerializeField] private float interactionDistance = 2f;
@@ -63,6 +78,20 @@ public class CarInteractionController : MonoBehaviour
 
         openRotation = closedRotation *
             Quaternion.AngleAxis(openAngle, Vector3.up);
+
+        // Guardem l'estat exacte del jugador dins del cotxe per poder-hi tornar de nit.
+        initialPlayerParent = player.parent;
+        initialPlayerLocalPos = player.localPosition;
+        initialPlayerLocalRot = player.localRotation;
+        initialPlayerLocalScale = player.localScale;
+
+        initialPivotLocalPos = cameraPivot.localPosition;
+        initialPivotLocalRot = cameraPivot.localRotation;
+        initialPivotLocalScale = cameraPivot.localScale;
+
+        initialCameraLocalPos = playerCamera.transform.localPosition;
+        initialCameraLocalRot = playerCamera.transform.localRotation;
+        initialCameraLocalScale = playerCamera.transform.localScale;
     }
 
     private void Update()
@@ -92,7 +121,7 @@ public class CarInteractionController : MonoBehaviour
 
     private void HandleInteraction()
     {
-        if (!isParked || isExiting || hasExited ||
+        if (!isParked || !canExitCar || isExiting || hasExited ||
             !playerCamera.isActiveAndEnabled)
             return;
 
@@ -113,6 +142,7 @@ public class CarInteractionController : MonoBehaviour
                 StartCoroutine(ExitCar());
             }
         }
+        
     }
 
     private void AnimateDoor()
@@ -181,7 +211,7 @@ public class CarInteractionController : MonoBehaviour
             positions, rotations, duration
         );
         
-        if (novioController != null)
+        if (!hasDoneFirstExit && novioController != null)
         {
             novioController.TeleportOutsideCar();
         }
@@ -300,9 +330,43 @@ public class CarInteractionController : MonoBehaviour
             LimitsJugables.SetActive(true);
         }
 
-        if (novioController != null)
+        if (!hasDoneFirstExit && novioController != null)
         {
             novioController.StartAfterCarDialogue();
         }
+        hasDoneFirstExit = true;
+    }
+
+    // Torna el jugador al seient del conductor durant el fos a negre de la nit.
+    public void PlacePlayerInCarForNight()
+    {
+        characterController.enabled = false;
+        horrorPlayerController.enabled = false;
+
+        player.SetParent(initialPlayerParent, false);
+        player.localPosition = initialPlayerLocalPos;
+        player.localRotation = initialPlayerLocalRot;
+        player.localScale = initialPlayerLocalScale;
+
+        cameraPivot.localPosition = initialPivotLocalPos;
+        cameraPivot.localRotation = initialPivotLocalRot;
+        cameraPivot.localScale = initialPivotLocalScale;
+
+        playerCamera.transform.localPosition = initialCameraLocalPos;
+        playerCamera.transform.localRotation = initialCameraLocalRot;
+        playerCamera.transform.localScale = initialCameraLocalScale;
+
+        isExiting = false;
+        hasExited = false;
+        canExitCar = false;
+
+        // Reactivem el controlador del cotxe (només moviment horitzontal).
+        carPlayerController.enabled = true;
+    }
+
+    // Permet sortir del cotxe.
+    public void UnlockCarExit()
+    {
+        canExitCar = true;
     }
 }

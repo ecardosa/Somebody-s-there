@@ -187,8 +187,21 @@
         "speaker": "Novio",
         "text": "Vine va.",
         "duration": 0
-        }
+        },
 
+        {
+        "id": "novio_nit_1",
+        "speaker": "Novio",
+        "text": "Espera que vaig a pixar.",
+        "duration": 0
+        },
+
+        {
+        "id": "novio_nit_2",
+        "speaker": "Prota",
+        "text": "Vale, no tardis.",
+        "duration": 0
+        }
     ]
 }
 

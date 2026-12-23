@@ -315,6 +315,143 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1001 &20810859
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 153061746, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 153061746, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 299950919, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 299950919, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 742837426, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 742837426, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 742837426, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1477893178, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1477893178, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1477893178, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000001, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_Name
+      value: MenuPausa
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100000002, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 07d6dd1990c24d629f7c310989b5e6c4, type: 3}
 --- !u!1 &31561031
 GameObject:
   m_ObjectHideFlags: 0
@@ -1224,6 +1361,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8941705496456754103, guid: bd74764b9e7e05b4fb02c2afbdf080af, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1603807206}
+    - targetCorrespondingSourceObject: {fileID: 8941705496456754103, guid: bd74764b9e7e05b4fb02c2afbdf080af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1336743140}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2639232984051412951, guid: bd74764b9e7e05b4fb02c2afbdf080af, type: 3}
       insertIndex: -1
@@ -11675,6 +11815,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1336743139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1336743140}
+  m_Layer: 0
+  m_Name: Novio_NightWindowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1336743140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1336743139}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.077721685, y: 0.77666277, z: -0.06381544, w: 0.62183756}
+  m_LocalPosition: {x: -1.92, y: -0.561, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1194685838}
+  m_LocalEulerAnglesHint: {x: 11.291, y: 102.874, z: 2.417}
 --- !u!1 &1338882838
 GameObject:
   m_ObjectHideFlags: 0
@@ -11875,6 +12046,8 @@ MonoBehaviour:
   introAudioManager: {fileID: 705739788}
   isUnlocked: 0
   dialogueManager: {fileID: 258669592}
+  carInteractionController: {fileID: 1194685843}
+  novioController: {fileID: 1356487909}
 --- !u!1 &1350727514
 GameObject:
   m_ObjectHideFlags: 0
@@ -11942,6 +12115,37 @@ Transform:
   - {fileID: 109104205}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -98.3, z: 0}
+--- !u!1 &1355175504
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1355175505}
+  m_Layer: 0
+  m_Name: Night_NovioLeavePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1355175505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355175504}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7048729, z: -0, w: 0.70933366}
+  m_LocalPosition: {x: 28.41, y: 0, z: 45.77}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1356487906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12052,16 +12256,20 @@ MonoBehaviour:
   fenceTargetPoint: {fileID: 518818441}
   benchStandPoint: {fileID: 1746807759}
   benchSitPoint: {fileID: 872693488}
+  nightWindowPoint: {fileID: 1336743140}
+  nightLeavePoint: {fileID: 1355175505}
   afterCarDialogueName: novio_arribada_fora
   fenceDialogueName: novio_valla
   postStalkerDialogueName: novio_post_stalker
   benchDialogueName: novio_banc
+  nightCarDialogueName: novio_nit_cotxe
   walkSpeed: 2.2
   rotationSpeed: 4
   stoppingDistance: 0.1
   sitAnimationDuration: 2
   sitMoveDelay: 0.45
   sitMoveDuration: 0.9
+  standUpFromWindowDuration: 0.5
   onReadyForFood:
     m_PersistentCalls:
       m_Calls:
@@ -12104,6 +12312,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onNovioLeftAtNight:
+    m_PersistentCalls:
+      m_Calls: []
   ignoredGroundObjects:
   - {fileID: 1348952423}
 --- !u!1 &1364062492
@@ -18031,3 +18242,5 @@ SceneRoots:
   - {fileID: 518818441}
   - {fileID: 1746807759}
   - {fileID: 872693488}
+  - {fileID: 1355175505}
+  - {fileID: 20810859}
