@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Somebody-s-there.slnx"
+    "dotnet.defaultSolution": "Somebody-s-Outside.slnx"
 }
