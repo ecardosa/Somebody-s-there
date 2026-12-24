@@ -6373,8 +6373,8 @@ MonoBehaviour:
   fleeTurnSpeed: 12
   fleeBobAmplitude: 0.08
   fleeBobFrequency: 16
-  scareSoundClip: {fileID: 8300000, guid: d59662a28959ff446be6ce32e43ac774, type: 3}
-  scareSoundVolume: 0.9
+  scareSoundClip: {fileID: 8300000, guid: dad07c372b623a542b84d1a9f63f716a, type: 3}
+  scareSoundVolume: 0.2
   appearSoundClip: {fileID: 0}
   appearSoundVolume: 0.5
   fleeSoundClip: {fileID: 0}
@@ -7009,6 +7009,9 @@ MonoBehaviour:
   playerAudioListener: {fileID: 5315928581089604891}
   carPlayerController: {fileID: 3485684054067491607}
   openingCanvas: {fileID: 461243724}
+  fadeImage: {fileID: 0}
+  initialBlackDelay: 0.25
+  fadeInDuration: 1.5
   introAudioManager: {fileID: 705739788}
 --- !u!4 &1141447466
 Transform:
@@ -12243,8 +12246,8 @@ MonoBehaviour:
   playerCamera: {fileID: 493559966187764212}
   playerController: {fileID: 2227292003027795091}
   dayNightController: {fileID: 1486580532}
-  interactionDistance: 2.5
-  destinationScene: TestPlanta1_V2
+  interactionDistance: 15
+  destinationScene: Interior
   showGameTitle: 1
 --- !u!65 &1342280014
 BoxCollider:
@@ -12265,8 +12268,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.8865156, y: 0.9088852, z: 10.5403805}
-  m_Center: {x: -2.943224, y: -0.40540734, z: 5.2701902}
+  m_Size: {x: 5.8865156, y: 2.724407, z: 10.5403805}
+  m_Center: {x: -2.9432237, y: -1.3131717, z: 5.2701902}
 --- !u!1 &1348952418 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1423210098914258574, guid: f0555a17cdff7dc43ab632954479231a, type: 3}

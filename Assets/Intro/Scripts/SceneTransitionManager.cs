@@ -85,6 +85,18 @@ public class SceneTransitionManager : MonoBehaviour
         hasSavedFlashlightState = false;
     }
 
+    // Carrega l'escena sense títol (apareixerà com a LoadScene (string) a l'Inspector)
+    public void LoadScene(string sceneName)
+    {
+        LoadScene(sceneName, false);
+    }
+
+    // Opcional: si des de l'Inspector també vols poder carregar-la amb títol
+    public void LoadSceneWithTitle(string sceneName)
+    {
+        LoadScene(sceneName, true);
+    }
+
     public void LoadScene(string sceneName, bool showTitle)
     {
         if (IsTransitioning)

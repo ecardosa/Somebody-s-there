@@ -9,15 +9,21 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/Enviroments/Enviroment.unity
-    guid: eea94ee492e00634e8cb6a776efd63ce
-  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: cd432e7081556d6448bad7caf92ae00f
   - enabled: 1
+    path: Assets/Scenes/Enviroments/Enviroment.unity
+    guid: eea94ee492e00634e8cb6a776efd63ce
+  - enabled: 1
+    path: Assets/Scenes/TestPlanta1_V2/Interior.unity
+    guid: 6854b28a8dd23fa44b9e41d9f9d13de4
+  - enabled: 1
+    path: Assets/Scenes/FinalDemo.unity
+    guid: 3f205c3e6371f2f40ad3d7db8fb7cfdd
+  - enabled: 0
     path: Assets/Scenes/ProvesPato.unity
     guid: b16eb132b2a12c34c85948cdfa7943a3
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestPlanta1_V2/TestPlanta1_V2.unity
     guid: 46f01fedba70fc943bbb4ababaf74597
   m_configObjects:

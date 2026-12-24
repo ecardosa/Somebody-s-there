@@ -161,7 +161,7 @@ public class DialogueManager : MonoBehaviour
                 }
 
                 if (isVisible &&
-                    (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
+                    (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)))
                 {
                     break;
                 }

@@ -817,7 +817,7 @@ public class HorrorPlayerController : MonoBehaviour
             bool exitPressed = Input.GetMouseButtonDown(0)
                 || Input.GetKeyDown(dropKey)
                 || Input.GetKeyDown(KeyCode.Escape)
-                || (allowLeftClickDrop && Input.GetMouseButtonDown(1));
+                || Input.GetMouseButtonDown(1);
 
             if (exitPressed)
             {
