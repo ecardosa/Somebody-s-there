@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5959393574852868160
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 677202586685424391, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3699489261709334134, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      propertyPath: m_Name
+      value: PF_Fluorescent_Flicker
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3699489261709334134, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 632550662927986070}
+  m_SourcePrefab: {fileID: 100100000, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+--- !u!108 &693332373303380043 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 6569400554124963851, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+  m_PrefabInstance: {fileID: 5959393574852868160}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5823009361250807739 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 178869411757250555, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+  m_PrefabInstance: {fileID: 5959393574852868160}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7053548512395865654 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3699489261709334134, guid: 88d4f184fd321b743a9764142d6a6c08, type: 3}
+  m_PrefabInstance: {fileID: 5959393574852868160}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &632550662927986070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7053548512395865654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af7a9c5e4b313e043a404960e67db5c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FluorescentFlicker
+  lights:
+  - {fileID: 693332373303380043}
+  fluorescentRenderer: {fileID: 5823009361250807739}
+  materialOn: {fileID: 2100000, guid: ca8dbc2e9fc675046a12f000950307af, type: 2}
+  materialOff: {fileID: 2100000, guid: 0414ffb923858ba4dacd0df9a379946b, type: 2}
+  stableTime: {x: 3, y: 10}
+  flickerTime: {x: 0.05, y: 0.2}
+  flickerCount: {x: 2, y: 5}
