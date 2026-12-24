@@ -3,7 +3,17 @@ guid: cd0647609846f454e8bb2a91ea8b2697
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: modular_pipes_metal
+    second: {fileID: 2100000, guid: 48724874d50429d45a521973160de625, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: modular_pipes_pvc
+    second: {fileID: 2100000, guid: 6210d81affd4ef64886a55b0012bf673, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
