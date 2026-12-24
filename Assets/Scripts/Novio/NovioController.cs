@@ -30,6 +30,12 @@ public class NovioController : MonoBehaviour
     [SerializeField] private float rotationSpeed = 4f;
     [SerializeField] private float stoppingDistance = 0.1f;
 
+    [Header("Footsteps (Passes)")]
+    [SerializeField] private ControladorPasses controladorPasses;
+    [SerializeField] private float tempsPrimeraPassa = 0.25f;
+    [SerializeField] private float tempsPassaCaminant = 0.55f;
+    private float temporitzadorPasses = 0f;
+
     [Header("Bench Sit Settings")]
     [Tooltip("Segons aproximats que dura l'animació Look_Back_and_Sit abans de dir 'Vine va.' i desbloquejar el banc.")]
     [SerializeField] private float sitAnimationDuration = 2.0f;
@@ -54,8 +60,20 @@ public class NovioController : MonoBehaviour
     private bool lookAtPlayer = false;
     private Quaternion? desiredIdleRotation = null;
 
+    private void Awake()
+    {
+        if (controladorPasses == null)
+        {
+            controladorPasses = GetComponent<ControladorPasses>();
+        }
+
+        temporitzadorPasses = tempsPrimeraPassa;
+    }
+
     private void Update()
     {
+        HandleFootsteps();
+
         if (lookAtPlayer && player != null)
         {
             RotateTowards(player.position);
@@ -73,6 +91,35 @@ public class NovioController : MonoBehaviour
                 transform.rotation = desiredIdleRotation.Value;
                 desiredIdleRotation = null;
             }
+        }
+    }
+
+    private void HandleFootsteps()
+    {
+        if (controladorPasses == null || animator == null)
+            return;
+
+        bool isWalking = animator.GetBool("IsWalking");
+
+        if (!isWalking)
+        {
+            if (temporitzadorPasses > tempsPrimeraPassa)
+            {
+                temporitzadorPasses = Mathf.Max(tempsPrimeraPassa, temporitzadorPasses - Time.deltaTime);
+            }
+            else
+            {
+                temporitzadorPasses = tempsPrimeraPassa;
+            }
+            return;
+        }
+
+        temporitzadorPasses -= Time.deltaTime;
+
+        if (temporitzadorPasses <= 0f)
+        {
+            controladorPasses.ReproduirPassa();
+            temporitzadorPasses = tempsPassaCaminant;
         }
     }
 

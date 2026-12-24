@@ -125,14 +125,14 @@ public class DialogueManager : MonoBehaviour
             string localizedText = localizationManager.GetText(dialogueID);
             string speaker = localizationManager.GetSpeaker(dialogueID);
 
-            bool hasTriggeredLineEvent = false;
+            bool hasShownOnce = false;
 
-            // Si ja estàvem a prop i acabem de prémer Enter, mostrem la línia nova i disparem el seu event.
+            // Si ja estàvem a prop i acabem de prémer Enter, mostrem la línia nova amb màquina d'escriure.
             if (isVisible)
             {
-                dialogueUI.ShowDialogue(speaker, localizedText);
+                dialogueUI.ShowDialogue(speaker, localizedText, useTypewriter: true);
                 onLineShown?.Invoke(dialogueID);
-                hasTriggeredLineEvent = true;
+                hasShownOnce = true;
             }
 
             while (true)
@@ -144,13 +144,14 @@ public class DialogueManager : MonoBehaviour
 
                 if (!isVisible && distance <= showDistance)
                 {
-                    dialogueUI.ShowDialogue(speaker, localizedText);
+                    // Només fa l'efecte màquina d'escriure si és el primer cop que apareix aquesta línia.
+                    dialogueUI.ShowDialogue(speaker, localizedText, useTypewriter: !hasShownOnce);
                     isVisible = true;
 
-                    if (!hasTriggeredLineEvent)
+                    if (!hasShownOnce)
                     {
                         onLineShown?.Invoke(dialogueID);
-                        hasTriggeredLineEvent = true;
+                        hasShownOnce = true;
                     }
                 }
                 else if (isVisible && distance > hideDistance)

@@ -2,7 +2,7 @@
     "lines": [
         {
             "id": "INTRO_CAR_001",
-            "speaker": "Prota",
+            "speaker": "Novia",
             "text": "Per fi hem arribat...",
             "duration": 3.0
         },
@@ -23,7 +23,7 @@
 
         {
         "id": "novio_valla_1",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Com coneixes aquest lloc?",
         "duration": 0
         },
@@ -37,7 +37,7 @@
 
         {
         "id": "novio_valla_3",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Ah, mira que bé.",
         "duration": 0
         },
@@ -58,8 +58,8 @@
 
         {
         "id": "novio_valla_6",
-        "speaker": "Prota",
-        "text": "Tonto...",
+        "speaker": "Novia",
+        "text": "Ets idiota.",
         "duration": 0
         },
 
@@ -73,27 +73,27 @@
         {
         "id": "novio_valla_8",
         "speaker": "Novio",
-        "text": "Jo no m'ho crec, segur que ho diuen per espantar-me.",
+        "text": "Jo no m'ho crec, segur que ho diuen per cagar-me.",
         "duration": 0
         },
 
         {
         "id": "novio_valla_9",
-        "speaker": "Prota",
-        "text": "Calla que a mi aquestes coses no m'agraden...",
+        "speaker": "Novia",
+        "text": "Calla que a mi aquestes coses no em fan ni puta gràcia.",
         "duration": 0
         },
 
         {
         "id": "novio_valla_10",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Igualment estem sols, no hi ha cap cotxe més.",
         "duration": 0
         },
 
         {
         "id": "novio_valla_11",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Ningú vindria fins aquí a dalt a peu.",
         "duration": 0
         },
@@ -114,22 +114,22 @@
         
         {
         "id": "novio_valla_14",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Sí, vaig a buscar-lo al cotxe.",
         "duration": 0
         },
 
         {
         "id": "novio_stalker_1",
-        "speaker": "Prota",
-        "text": "Carinyo, algú ens estava mirant!",
+        "speaker": "Novia",
+        "text": "Carinyo, hi ha algu allà espiant-nos!",
         "duration": 0
         },
 
         {
         "id": "novio_stalker_2",
-        "speaker": "Prota",
-        "text": "Estava allà a darrere als arbres...",
+        "speaker": "Novia",
+        "text": "Ha marxat corrent cap al bosc...",
         "duration": 0
         },
 
@@ -149,36 +149,36 @@
 
         {
         "id": "novio_stalker_5",
-        "speaker": "Prota",
-        "text": "Va en serio...",
+        "speaker": "Novia",
+        "text": "No estic fent broma.",
         "duration": 0
         },
 
         {
         "id": "novio_stalker_6",
-        "speaker": "Prota",
-        "text": "Millor marxem, no em fa gaire gràcia.",
+        "speaker": "Novia",
+        "text": "Podem marxar? Ho dic enserio.",
         "duration": 0
         },
 
         {
         "id": "novio_stalker_7",
         "speaker": "Novio",
-        "text": "Ho dius en serio?",
+        "text": "Pero si acabem d'arribar...",
         "duration": 0
         },
 
         {
         "id": "novio_stalker_8",
         "speaker": "Novio",
-        "text": "Bueno, com a mínim esperem a que marxi el sol.",
+        "text": "Com a mínim mirem la posta de sol.",
         "duration": 0
         },
         
         {
         "id": "novio_stalker_9",
-        "speaker": "Prota",
-        "text": "Vale...",
+        "speaker": "Novia",
+        "text": "...",
         "duration": 0
         },
         
@@ -192,26 +192,26 @@
         {
         "id": "novio_nit_1",
         "speaker": "Novio",
-        "text": "Espera que vaig a pixar.",
+        "text": "Espera carinyo que vaig a pixar.",
         "duration": 0
         },
 
         {
         "id": "novio_nit_2",
-        "speaker": "Prota",
-        "text": "Vale, no tardis.",
+        "speaker": "Novia",
+        "text": "Bueno... espabila.",
         "duration": 0
         },
 
         {
         "id": "prota_nit_1",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Carinyo?",
         "duration": 2.5
         },
         {
         "id": "prota_nit_2",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Carinyo? On ets? Què ha passat?",
         "duration": 2.5
         },
@@ -223,7 +223,7 @@
         },
         {
         "id": "prota_nit_4",
-        "speaker": "Prota",
+        "speaker": "Novia",
         "text": "Carinyo?",
         "duration": 2.5
         },

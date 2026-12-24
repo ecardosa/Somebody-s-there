@@ -12,17 +12,20 @@ public class CarPlayerController : MonoBehaviour
     [Header("Rotation Limits")]
     [SerializeField] private float maxYaw = 100f;
 
+    private float currentMaxYaw;
     private float yaw;
     private Quaternion originalRotation;
 
     private void Awake()
     {
         originalRotation = cameraPivot.localRotation;
+        currentMaxYaw = maxYaw;
     }
 
     private void OnEnable()
     {
         yaw = 0f;
+        currentMaxYaw = maxYaw;
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -33,12 +36,25 @@ public class CarPlayerController : MonoBehaviour
         HandleCameraLook();
     }
 
+    // Limita temporalment el gir horitzontal a ±newMaxYaw graus des del centre.
+    public void SetYawLimit(float newMaxYaw)
+    {
+        currentMaxYaw = Mathf.Max(0f, newMaxYaw);
+        yaw = Mathf.Clamp(yaw, -currentMaxYaw, currentMaxYaw);
+    }
+
+    // Restaura el límit horitzontal original configurat a l'Inspector (maxYaw).
+    public void ResetYawLimit()
+    {
+        currentMaxYaw = maxYaw;
+    }
+
     private void HandleCameraLook()
     {
         float mouseX = Input.GetAxisRaw("Mouse X") * mouseSensitivity;
 
         yaw += mouseX;
-        yaw = Mathf.Clamp(yaw, -maxYaw, maxYaw);
+        yaw = Mathf.Clamp(yaw, -currentMaxYaw, currentMaxYaw);
 
         Quaternion targetRotation =
             originalRotation * Quaternion.Euler(0f, yaw, 0f);
