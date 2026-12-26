@@ -938,6 +938,7 @@ public class HorrorPlayerController : MonoBehaviour
         if (flashlight != null)
         {
             flashlight.inputRechargeHeld = false;
+            flashlight.TurnOff();
         }
 
         // Amaga només les malles de les mans (el feix de llum de la llanterna continua encès il·luminant la nota!)
@@ -955,12 +956,13 @@ public class HorrorPlayerController : MonoBehaviour
         if (activeNote == null || playerCamera == null) return;
 
         if (activeNote.IsReading)
-        {
+        {   
+            /*
             // Permet encendre/apagar la llanterna amb F mentre llegeixes (estil The Last of Us)
             if (hasFlashlight && flashlight != null && Input.GetKeyDown(toggleLightKey))
             {
                 flashlight.ToggleLightInput();
-            }
+            }*/
 
             bool exitPressed = Input.GetKeyDown(dropKey)
                 || Input.GetKeyDown(KeyCode.Escape)
@@ -987,7 +989,7 @@ public class HorrorPlayerController : MonoBehaviour
             }
         }
     }
-    
+
     // =========================================================================
     // HEAVY MOVABLE OBJECTS (DUES MANS + AMAGAR LLANTERNA)
     // =========================================================================
