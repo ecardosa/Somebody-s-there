@@ -24955,9 +24955,9 @@ MonoBehaviour:
   outlineColor: {r: 1, g: 0.85, b: 0.2, a: 1}
   outlineScale: 0.04
   noteAudioSource: {fileID: 874403455}
-  pickupPaperSound: {fileID: 8300000, guid: 27258d10027f4444a8562c19a891bc74, type: 3}
+  pickupPaperSound: {fileID: 8300000, guid: 52b992a219b30c44cb13abb6791014aa, type: 3}
   putDownPaperSound: {fileID: 0}
-  paperSoundVolume: 0.8
+  paperSoundVolume: 0.29
   showControlsHint: 1
   toggleTranscriptionKey: 116
   onFirstTimeRead:
@@ -25016,7 +25016,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 5a595d4c472ab6045b6aa215b52f1482, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25074,8 +25074,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 27258d10027f4444a8562c19a891bc74, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 8300000, guid: 52b992a219b30c44cb13abb6791014aa, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
