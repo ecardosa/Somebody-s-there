@@ -76,7 +76,7 @@ public class DraggableDoor : MonoBehaviour, IInteractable
             {
                 creakAudioSource.Play();
             }
-            creakAudioSource.volume = Mathf.Clamp01(speed / 120f);
+            creakAudioSource.volume = Mathf.Clamp01(speed / 600f);
         }
     }
 
