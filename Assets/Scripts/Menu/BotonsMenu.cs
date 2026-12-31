@@ -117,7 +117,8 @@ public class BotonsMenu : MonoBehaviour
     void Sona(AudioClip clip, float volum)
     {
         if (clip == null || font == null) return;
-        font.PlayOneShot(clip, volum * Mathf.Clamp01(PlayerPrefs.GetFloat("EffectsVolume", 1f)));
+        float pref = ControlAudio.GrupEfectes != null ? 1f : Mathf.Clamp01(PlayerPrefs.GetFloat("EffectsVolume", 1f));
+        font.PlayOneShot(clip, volum * pref);
     }
 
     void PosaVermell(Button b)

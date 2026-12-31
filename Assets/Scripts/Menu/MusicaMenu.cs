@@ -78,6 +78,7 @@ public class MusicaMenu : MonoBehaviour
         s.spatialBlend = 0f;
         s.ignoreListenerPause = true;
         s.volume = 0f;
+        s.outputAudioMixerGroup = ControlAudio.GrupMusica;
         return s;
     }
 
@@ -140,7 +141,8 @@ public class MusicaMenu : MonoBehaviour
     {
         float entra = entrada > 0f ? Mathf.Clamp01((Time.unscaledTime - inici) / entrada) : 1f;
         float surt = fos != null ? 1f - fos.color.a : 1f;
-        float m = Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", 1f)) * entra * surt;
+        float pref = ControlAudio.GrupMusica != null ? 1f : Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", 1f));
+        float m = pref * entra * surt;
 
         if (fontAmbient != null) fontAmbient.volume = volumAmbient * m;
         if (fontGoteig != null) fontGoteig.volume = volumGoteig * m;

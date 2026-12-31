@@ -108,7 +108,7 @@ public class FinalDemo : MonoBehaviour
             if (!char.IsWhiteSpace(text.textInfo.characterInfo[i - 1].character) && soTecla != null)
             {
                 font.pitch = Random.Range(0.9f, 1.1f);
-                font.PlayOneShot(soTecla, volumTecla * Mathf.Clamp01(PlayerPrefs.GetFloat("EffectsVolume", 1f)));
+                font.PlayOneShot(soTecla, volumTecla * (ControlAudio.GrupEfectes != null ? 1f : Mathf.Clamp01(PlayerPrefs.GetFloat("EffectsVolume", 1f))));
             }
             yield return new WaitForSecondsRealtime(tempsLletra * Random.Range(0.7f, 1.4f));
         }

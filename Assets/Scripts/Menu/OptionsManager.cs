@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Audio;
 using TMPro;
 using System.Collections.Generic;
 using UnityEngine.UI;
@@ -13,11 +12,9 @@ public class OptionsManager : MonoBehaviour
     [Header("Audio")]
     public Slider musicSlider;
     public Slider effectsSlider;
-    public AudioMixer audioMixer;
 
     private int[] widths = { 1920, 1600, 1280 };
     private int[] heights = { 1080, 900, 720 };
-    private bool mixerAvisat = false;
 
     void Start()
     {
@@ -150,28 +147,11 @@ public class OptionsManager : MonoBehaviour
 
     void ApplyMusicVolume(float value)
     {
-        value = Mathf.Clamp01(value);
-
-        if (audioMixer != null)
-            AplicaAlMixer("MusicVolume", value);
+        ControlAudio.AplicaVolums();
     }
 
     void ApplyEffectsVolume(float value)
     {
-        value = Mathf.Clamp01(value);
-
-        if (audioMixer != null)
-            AplicaAlMixer("EffectsVolume", value);
-    }
-
-    void AplicaAlMixer(string parametre, float value)
-    {
-        float db = value <= 0.0001f ? -80f : Mathf.Log10(value) * 20f;
-
-        if (!audioMixer.SetFloat(parametre, db) && !mixerAvisat)
-        {
-            mixerAvisat = true;
-            Debug.LogWarning("[OptionsManager] el mixer no té el paràmetre " + parametre);
-        }
+        ControlAudio.AplicaVolums();
     }
 }
