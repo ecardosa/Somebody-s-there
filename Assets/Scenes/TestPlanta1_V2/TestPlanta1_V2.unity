@@ -30231,7 +30231,7 @@ PrefabInstance:
     - target: {fileID: -6417319272806119974, guid: b1a2417d2f9250346834c7ae86a02f0a, type: 3}
       propertyPath: m_TargetMesh
       value: 
-      objectReference: {fileID: 4300000, guid: 82228f5566f7b3d4492954d29a2ce40c, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 913173172354746448, guid: b1a2417d2f9250346834c7ae86a02f0a, type: 3}
       propertyPath: surfaceCollider
       value: 
