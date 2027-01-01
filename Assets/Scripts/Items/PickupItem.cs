@@ -68,6 +68,7 @@ public class PickupItem : MonoBehaviour, IInteractable
     public bool IsBeingCarriedByRat { get; private set; } = false;
     public Vector3 InitialPosition { get; private set; }
     public Quaternion InitialRotation { get; private set; }
+    public Vector3 InitialScale { get; private set; }
 
     public bool IsAtOriginalPosition =>
         !IsHeld &&
@@ -91,6 +92,10 @@ public class PickupItem : MonoBehaviour, IInteractable
 
         InitialPosition = transform.position;
         InitialRotation = transform.rotation;
+
+        InitialPosition = transform.position;
+        InitialRotation = transform.rotation;
+        InitialScale = transform.localScale;
 
         // Evita que sonin tots els objectes en assentar-se sobre superfícies en iniciar l'escena
         nextAllowedImpactTime = Time.time + 0.5f;
@@ -190,9 +195,10 @@ public class PickupItem : MonoBehaviour, IInteractable
         rb.useGravity = false;
         col.enabled = false;
 
-        transform.SetParent(handSlot);
+        transform.SetParent(handSlot, false);
         transform.localPosition = holdPositionOffset;
         transform.localRotation = Quaternion.Euler(holdRotationOffset);
+        transform.localScale = InitialScale;
 
         PlayItemSound(pickupSound, pickupVolume);
     }
@@ -202,6 +208,8 @@ public class PickupItem : MonoBehaviour, IInteractable
         IsHeld = false;
 
         transform.SetParent(null);
+
+        transform.localScale = InitialScale;
 
         rb.isKinematic = false;
         rb.useGravity = true;
@@ -223,6 +231,7 @@ public class PickupItem : MonoBehaviour, IInteractable
         col.enabled = false;
 
         transform.SetParent(ratMouth);
+        transform.localScale = InitialScale;
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
     }
@@ -245,6 +254,7 @@ public class PickupItem : MonoBehaviour, IInteractable
         IsBeingCarriedByRat = false;
         IsHeld = false;
         transform.SetParent(null);
+        transform.localScale = InitialScale;
 
         nextAllowedImpactTime = Time.time + 0.3f;
 

@@ -162,6 +162,7 @@ public class HorrorPlayerController : MonoBehaviour
     public bool HasItemInHand => currentHeldItem != null;
     public bool IsPeeking => activePeephole != null || isExitingPeephole;
     public bool IsMovingHeavyObject => activeHeavyObject != null;
+    public bool IsReadingNote => activeNote != null;
 
     // --- Internal Private Variables ---
     private CharacterController controller;
@@ -207,6 +208,9 @@ public class HorrorPlayerController : MonoBehaviour
     private int ignoreMouseLookFrames = 0;
     private Vector3 activePeekTargetPos;
     private Quaternion activePeekTargetRot;
+
+    // Note reading tracking
+    private NoteInteractable activeNote;
 
     // Heavy object tracking
     private HeavyMovableObject activeHeavyObject;
@@ -273,6 +277,12 @@ public class HorrorPlayerController : MonoBehaviour
         {
             HandlePeepholeUpdate();
             HandleDynamoInput();
+            return;
+        }
+
+        if (IsReadingNote)
+        {
+            HandleNoteUpdate();
             return;
         }
 
@@ -617,7 +627,7 @@ public class HorrorPlayerController : MonoBehaviour
                 activeInteractable = target;
                 activeInteractable.OnInteractStart(this, hit);
 
-                if (IsPeeking)
+                if (IsPeeking || IsReadingNote)
                 {
                     activeInteractable = null;
                 }
@@ -737,7 +747,7 @@ public class HorrorPlayerController : MonoBehaviour
         if (currentHeldItem == null) return null;
 
         // Si estàvem mirant per un forat i l'objecte tenia els renderers amagats, els tornem a mostrar
-        if (IsPeeking)
+        if (IsPeeking || IsReadingNote)
         {
             Renderer[] itemRenderers = currentHeldItem.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < itemRenderers.Length; i++)
@@ -907,6 +917,77 @@ public class HorrorPlayerController : MonoBehaviour
             }
         }
         hiddenPeekRenderers.Clear();
+    }
+
+    // =========================================================================
+    // NOTE SYSTEM (LLEGIR NOTES ESTIL RE / TLOU)
+    // =========================================================================
+
+    public void EnterNote(NoteInteractable note)
+    {
+        if (note == null || playerCamera == null || IsReadingNote) return;
+
+        ForceEndInteraction();
+        ClearHoveredInteractable();
+
+        SyncCameraAnglesFromTransform();
+        currentInputVector = Vector2.zero;
+        smoothInputVelocity = Vector2.zero;
+        currentState = MovementState.Idle;
+
+        if (flashlight != null)
+        {
+            flashlight.inputRechargeHeld = false;
+            flashlight.TurnOff();
+        }
+
+        // Amaga només les malles de les mans (el feix de llum de la llanterna continua encès il·luminant la nota!)
+        if (hideHandsWhilePeeking)
+        {
+            HideHandsForPeeking();
+        }
+
+        activeNote = note;
+        activeNote.BeginReading(playerCamera);
+    }
+
+    private void HandleNoteUpdate()
+    {
+        if (activeNote == null || playerCamera == null) return;
+
+        if (activeNote.IsReading)
+        {   
+            /*
+            // Permet encendre/apagar la llanterna amb F mentre llegeixes (estil The Last of Us)
+            if (hasFlashlight && flashlight != null && Input.GetKeyDown(toggleLightKey))
+            {
+                flashlight.ToggleLightInput();
+            }*/
+
+            bool exitPressed = Input.GetKeyDown(dropKey)
+                || Input.GetKeyDown(KeyCode.Escape)
+                || Input.GetMouseButtonDown(1)
+                || (!activeNote.allowRotation && Input.GetMouseButtonDown(0));
+
+            if (exitPressed)
+            {
+                activeNote.BeginReturn();
+                return;
+            }
+
+            activeNote.UpdateReading(playerCamera);
+        }
+        else if (activeNote.IsReturning)
+        {
+            bool finished = activeNote.UpdateReturn();
+            if (finished)
+            {
+                activeNote = null;
+                SyncCameraAnglesFromTransform();
+                ignoreMouseLookFrames = 2;
+                RestoreHandsAfterPeeking();
+            }
+        }
     }
 
     // =========================================================================
@@ -1111,7 +1192,7 @@ public class HorrorPlayerController : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!showCrosshair || IsPeeking) return;
+        if (!showCrosshair || IsPeeking || IsReadingNote) return;
 
         if (crosshairTexture == null)
         {

@@ -349,6 +349,14 @@ public class DynamoFlashlight : MonoBehaviour
         }
     }
 
+    public void TurnOff()
+    {
+        if (!isRecharging)
+        {
+            wantsToBeOn = false;
+        }
+    }
+
     public void StartRecharging()
     {
         if (!isRecharging && currentBatteryPercentage < 100f)
